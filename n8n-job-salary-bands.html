@@ -141,28 +141,34 @@ button:disabled{opacity:.55;cursor:default}
     <p class="muted">The template runs manually with fictional data. It has no credentials, API calls, schedules or external writes. You need your own n8n instance to import it.</p>
   </div>
   <section class="panel demo" aria-label="Sample output">
-    <div class="ruler"><p class="kicker">Two fictional jobs</p><span>3 rows</span></div>
+    <div class="ruler"><p class="kicker" id="jobSource">Two fictional jobs</p><span id="rowTotal">3 rows</span></div>
     <h2>See the pay bands</h2>
-    <p class="muted">Try the workflow’s transformation here, without an account.</p>
+    <p class="muted">Run the example or convert your own full job export. No sign-in required.</p>
     <div class="actions"><button type="button" id="preview">Run sample</button><button id="saveRows" class="quiet" disabled>Download sample CSV ↓</button></div>
-    <div id="previewRows" aria-live="polite"></div>
+    <details class="import"><summary>Convert my own JSON to CSV</summary>
+      <p>Choose a complete brioq job dataset with all fields from one run. Your data stays in this browser. Preview the first three rows and download the full CSV.</p>
+      <label>Full job export in JSON<input type="file" id="payFile" accept=".json,application/json"></label>
+      <button type="button" id="clearPay" class="quiet">Clear file</button>
+    </details>
+    <p class="muted" id="payStatus" role="status"></p>
+    <div id="previewRows" aria-live="polite" style="overflow-wrap:anywhere"></div>
     <noscript>Enable JavaScript for the sample or download the workflow above.</noscript>
   </section>
 </div>
 <div class="grid">
   <section class="panel"><h2>Try it in n8n</h2>
     <ol><li>Download the JSON. In a new workflow, use the import menu to open the file. Review both Code nodes.</li>
-      <li>Run the workflow manually. The last node should return three items from two listings.</li>
+      <li>Run the workflow manually. The last node produces <code>salary-bands.csv</code>. Download it from the binary output. Check for three data rows from two listings.</li>
       <li>Compare the first two rows. The US and Canada bands share a job ID. The last row has blank pay fields. It never implies a zero salary.</li></ol>
     <p class="muted">n8n may retain execution data. Use a workspace you trust. The sample runs without Apify.</p>
   </section>
   <section class="panel"><h2>Use your own job data</h2>
     <ol><li>Use an existing brioq dataset or open the <a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay">remote jobs with pay example</a>. Check spending limits first. At list price the example costs up to $0.05 for 25 results.</li>
       <li>Replace the sample node with Apify’s <b>Get Dataset Items</b>. Select one completed run. Use n8n credentials and pass one full job per item, including <code>salaryRanges</code>.</li>
-      <li>Review the output. To save rows, connect your own spreadsheet step. Group by <code>jobId</code> to count openings. Compare only matching currencies and periods.</li></ol>
+      <li>Use the CSV or connect a spreadsheet to <b>Split salary bands</b> for row-by-row output. Group by <code>jobId</code> to count openings. Compare only matching currencies and periods.</li></ol>
   </section>
 </div>
-<section class="strip"><div><h2>Prefer a local CSV?</h2><p>In Job watch, expand the pay band exporter and choose a full JSON file. This export contains published bands only.</p></div>
+<section class="strip"><div><h2>Only want published bands?</h2><p>In Job watch, expand the pay band exporter and choose a full JSON file. This export contains published bands only.</p></div>
   <a href="job-watch.html#remote-jobs-with-published-pay">Open Job watch →</a></section>
 <section class="explain"><h2>More hiring guides</h2><div class="menu"><a class="item" href="ai-company-jobs-past-week.html"><span>AI company jobs from the last 7 days<small>Explore openings at OpenAI, Anthropic and Perplexity.</small></span><span class="arr" aria-hidden="true">→</span></a><a class="item" href="remote-jobs-with-published-pay.html"><span>Remote jobs with salaries<small>Compare regional pay bands without double-counting roles.</small></span><span class="arr" aria-hidden="true">→</span></a><a class="item" href="sales-openings-across-company-careers-pages.html"><span>Sales roles across employers<small>Filter by job title and skip internships.</small></span><span class="arr" aria-hidden="true">→</span></a></div></section>
 
@@ -304,28 +310,77 @@ function salaryRows(items) {
 "use strict";
 (() => {
   const get = id => document.getElementById(id);
-  const rows = salaryRows(sampleJobs()).map(item => item.json);
-  const amounts = new Intl.NumberFormat("en-US");
-  get("preview").onclick = () => {
-    const list = get("previewRows");
-    list.replaceChildren();
-    for (const job of rows) {
+  const amounts = new Intl.NumberFormat("en-US", {maximumFractionDigits: 8});
+  const save = get("saveRows"), input = get("payFile"), status = get("payStatus");
+  let rows = [], name, generation = 0;
+  function clear(message) {
+    generation++;
+    rows = [];
+    save.disabled = true;
+    save.textContent = "Download CSV ↓";
+    get("jobSource").textContent = "No data";
+    get("rowTotal").textContent = "0 rows";
+    get("previewRows").replaceChildren();
+    status.textContent = message;
+  }
+  function show(items, sample) {
+    rows = salaryRows(items).map(item => item.json);
+    name = sample ? "sample-pay-bands.csv" : "salary-bands.csv";
+    get("jobSource").textContent = sample ? "Two fictional jobs" : "Your export";
+    get("rowTotal").textContent = rows.length + (rows.length === 1 ? " row" : " rows");
+    const missing = rows.filter(r => !r.band).length;
+    status.textContent = "Jobs: " + items.length + " · Published bands: " + (rows.length - missing) +
+      " · No structured pay: " + missing + (rows.length > 3 ? ". Showing the first 3 rows." : "");
+    for (const job of rows.slice(0, 3)) {
       const box = document.createElement("div");
       const title = document.createElement("b");
       const detail = document.createElement("p");
       title.textContent = job.title + (job.label ? " · " + job.label : "");
-      detail.textContent = job.band ? job.currency + " " + amounts.format(job.minimum) +
-        "–" + amounts.format(job.maximum) + " / " + job.period : job.status;
-      box.append(title,detail);
-      list.append(box);
+      const range = job.minimum == null ? "up to " + amounts.format(job.maximum) :
+        job.maximum == null ? "from " + amounts.format(job.minimum) :
+          amounts.format(job.minimum) + "–" + amounts.format(job.maximum);
+      detail.textContent = job.band ? (job.currency || "Currency unspecified") + " " + range +
+        " / " + (job.period || "period unspecified") : job.status;
+      box.append(title, detail);
+      get("previewRows").append(box);
     }
-    get("saveRows").disabled = false;
-    get("preview").textContent = "Run again";
+    save.textContent = sample ? "Download sample CSV ↓" : "Download full CSV ↓";
+    save.disabled = false;
+  }
+  get("preview").onclick = () => {
+    input.value = "";
+    clear("");
+    show(sampleJobs(), true);
   };
-  get("saveRows").onclick = () => {
+  get("clearPay").onclick = () => {
+    input.value = "";
+    clear("File cleared.");
+  };
+  input.onchange = async () => {
+    const file = input.files[0];
+    clear(file ? "Reading locally…" : "");
+    if (!file) return;
+    const current = generation;
+    let jobs;
+    try {
+      jobs = JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
+    } catch {
+      if (current === generation) clear("Could not read the file. Choose a complete JSON array.");
+      return;
+    }
+    if (current !== generation) return;
+    if (!Array.isArray(jobs) || !jobs.length) return clear("Choose a nonempty array of full job records.");
+    try {
+      show(jobs.map(json => ({json})), false);
+    } catch (err) {
+      clear(err.message);
+    }
+  };
+  save.onclick = () => {
+    if (!rows.length) return;
     const fields = Object.keys(rows[0]);
     const table = exportTable.csv(fields, rows.map(job => fields.map(f => job[f])));
-    exportTable.download(table, "sample-pay-bands.csv", "text/csv;charset=utf-8");
+    exportTable.download(table, name, "text/csv;charset=utf-8");
   };
 })();
 </script>
