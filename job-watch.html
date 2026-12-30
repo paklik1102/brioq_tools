@@ -63,6 +63,9 @@ code{background:#edf3ee;color:#084535;border-radius:4px;padding:1px 4px}
 .output .num{background:#285449;color:var(--acid)}
 .output p,.output small{color:#c6dcd5}
 .output a{color:var(--acid)}
+.output #direct{display:inline-block;color:var(--night);background:var(--acid);border-radius:9px;text-decoration:none;padding:10px 15px;margin:15px 0 7px;font-size:15px}
+.output #direct:hover{filter:brightness(1.08)}
+.output #prefilled p{margin:0;line-height:1.5}
 .output pre{font-size:13.5px;background:#0a2b26;color:#e2f4ed;border:1px solid #2f554e;flex:1 0 244px;max-height:348px;overflow:auto;padding:17px;border-radius:11px;line-height:1.5;margin:17px 0;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
 .output .buttons{margin:2px 0 13px}
 .output button{background:transparent;border-color:#749990;color:white}
@@ -140,13 +143,17 @@ details p{margin:10px 0;max-width:86ch;color:var(--muted)}
     <section class="output">
       <div class="line"><h2><span class="num">03</span> Your next input</h2><small id="mode"></small></div>
       <div class="price"><strong id="cost">—</strong><span id="rate"></span></div>
+      <div id="prefilled" hidden>
+        <a id="direct" target="_blank" rel="noopener noreferrer">Open prefilled search on Apify ↗</a>
+        <p class="helper">These settings match a public example. Choose <b>Try for free</b> there to load them. Check your plan and spending cap before running. You can also copy the JSON below.</p>
+      </div>
       <pre id="json" tabindex="0" aria-label="Actor input JSON"></pre>
       <div class="buttons">
         <button class="primary" id="copy">Copy JSON</button>
         <button id="download">Download input</button>
       </div>
       <small id="copyNote" role="status"></small>
-      <p class="helper"><a id="open" target="_blank" rel="noopener noreferrer">Open Apify ↗</a><span id="viaStore"> and choose <b>Try for free</b> to reach Console</span>. Sign in if needed. In <b>Input</b>, switch to <b>JSON</b> and replace the entire input. Review your plan and spending limit before starting a run. Opening the link sends no job history.</p>
+      <p class="helper" id="manual"><a id="open" target="_blank" rel="noopener noreferrer">Open Apify ↗</a><span id="viaStore"> and choose <b>Try for free</b> to reach Console</span>. Sign in if needed. In <b>Input</b>, switch to <b>JSON</b> and replace the entire input. Review your plan and spending limit before starting a run. Opening the link sends no job history.</p>
     </section>
   </div>
   <details>
@@ -174,7 +181,7 @@ details p{margin:10px 0;max-width:86ch;color:var(--muted)}
   </details>
   <div class="foot"><span id="build"></span><span>Listings and fees can change. Confirm the current price on Apify.</span></div>
 </main>
-<script type="application/json" id="config">{"presets": [{"name": "remote-jobs-with-published-pay", "url": "https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay", "input": {"companies": ["Ramp", "Cohere", "n8n"], "remoteOnly": true, "salaryOnly": true, "postedWithinDays": 30, "maxItems": 25}}, {"name": "sales-openings-across-company-careers-pages", "url": "https://apify.com/brioq/remote-jobs-ats-aggregator/examples/sales-openings-across-company-careers-pages", "input": {"companies": ["Stripe", "Ramp", "Palantir"], "titleKeywords": ["sales"], "excludeTitleKeywords": ["intern", "internship"], "remoteOnly": false, "postedWithinDays": 30, "maxItems": 25}}], "companyWatch": {"name": "company-openings", "input": {"postedWithinDays": 30, "remoteOnly": false, "salaryOnly": false, "companies": [], "maxItems": 25}}, "actor": "https://apify.com/brioq/remote-jobs-ats-aggregator", "console": null, "build": "0.3.1", "companies": {"Affirm": "greenhouse", "Airbnb": "greenhouse", "Airbyte": "ashby", "Anthropic": "greenhouse", "Ashby": "ashby", "Brex": "greenhouse", "Canonical": "greenhouse", "Clerk": "ashby", "Cloudflare": "greenhouse", "Cohere": "ashby", "Coinbase": "greenhouse", "Contentsquare": "lever", "Databricks": "greenhouse", "Datadog": "greenhouse", "Decagon": "ashby", "Deepgram": "ashby", "Discord": "greenhouse", "DoorDash": "greenhouse", "Dropbox": "greenhouse", "Duolingo": "greenhouse", "Elastic": "greenhouse", "ElevenLabs": "ashby", "Fastly": "greenhouse", "Figma": "greenhouse", "Flexport": "greenhouse", "GitLab": "greenhouse", "Grafana Labs": "greenhouse", "Gusto": "greenhouse", "Helsing": "ashby", "Hightouch": "ashby", "HubSpot": "greenhouse", "Instacart": "greenhouse", "LangChain": "ashby", "Linear": "ashby", "Lovable": "ashby", "Lyft": "greenhouse", "Match Group": "lever", "MongoDB": "greenhouse", "Mozilla": "greenhouse", "n8n": "ashby", "Notion": "ashby", "OpenAI": "ashby", "Palantir": "lever", "Perplexity": "ashby", "Pinterest": "greenhouse", "PostHog": "ashby", "Pylon": "ashby", "Quora": "ashby", "Railway": "ashby", "Ramp": "ashby", "Reddit": "greenhouse", "Replit": "ashby", "Resend": "ashby", "Robinhood": "greenhouse", "Rubrik": "greenhouse", "Runway": "ashby", "Sentry": "ashby", "SoFi": "greenhouse", "Stripe": "greenhouse", "Supabase": "ashby", "Toast": "greenhouse", "Twilio": "greenhouse", "Vanta": "ashby", "Veeva": "lever", "Zapier": "ashby", "Zoox": "lever"}, "aliases": {"DoorDash USA": "DoorDash", "Gusto, Inc.": "Gusto", "Rubrik Job Board": "Rubrik"}, "minDays": 1, "maxDays": 365, "checked": "2026-12-30", "rate": "0.002", "minimum": 1, "maximum": 10000, "guide": {"name": "ai-company-jobs-past-week", "companies": ["OpenAI", "Anthropic", "Perplexity"], "days": 7, "limit": 25}}</script>
+<script type="application/json" id="config">{"presets": [{"name": "remote-jobs-with-published-pay", "url": "https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay", "input": {"companies": ["Ramp", "Cohere", "n8n"], "remoteOnly": true, "salaryOnly": true, "postedWithinDays": 30, "maxItems": 25}}, {"name": "sales-openings-across-company-careers-pages", "url": "https://apify.com/brioq/remote-jobs-ats-aggregator/examples/sales-openings-across-company-careers-pages", "input": {"companies": ["Stripe", "Ramp", "Palantir"], "titleKeywords": ["sales"], "excludeTitleKeywords": ["intern", "internship"], "remoteOnly": false, "postedWithinDays": 30, "maxItems": 25}}], "companyWatch": {"name": "company-openings", "input": {"postedWithinDays": 30, "remoteOnly": false, "salaryOnly": false, "companies": [], "maxItems": 25}}, "actor": "https://apify.com/brioq/remote-jobs-ats-aggregator", "console": null, "build": "0.3.1", "companies": {"Affirm": "greenhouse", "Airbnb": "greenhouse", "Airbyte": "ashby", "Anthropic": "greenhouse", "Ashby": "ashby", "Brex": "greenhouse", "Canonical": "greenhouse", "Clerk": "ashby", "Cloudflare": "greenhouse", "Cohere": "ashby", "Coinbase": "greenhouse", "Contentsquare": "lever", "Databricks": "greenhouse", "Datadog": "greenhouse", "Decagon": "ashby", "Deepgram": "ashby", "Discord": "greenhouse", "DoorDash": "greenhouse", "Dropbox": "greenhouse", "Duolingo": "greenhouse", "Elastic": "greenhouse", "ElevenLabs": "ashby", "Fastly": "greenhouse", "Figma": "greenhouse", "Flexport": "greenhouse", "GitLab": "greenhouse", "Grafana Labs": "greenhouse", "Gusto": "greenhouse", "Helsing": "ashby", "Hightouch": "ashby", "HubSpot": "greenhouse", "Instacart": "greenhouse", "LangChain": "ashby", "Linear": "ashby", "Lovable": "ashby", "Lyft": "greenhouse", "Match Group": "lever", "MongoDB": "greenhouse", "Mozilla": "greenhouse", "n8n": "ashby", "Notion": "ashby", "OpenAI": "ashby", "Palantir": "lever", "Perplexity": "ashby", "Pinterest": "greenhouse", "PostHog": "ashby", "Pylon": "ashby", "Quora": "ashby", "Railway": "ashby", "Ramp": "ashby", "Reddit": "greenhouse", "Replit": "ashby", "Resend": "ashby", "Robinhood": "greenhouse", "Rubrik": "greenhouse", "Runway": "ashby", "Sentry": "ashby", "SoFi": "greenhouse", "Stripe": "greenhouse", "Supabase": "ashby", "Toast": "greenhouse", "Twilio": "greenhouse", "Vanta": "ashby", "Veeva": "lever", "Zapier": "ashby", "Zoox": "lever"}, "aliases": {"DoorDash USA": "DoorDash", "Gusto, Inc.": "Gusto", "Rubrik Job Board": "Rubrik"}, "minDays": 1, "maxDays": 365, "checked": "2026-12-30", "rate": "0.002", "minimum": 1, "maximum": 10000, "guide": {"name": "ai-company-jobs-past-week", "companies": ["OpenAI", "Anthropic", "Perplexity"], "days": 7, "limit": 25, "input": {"companies": ["OpenAI", "Anthropic", "Perplexity"], "remoteOnly": false, "salaryOnly": false, "postedWithinDays": 7, "maxItems": 25}, "url": "https://apify.com/brioq/remote-jobs-ats-aggregator/examples/ai-company-jobs-past-week"}}</script>
 <script>
 "use strict";
 // Comma or semicolon separated exports, including quoted line breaks.
@@ -560,7 +567,19 @@ if (typeof module !== "undefined") module.exports = jobUpdates;
     $("runNote").textContent = comparison.text;
     return report.checked;
   }
+  function prefilled(parameters) {
+    // A link can only represent a complete, unmodified public input. Never append user data.
+    const choices = config.guide?.url ? [...config.presets,config.guide] : config.presets;
+    const matched = parameters && !busy && !latest.size && choices.find(p =>
+      p.url && Object.keys(p.input).length === Object.keys(parameters).length &&
+      Object.keys(p.input).every(k => Object.hasOwn(parameters,k) &&
+        JSON.stringify(p.input[k]) === JSON.stringify(parameters[k])));
+    $("prefilled").hidden = !matched;
+    $("manual").hidden = Boolean(matched);
+    $("direct").href = matched ? matched.url : config.actor;
+  }
   function preview() {
+    prefilled(null);
     if (report && report.search !== searchKey()) showReport();
     $("clearReport").disabled = busy;
     $("copyNote").textContent = "";
@@ -570,6 +589,7 @@ if (typeof module !== "undefined") module.exports = jobUpdates;
         throw new Error("Import the full export from this run before copying the next input. Clear the report check only if you intend to skip this export.");
       }
       const parameters = jobUpdates.input(config, choice, latest);
+      prefilled(parameters);
       $("json").textContent = JSON.stringify(parameters, null, 2);
       $("cost").textContent = money.format(Number(config.rate) * choice.limit);
       $("copy").disabled = $("download").disabled = busy;
