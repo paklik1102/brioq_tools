@@ -17,7 +17,7 @@ Domain review also includes a sample. Compare registry expiry dates and check ag
 
 ## n8n salary workflow
 
-Open [the interactive demo](https://paklik1102.github.io/brioq_tools/n8n-job-salary-bands.html) to try the sample or convert a full brioq JSON export locally. Import [the workflow JSON](https://paklik1102.github.io/brioq_tools/n8n-job-pay-bands.json) into n8n. Run manually to export three rows from two fictional jobs. Download **salary-bands.csv** from the last node. No API calls or credentials. For real results, replace the sample node with Apify Get Dataset Items and use one full job per item. Review your n8n storage settings before importing any data.
+Open [the interactive demo](https://paklik1102.github.io/brioq_tools/n8n-job-salary-bands.html) to try the sample or convert a full brioq JSON export locally. Import [the workflow JSON](https://paklik1102.github.io/brioq_tools/n8n-job-pay-bands.json) into n8n. Run manually to export three rows from two fictional jobs. Download **salary-bands.csv** from the last node. No API calls or credentials. For real results, replace the jobs array in **Job input** with a full brioq JSON export. Review your n8n storage settings before importing any data.
 
 ## Editable Apify examples
 

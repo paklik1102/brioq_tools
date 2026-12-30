@@ -153,19 +153,25 @@ button:disabled{opacity:.55;cursor:default}
     </details>
     <p class="muted" id="payStatus" role="status"></p>
     <div id="previewRows" aria-live="polite" style="overflow-wrap:anywhere"></div>
+    <div id="afterPreview" hidden>
+      <p class="muted" id="nextStep"></p>
+      <div class="actions"><button type="button" id="saveInput" class="quiet">Download n8n input ↓</button>
+        <a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay" id="realJobs">Open pay search ↗</a></div>
+      <p class="muted">Paste the input file’s contents into <b>Job input</b> in Fixed mode. It contains the jobs, not the workflow.</p>
+    </div>
     <noscript>Enable JavaScript for the sample or download the workflow above.</noscript>
   </section>
 </div>
 <div class="grid">
   <section class="panel"><h2>Try it in n8n</h2>
-    <ol><li>Download the JSON. In a new workflow, use the import menu to open the file. Review both Code nodes.</li>
+    <ol><li>Download the JSON. In a new workflow, use the import menu to open the file. Review <b>Job input</b> and the validation in <b>Split salary bands</b>.</li>
       <li>Run the workflow manually. The last node produces <code>salary-bands.csv</code>. Download it from the binary output. Check for three data rows from two listings.</li>
       <li>Compare the first two rows. The US and Canada bands share a job ID. The last row has blank pay fields. It never implies a zero salary.</li></ol>
     <p class="muted">n8n may retain execution data. Use a workspace you trust. The sample runs without Apify.</p>
   </section>
   <section class="panel"><h2>Use your own job data</h2>
     <ol><li>Use an existing brioq dataset or open the <a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay">remote jobs with pay example</a>. Check spending limits first. At list price the example costs up to $0.05 for 25 results.</li>
-      <li>Replace the sample node with Apify’s <b>Get Dataset Items</b>. Select one completed run. Use n8n credentials and pass one full job per item, including <code>salaryRanges</code>.</li>
+      <li>Export all fields as JSON. In <b>Job input</b>, replace the array under <code>jobs</code> with the full array from your file. Keep the outer object and use Fixed mode. Never paste job data into the Code node.</li>
       <li>Use the CSV or connect a spreadsheet to <b>Split salary bands</b> for row-by-row output. Group by <code>jobId</code> to count openings. Compare only matching currencies and periods.</li></ol>
   </section>
 </div>
@@ -243,24 +249,7 @@ exportTable.download = function(data, name, type = "application/json") {
 };
 if (typeof module !== "undefined") module.exports = exportTable;
 
-// Fictional jobs only. Replace this node with one item per job from an existing dataset.
-function sampleJobs() {
-  return [
-    {json:{
-      id:"ashby:sample-1", source:"ashby", company:"Northstar Studio", title:"Platform engineer",
-      url:"https://example.org/jobs/1", attribution:"Fictional example", location:"Remote",
-      salaryRanges:[
-        {label:"US",min:120000,max:155000,currency:"USD",period:"year"},
-        {label:"Canada",min:130000,max:160000,currency:"CAD",period:"year"}
-      ]
-    }},
-    {json:{
-      id:"greenhouse:sample-2", source:"greenhouse", company:"Juniper Labs", title:"Product designer",
-      url:"https://example.org/jobs/2", attribution:"Fictional example", location:"London", salaryRanges:[]
-    }}
-  ];
-}
-
+const sampleJobs = [{"id": "ashby:sample-1", "source": "ashby", "company": "Northstar Studio", "title": "Platform engineer", "url": "https://example.org/jobs/1", "attribution": "Fictional example", "location": "Remote", "salaryRanges": [{"label": "US", "min": 120000, "max": 155000, "currency": "USD", "period": "year"}, {"label": "Canada", "min": 130000, "max": 160000, "currency": "CAD", "period": "year"}]}, {"id": "greenhouse:sample-2", "source": "greenhouse", "company": "Juniper Labs", "title": "Product designer", "url": "https://example.org/jobs/2", "attribution": "Fictional example", "location": "London", "salaryRanges": []}];
 // n8n Code node, Run Once for All Items. Use full dataset items from one run.
 function salaryRows(items) {
   const ids = new Set();
@@ -313,10 +302,12 @@ function salaryRows(items) {
   const get = id => document.getElementById(id);
   const amounts = new Intl.NumberFormat("en-US", {maximumFractionDigits: 8});
   const save = get("saveRows"), input = get("payFile"), status = get("payStatus");
-  let rows = [], name, generation = 0;
+  let rows = [], batch = [], name, generation = 0;
   function clear(message) {
     generation++;
     rows = [];
+    batch = [];
+    get("afterPreview").hidden = true;
     save.disabled = true;
     save.textContent = "Download CSV ↓";
     get("jobSource").textContent = "No data";
@@ -324,8 +315,10 @@ function salaryRows(items) {
     get("previewRows").replaceChildren();
     status.textContent = message;
   }
-  function show(items, sample) {
+  function show(jobs, sample) {
+    const items = jobs.map(json => ({json}));
     rows = salaryRows(items).map(item => item.json);
+    batch = jobs;
     name = sample ? "sample-pay-bands.csv" : "salary-bands.csv";
     get("jobSource").textContent = sample ? "Two fictional jobs" : "Your export";
     get("rowTotal").textContent = rows.length + (rows.length === 1 ? " row" : " rows");
@@ -347,11 +340,15 @@ function salaryRows(items) {
     }
     save.textContent = sample ? "Download sample CSV ↓" : "Download full CSV ↓";
     save.disabled = false;
+    get("afterPreview").hidden = false;
+    get("nextStep").textContent = sample ?
+      "Ready for real jobs? Review the prefilled search on Apify or test the same input in n8n." :
+      "Your CSV and n8n input are ready. The input includes all fields from your original file. Keep it private.";
   }
   get("preview").onclick = () => {
     input.value = "";
     clear("");
-    show(sampleJobs(), true);
+    show(sampleJobs, true);
   };
   get("clearPay").onclick = () => {
     input.value = "";
@@ -372,10 +369,13 @@ function salaryRows(items) {
     if (current !== generation) return;
     if (!Array.isArray(jobs) || !jobs.length) return clear("Choose a nonempty array of full job records.");
     try {
-      show(jobs.map(json => ({json})), false);
+      show(jobs, false);
     } catch (err) {
       clear(err.message);
     }
+  };
+  get("saveInput").onclick = () => {
+    if (batch.length) exportTable.download(JSON.stringify({jobs:batch}, null, 2), "job-input.json");
   };
   save.onclick = () => {
     if (!rows.length) return;

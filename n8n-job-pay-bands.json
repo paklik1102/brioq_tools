@@ -14,25 +14,39 @@
       "parameters": {}
     },
     {
-      "name": "Two fictional jobs",
+      "name": "Job input",
       "id": "657f989c-addc-4015-bf04-e547706a5b43",
       "position": [
-        240,
+        224,
         160
       ],
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
       "parameters": {
-        "mode": "runOnceForAllItems",
-        "language": "javaScript",
-        "jsCode": "// Fictional jobs only. Replace this node with one item per job from an existing dataset.\nfunction sampleJobs() {\n  return [\n    {json:{\n      id:\"ashby:sample-1\", source:\"ashby\", company:\"Northstar Studio\", title:\"Platform engineer\",\n      url:\"https://example.org/jobs/1\", attribution:\"Fictional example\", location:\"Remote\",\n      salaryRanges:[\n        {label:\"US\",min:120000,max:155000,currency:\"USD\",period:\"year\"},\n        {label:\"Canada\",min:130000,max:160000,currency:\"CAD\",period:\"year\"}\n      ]\n    }},\n    {json:{\n      id:\"greenhouse:sample-2\", source:\"greenhouse\", company:\"Juniper Labs\", title:\"Product designer\",\n      url:\"https://example.org/jobs/2\", attribution:\"Fictional example\", location:\"London\", salaryRanges:[]\n    }}\n  ];\n}\n\nreturn sampleJobs();"
+        "mode": "raw",
+        "jsonOutput": "{\n  \"jobs\": [\n    {\n      \"id\": \"ashby:sample-1\",\n      \"source\": \"ashby\",\n      \"company\": \"Northstar Studio\",\n      \"title\": \"Platform engineer\",\n      \"url\": \"https://example.org/jobs/1\",\n      \"attribution\": \"Fictional example\",\n      \"location\": \"Remote\",\n      \"salaryRanges\": [\n        {\n          \"label\": \"US\",\n          \"min\": 120000,\n          \"max\": 155000,\n          \"currency\": \"USD\",\n          \"period\": \"year\"\n        },\n        {\n          \"label\": \"Canada\",\n          \"min\": 130000,\n          \"max\": 160000,\n          \"currency\": \"CAD\",\n          \"period\": \"year\"\n        }\n      ]\n    },\n    {\n      \"id\": \"greenhouse:sample-2\",\n      \"source\": \"greenhouse\",\n      \"company\": \"Juniper Labs\",\n      \"title\": \"Product designer\",\n      \"url\": \"https://example.org/jobs/2\",\n      \"attribution\": \"Fictional example\",\n      \"location\": \"London\",\n      \"salaryRanges\": []\n    }\n  ]\n}",
+        "options": {}
+      }
+    },
+    {
+      "name": "One item per job",
+      "id": "b3919cf8-608c-4690-a50a-4024cc9aefa4",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        448,
+        160
+      ],
+      "parameters": {
+        "fieldToSplitOut": "jobs",
+        "options": {}
       }
     },
     {
       "name": "Split salary bands",
       "id": "ddd4c9df-9ebe-4463-a5a6-c1a982b125e4",
       "position": [
-        480,
+        688,
         160
       ],
       "type": "n8n-nodes-base.code",
@@ -49,7 +63,7 @@
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.1,
       "position": [
-        720,
+        912,
         160
       ],
       "parameters": {
@@ -66,14 +80,14 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -592,
-        -64
+        -608,
+        -96
       ],
       "parameters": {
-        "width": 512,
-        "height": 640,
+        "width": 528,
+        "height": 704,
         "color": 1,
-        "content": "### How it works\n\nRecruiters and analysts can compare regional pay without counting one opening twice. Start manually. Two fictional listings become three CSV rows. The US and Canadian bands share a job ID. The second job has no structured pay, so its amount cells stay blank. Compare only matching currencies and periods. Count unique job IDs to count openings.\n\n### Setup\n\nUse n8n with JavaScript Code nodes enabled. No account with a data provider is required. Run the workflow, inspect **Split salary bands**, then download **salary-bands.csv** from the last node. Repeating a run creates a fresh file.\n\n### Customization\n\nReplace **Two fictional jobs** with one full item per job from a single export. Follow the sample schema, including source, ID, attribution, URL and the salaryRanges array. An empty array keeps the listing for review. Duplicate IDs, missing fields or reversed bounds stop the export. Fix the indicated item and rerun. Check execution retention settings before processing your own data.\n\n[Input examples and setup guide](https://paklik1102.github.io/brioq_tools/n8n-job-salary-bands.html)"
+        "content": "### How it works\n\nRecruiters and analysts can compare regional pay without counting one opening twice. Start manually. Two fictional listings become three CSV rows. The US and Canadian bands share a job ID. The second job has no structured pay, so its amount cells stay blank. Compare only matching currencies and periods. Count unique job IDs to count openings.\n\n### Setup\n\nUse n8n with JavaScript Code nodes enabled. No account with a data provider is required. Run the workflow, inspect **Split salary bands**, then download **salary-bands.csv** from the last node. Repeating a run creates a fresh file.\n\n### Customization\n\nIn **Job input**, keep JSON Output in Fixed mode. Replace the array under jobs with one full export, following the sample schema. Keep the outer object. Do not paste data into the Code node. Check workflow access and retention before saving real data.\n\n**One item per job** separates the batch. No jobs means no file. A job with an empty salaryRanges array stays in the CSV for review. Duplicate IDs, missing fields and inverted ranges stop the export. Correct the indicated job before rerunning.\n\n[Input examples and setup guide](https://paklik1102.github.io/brioq_tools/n8n-job-salary-bands.html)"
       }
     },
     {
@@ -86,10 +100,10 @@
         0
       ],
       "parameters": {
-        "width": 448,
+        "width": 656,
         "height": 384,
         "color": 7,
-        "content": "## 1. Choose a batch\nRun the sample first. Keep one item per opening when connecting your data."
+        "content": "## 1. Choose a batch\nReplace the sample jobs array in Job input. Keep JSON Output in Fixed mode."
       }
     },
     {
@@ -98,7 +112,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        432,
+        640,
         0
       ],
       "parameters": {
@@ -114,14 +128,25 @@
       "main": [
         [
           {
-            "node": "Two fictional jobs",
+            "node": "Job input",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Two fictional jobs": {
+    "Job input": {
+      "main": [
+        [
+          {
+            "node": "One item per job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per job": {
       "main": [
         [
           {
