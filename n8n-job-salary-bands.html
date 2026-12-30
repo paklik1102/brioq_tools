@@ -138,6 +138,7 @@ button:disabled{opacity:.55;cursor:default}
     <h1>Turn job listings into salary rows.</h1>
     <p class="lede">Split a job’s regional pay bands into rows for a spreadsheet. Keep the original currencies, periods and job IDs. Flag jobs with no structured pay.</p>
     <div class="actions"><a class="btn" href="n8n-job-pay-bands.json" download>Download n8n JSON ↓</a><a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay">Get job data on Apify ↗</a></div>
+    <p class="muted">Code nodes disabled? <a href="https://github.com/paklik1102/brioq_tools/releases/download/v1.2.0/n8n-job-pay-bands-native.json">Download the built-in nodes version from GitHub ↓</a> Both workflows take the same input and produce the same sample CSV. Import just one.</p>
     <p class="muted">Want current listings? <a href="remote-jobs-with-published-pay.html">Preview the input</a> for Ramp, Cohere and n8n. Up to $0.05 for 25 jobs at list price. Opening the example starts no run.</p>
     <p class="muted">The template runs manually with fictional data. It has no credentials, API calls, schedules or external writes. You need your own n8n instance to import it.</p>
   </div>
@@ -156,15 +157,16 @@ button:disabled{opacity:.55;cursor:default}
     <div id="afterPreview" hidden>
       <p class="muted" id="nextStep"></p>
       <div class="actions"><button type="button" id="saveInput" class="quiet">Download n8n input ↓</button>
-        <a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay" id="realJobs">Open pay search ↗</a></div>
-      <p class="muted">Paste the input file’s contents into <b>Job input</b> in Fixed mode. It contains the jobs, not the workflow.</p>
+        <a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay" id="realJobs">Review remote jobs with pay ↗</a></div>
+      <p class="muted">The live search is limited to 25 jobs. At list price, that’s up to $0.05 if you run it with these settings. Opening it is free.</p>
+      <p class="muted">Paste the input file’s contents into <b>Job input</b> in Fixed mode. Use this file for job data only. Import the workflow separately.</p>
     </div>
     <noscript>Enable JavaScript for the sample or download the workflow above.</noscript>
   </section>
 </div>
 <div class="grid">
   <section class="panel"><h2>Try it in n8n</h2>
-    <ol><li>Download the JSON. In a new workflow, use the import menu to open the file. Review <b>Job input</b> and the validation in <b>Split salary bands</b>.</li>
+    <ol><li>Download the workflow JSON. In a new workflow, use the import menu to open the file. Review <b>Job input</b> and the validation steps before running it.</li>
       <li>Run the workflow manually. The last node produces <code>salary-bands.csv</code>. Download it from the binary output. Check for three data rows from two listings.</li>
       <li>Compare the first two rows. The US and Canada bands share a job ID. The last row has blank pay fields. It never implies a zero salary.</li></ol>
     <p class="muted">n8n may retain execution data. Use a workspace you trust. The sample runs without Apify.</p>
