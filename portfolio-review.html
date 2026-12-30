@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Domain age and expiry comparison | brioq</title>
+<style>
+:root{--ink:#182c42;--blue:#1c4661;--dim:#536578;--edge:#d8dfe0;--bg:#f5f6f3;--warm:#9e4317}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(1140px,93%);margin:auto;padding:22px 0 44px}
+header,.row,.actions,footer,.brand,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,footer{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid #c9d2d5}
+.brand{font-size:20px;letter-spacing:-.6px;font-weight:720}
+.brand small{font-weight:500;letter-spacing:0;border-left:1px solid #ccd4d6;padding-left:12px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(34px,5vw,57px)/1.1 Georgia,serif;letter-spacing:-1.6px;margin:27px 0 11px}
+h2{font-size:19px;line-height:1.25;letter-spacing:-.4px}
+.intro{color:var(--dim);max-width:78ch;font-size:16px;margin-bottom:21px}
+a{color:#145575;text-underline-offset:4px;font-weight:620}
+small,footer,.note{font-size:13px;color:var(--dim)}
+button,select,input,.upload{font:inherit;color:inherit;min-height:39px;border-radius:8px;border:1px solid #bccbd1;background:white;padding:7px 12px;max-width:100%}
+button,.upload{font-size:14px;font-weight:620;cursor:pointer}
+button:hover:enabled,.upload:hover{background:#eaf1f4}
+button:disabled,.upload.off{opacity:.48;cursor:default}
+:focus-visible,.upload:focus-within{outline:3px solid #2382bb;outline-offset:3px}
+.panel,.metrics{border-radius:15px;background:white;border:1px solid var(--edge);margin-top:17px}
+.panel{padding:21px 24px}
+.loaders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:17px}
+.upload{display:grid;gap:3px;padding:14px;position:relative}
+.upload:first-child{color:white;background:var(--blue);border-color:var(--blue)}
+.upload:first-child small{color:#dae8ef}
+.upload input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:inherit}
+.upload small{font-weight:450;overflow-wrap:anywhere}
+.status{font-size:14px;margin-top:15px;color:var(--dim);overflow-wrap:anywhere}
+.error,.warn{color:var(--warm);background:#fff1e6;padding:9px 12px;border-radius:8px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 0}
+.metrics div{display:grid;padding:2px 22px;gap:4px;border-left:1px solid var(--edge)}
+.metrics div:first-child{border-left:0}
+strong{font:600 27px/1.2 "Segoe UI",sans-serif;letter-spacing:-.6px}
+.panel p,.filters{margin-top:13px}
+.filters label{display:grid;gap:5px;min-width:0;font-weight:600;font-size:13px}
+.filters input,.filters select{font-size:14px;font-weight:400;width:100%}
+.filters{align-items:end}
+.filters label:first-child{flex:1 1 180px}
+.scroll{overflow:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.4}
+td,th{padding:12px 10px;border-bottom:1px solid #e6ebed;text-align:left;overflow-wrap:anywhere}
+th{font-weight:600;color:var(--dim);font-size:12px;background:#f3f6f7;white-space:nowrap}
+td:first-child{font-weight:650;min-width:153px}
+td.date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.flag{color:var(--warm);font-weight:600}
+pre{padding:14px 18px;border-radius:10px;background:var(--ink);color:#f1f7fb;font:14px/1.5 Consolas,monospace;overflow:auto;max-height:260px}
+.confirm{display:flex;gap:9px;align-items:start;font-size:14px;margin-top:16px}
+.confirm input{accent-color:var(--blue);margin-top:4px;min-height:16px;width:16px;flex:none}
+summary{cursor:pointer;margin-top:18px;font-weight:650}
+footer{margin-top:18px}
+[hidden]{display:none!important}
+@media(max-width:725px){.panel{padding:16px}.loaders{grid-template-columns:1fr;gap:8px}.upload{padding:10px 13px}
+.metrics{grid-template-columns:repeat(2,1fr);row-gap:15px}.metrics div{padding:0 15px}.metrics div:nth-child(3){border:0}
+.filters label{flex:1 1 135px}.filters label:first-child{flex-basis:100%}header .brand small{display:none}.intro{font-size:15px}}
+</style>
+<link rel="canonical" href="https://paklik1102.github.io/brioq_tools/portfolio-review.html">
+<meta property="og:url" content="https://paklik1102.github.io/brioq_tools/portfolio-review.html">
+<meta name="description" content="Compare two RDAP exports. Review missing dates, registration age and changes in registry expiry. Try fictional data in your browser.">
+<meta property="og:description" content="Compare two RDAP exports. Review missing dates, registration age and changes in registry expiry. Try fictional data in your browser.">
+<meta property="og:title" content="Domain age and expiry comparison | brioq">
+</head>
+<body>
+<main><nav style="margin:12px 0"><a href="index.html">← All guides</a></nav>
+<header><div class="brand"><svg viewBox="0 0 33 33" width="32" height="32" aria-hidden="true"><rect width="33" height="33" rx="9" fill="#1c4661"/><path d="M8 10h12M8 16h17M8 22h8" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/><circle cx="23" cy="22" r="2.5" fill="#ffb378"/></svg>
+brioq <small>RDAP · Portfolio review</small></div>
+<small>Local files only · No uploads</small></header>
+<h1>Review domain age and expiry</h1>
+<p class="intro">Find missing dates and compare registry records across two checks. Confirm every renewal deadline with your registrar.</p>
+<noscript>This file needs JavaScript to read an export on your device.</noscript>
+<section class="panel">
+<div class="row"><h2>Open a portfolio</h2><div class="actions"><button id="demo">Try sample data</button><button id="clear">Clear files</button></div></div>
+<p class="note">Use the <b>full dataset JSON</b> for age and expiry, or <b>Portfolio expiry review</b> for expiry only. Load the latest run first. Replacing it clears the comparison and report.</p>
+<div class="loaders">
+<label class="upload">1 · Latest results<small id="currentName">Choose CSV or JSON</small><input id="current" type="file" accept=".csv,.json" aria-label="Choose latest results"></label>
+<label class="upload">2 · Earlier results<small id="priorName">Optional comparison</small><input id="prior" type="file" accept=".csv,.json" aria-label="Choose earlier results"></label>
+<label class="upload">3 · Lookup report<small id="reportName">Optional LOOKUP-REPORT.json</small><input id="report" type="file" accept=".json" aria-label="Choose lookup report"></label>
+</div>
+<p id="status" class="status" role="status">Files stay in this tab. Closing it clears all records.</p>
+</section>
+<div id="results" hidden>
+<div class="metrics">
+<div><small>Domains checked</small><strong id="total"></strong></div>
+<div><small>With an expiry</small><strong id="dated"></strong></div>
+<div><small>Missing expiry</small><strong id="missing"></strong></div>
+<div><small>No registry record</small><strong id="notFound"></strong></div>
+</div>
+<section class="panel">
+<div class="row"><h2>Registry dates</h2><small>Earliest first · UTC</small></div>
+<div class="filters">
+<label>Find a domain<input type="search" id="query" autocomplete="off" placeholder="Search this export"></label>
+<label>Show<select id="filter"><option value="all">All results</option><option value="missing">Missing expiry</option><option value="age">Known registration age</option><option value="unknownAge">Age unavailable</option><option value="available">No record found</option><option value="changed" id="changed">Changed status or expiry</option><option value="new" id="firstSeen">First seen in comparison</option></select></label>
+<label>Expiry on or before<input type="date" id="cutoff"></label>
+<button id="reset">Reset filters</button>
+</div>
+<p id="comparison" class="note"></p>
+<div class="scroll" tabindex="0" aria-label="Scrollable expiry results"><table>
+<thead><tr><th>Domain</th><th>Registry expiry</th><th>Previous</th><th>Comparison</th><th>Created</th><th>Age (days)</th><th>Registrar</th><th>Checked</th><th>Input row</th></tr></thead><tbody id="list"></tbody>
+</table></div>
+<div class="row"><small id="showing" role="status"></small><div class="actions"><button id="export" disabled>Download CSV</button><button id="prev">Previous</button><button id="next">Next</button></div></div>
+<p class="note">Download all matching rows across pages after loading your own export. Keep the original file for future comparisons. Text that resembles a formula starts with <code>[text]</code>. Import text columns as plain text.</p>
+<p class="note">Age counts full days from registry creation to the lookup time. It cannot establish the age of a website. A dash means no creation date was supplied. Check dates if creation falls after the lookup.</p>
+<p class="note">A date filter includes only dated registrations. “No record” does not guarantee that a name is available for purchase.</p>
+</section>
+</div>
+<section class="panel" id="issues" hidden>
+<h2>Lookups to review</h2>
+<p id="overview" class="note"></p>
+<p id="limit" class="warn" hidden></p>
+<details><summary id="breakdown"></summary>
+<div class="scroll" tabindex="0" aria-label="Scrollable unresolved lookups"><table><thead><tr><th>Domain</th><th>Input row</th><th>Reason</th><th>Next step</th></tr></thead><tbody id="problems"></tbody></table></div>
+</details>
+<p id="possible"></p>
+<label class="confirm" id="confirmLabel"><input type="checkbox" id="confirm">I checked that the report matches this run and that none of the proposed names has since been resolved.</label>
+<div id="retry" hidden>
+<p id="fee"></p>
+<pre id="json" tabindex="0" aria-label="Optional retry input JSON"></pre>
+<button id="download">Download retry input</button>
+<p class="note">Wait for temporary limits to clear. If you decide to retry, replace the full Actor input in Apify Console with this JSON. Review all names and your maximum spend first. A confirmed result in a later run can incur a fee.</p>
+</div>
+</section>
+<footer><span id="build"></span><a id="link" target="_blank" rel="noopener noreferrer">View the public example on Apify ↗</a></footer>
+</main>
+<script type="application/json" id="config">{"example": "https://apify.com/brioq/rdap-domain-availability-checker/examples/check-domain-portfolio-expiry-dates", "build": "0.2.1", "rate": 0.003, "concurrency": 1, "labels": {"domain": "Domain", "status": "Registration", "checkedAt": "Checked", "expiresAt": "Registry expiry", "inputIndex": "Input row", "registrar": "Registrar", "createdAt": "Created"}, "checked": "2026-12-30"}</script>
+<script>
+"use strict";
+// Comma or semicolon separated exports, including quoted line breaks.
+function exportTable(text, alias = key => key) {
+  function check(condition, message) { if (!condition) throw new Error(message); }
+  text = text.replace(/^\uFEFF/, "");
+  const table = [];
+  let row = [], field = "", quoted = false, closed = false;
+  const delimiter = text.split(/[\r\n]/, 1)[0].includes(";") ? ";" : ",";
+  for (let i = 0; i <= text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c !== '"') { if (c !== undefined) field += c; }
+      else if (text[i + 1] === '"') { field += '"'; i++; }
+      else { quoted = false; closed = true; }
+    } else if (c === delimiter || c === "\n" || c === "\r" || c === undefined) {
+      row.push(field);
+      field = "";
+      closed = false;
+      if (c !== delimiter) {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        if (row.length > 1 || row[0].trim()) table.push(row);
+        row = [];
+      }
+    } else {
+      check(!closed, "Unexpected text after a quoted CSV field.");
+      if (c === '"') {
+        check(!field, "Unexpected quote in CSV.");
+        quoted = true;
+      } else field += c;
+    }
+  }
+  check(!quoted && table.length, "Choose a complete CSV or JSON export.");
+  const headers = table.shift().map(s => alias(s.trim().toLowerCase()));
+  check(new Set(headers).size === headers.length, "The CSV has duplicate headers.");
+  check(table.every(fields => fields.length === headers.length), "A CSV row has the wrong number of columns.");
+  return { headers, rows: table };
+}
+
+// Review copies only. Quote every field and keep formula-like text visibly marked.
+// Preserve the original exports as the source of truth for future imports.
+exportTable.csv = function(headers, rows) {
+  function field(value) {
+    if (value == null) return '""';
+    if (typeof value === "number" && Number.isFinite(value)) return '"' + String(value) + '"';
+    if (typeof value !== "string") throw new Error("Unexpected data type in an export column.");
+    let text = value.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, " ");
+    if (/^[\s\p{Cf}]*[=+@-]/u.test(text.normalize("NFKC"))) text = "[text] " + text;
+    return '"' + text.replaceAll('"','""') + '"';
+  }
+  const lines = [headers.map(field).join(",")];
+  for (const row of rows) {
+    if (row.length !== headers.length) throw new Error("Incomplete review row.");
+    lines.push(row.map(field).join(","));
+  }
+  return "\ufeff" + lines.join("\r\n") + "\r\n";
+};
+
+exportTable.download = function(data, name, type = "application/json") {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([data], { type }));
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+};
+if (typeof module !== "undefined") module.exports = exportTable;
+
+"use strict";
+const domainReview = (() => {
+  const check = (value, message) => { if (!value) throw new Error(message); };
+  const count = n => Number.isSafeInteger(n) && n >= 0;
+  function domain(value) {
+    check(typeof value === "string" && value.length <= 253 && !/[\r\n]/.test(value) &&
+      /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(value) &&
+      !/\.\d+$/.test(value), "Expected a normalized domain from the RDAP export.");
+    return value;
+  }
+  function timestamp(value) {
+    const match = typeof value === "string" &&
+      /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d{1,6}))?(?:Z|\+00:00)$/.exec(value);
+    check(match && !/[\r\n]/.test(value), "Expected UTC timestamps in the export.");
+    const date = new Date(match[1] + "Z");
+    check(Number.isFinite(date.valueOf()) && date.toISOString().slice(0,19) === match[1],
+      "Invalid calendar date in the export.");
+    return match[1] + "." + (match[2] || "").padEnd(6,"0") + "Z";
+  }
+  // Canonical UTC strings have six fractional digits. Date.parse alone loses microseconds.
+  function ageDays(created, checked) {
+    if (!created || created > checked) return null;
+    const midnight = value => Date.parse(value.slice(0,10) + "T00:00:00Z");
+    const days = (midnight(checked) - midnight(created)) / 86400000;
+    return days - Number(checked.slice(11) < created.slice(11));
+  }
+  function parseJSON(text) {
+    try { return JSON.parse(text); }
+    catch { throw new Error("Choose a complete JSON export."); }
+  }
+  function csv(text, config) {
+    const parse = typeof exportTable === "function" ? exportTable : require("../export_table.js");
+    const names = new Map();
+    for (const [key,label] of Object.entries(config.labels)) {
+      names.set(key.toLowerCase(), key);
+      names.set(label.toLowerCase(), key);
+    }
+    const {headers,rows} = parse(text, h => names.get(h) || h);
+    check(["domain","status","inputIndex","checkedAt","expiresAt"].every(h => headers.includes(h)),
+      "Missing columns. Export the Portfolio expiry review view.");
+    return rows.map(values => {
+      const row = Object.fromEntries(headers.map((h,i) => [h,values[i]]));
+      check(/^[1-9]\d*$/.test(row.inputIndex), "Invalid input row number.");
+      row.inputIndex = Number(row.inputIndex);
+      if (Object.hasOwn(row,"available")) {
+        check(/^(true|false)$/i.test(row.available), "Expected a true or false availability value.");
+        row.available = row.available.toLowerCase() === "true";
+      }
+      return row;
+    });
+  }
+  function results(text, config) {
+    const clean = text.replace(/^\uFEFF/,"").trim();
+    check(clean, "Choose a non-empty file.");
+    const rows = /^[\[{]/.test(clean) ? parseJSON(clean) : csv(clean, config);
+    check(Array.isArray(rows), "Choose dataset results. Import LOOKUP-REPORT separately.");
+    const data = new Map(), seen = new Set();
+    for (const row of rows) {
+      check(row && typeof row === "object" && count(row.inputIndex) && row.inputIndex > 0 &&
+        ["registered","available"].includes(row.status), "Use the current Actor’s confirmed results.");
+      const name = domain(row.domain), registered = row.status === "registered";
+      check(!data.has(name) && !seen.has(row.inputIndex), "Repeated domain or input row. Use one export per file.");
+      check(!Object.hasOwn(row,"available") || row.available === !registered, "Conflicting registration status.");
+      check(registered || name.split(".").length === 2, "Cannot verify availability for a subdomain.");
+      check(!registered || Object.hasOwn(row,"expiresAt"), "Missing expiry column. Choose the portfolio view.");
+      const expiry = row.expiresAt == null || row.expiresAt === "" ? null : timestamp(row.expiresAt);
+      check(registered || !expiry, "Conflicting registry expiry.");
+      check(row.registrar == null || typeof row.registrar === "string", "Unexpected registrar field.");
+      const created = row.createdAt == null || row.createdAt === "" ? null : timestamp(row.createdAt);
+      check(registered || !created, "Conflicting registry creation date.");
+      const checked = timestamp(row.checkedAt);
+      data.set(name, {name, registered, index:row.inputIndex, checked, created, age:ageDays(created,checked),
+        expiry, registrar:row.registrar || ""});
+      seen.add(row.inputIndex);
+    }
+    return data;
+  }
+  function compare(current, prior) {
+    const rows = [];
+    for (const item of current.values()) {
+      const old = prior?.get(item.name);
+      let change = "";
+      if (old) {
+        check(item.checked >= old.checked, "The earlier export includes a newer check. Verify the file order.");
+        if (old.registered !== item.registered) change = "Status changed";
+        else if (old.expiry !== item.expiry) {
+          change = !item.expiry ? "Date missing" : !old.expiry ? "Date added" :
+            item.expiry < old.expiry ? "Earlier" : "Later";
+        }
+        check(!change || item.checked !== old.checked, "One check time has conflicting records.");
+      } else if (prior) change = "First seen";
+      rows.push({...item, change, previous:old?.expiry || null, previousChecked:old?.checked || null,
+        previousStatus:old ? (old.registered ? "registered" : "available") : null});
+    }
+    const absent = prior ? Array.from(prior.keys()).filter(name => !current.has(name)).length : 0;
+    const key = row => row.expiry || (row.registered ? "A" : "B");
+    rows.sort((a,b) => key(a).localeCompare(key(b)) || a.name.localeCompare(b.name));
+    return {rows,absent};
+  }
+  function filterRows(list, search, mode, cutoff) {
+    const query = search.trim().toLowerCase();
+    return list.filter(r => {
+      if (!r.name.includes(query) || (cutoff && (!r.expiry || r.expiry.slice(0,10) > cutoff))) return false;
+      if (mode === "missing") return r.registered && !r.expiry;
+      if (mode === "available") return !r.registered;
+      if (mode === "age") return r.age != null;
+      if (mode === "unknownAge") return r.registered && r.age == null;
+      if (mode === "changed") return r.change && r.change !== "First seen";
+      if (mode === "new") return r.change === "First seen";
+      return true;
+    });
+  }
+  function reviewCSV(visible) {
+    check(visible.length, "No matching results to export.");
+    const table = typeof exportTable === "function" ? exportTable : require("../export_table.js");
+    return table.csv(["domain","currentStatus","expiryUTC","previousStatus","previousExpiryUTC","comparison",
+      "registrar","checkedUTC","previousCheckUTC","inputIndex","createdUTC","ageDaysAtCheck"], visible.map(r =>
+        [r.name,r.registered ? "registered" : "available",r.expiry,r.previousStatus,r.previous,
+          r.change || (r.previousChecked ? "Same" : ""),r.registrar,r.checked,r.previousChecked,r.index,r.created,r.age]));
+  }
+  function diagnostics(text, current) {
+    const report = parseJSON(text.replace(/^\uFEFF/,""));
+    check(report && typeof report === "object", "Choose LOOKUP-REPORT in JSON format.");
+    const {inputCount, duplicates, uniqueDomains, results:delivered, unprocessed, unresolved, stoppedAtLimit} = report;
+    check([inputCount, duplicates, uniqueDomains, delivered, unprocessed].every(count) &&
+      typeof stoppedAtLimit === "boolean" && Array.isArray(unresolved) &&
+      inputCount - duplicates - delivered - unprocessed === unresolved.length &&
+      (uniqueDomains > 0 || duplicates === 0), "Inconsistent lookup counts.");
+    check((current?.size || 0) === delivered, "The count differs. Load the full result file from this run first.");
+    const positions = new Set(), names = new Set();
+    function remember(index,name) {
+      check(count(index) && index > 0 && index <= inputCount && !positions.has(index),
+        "A row number is invalid or overlaps a result. Check the two files.");
+      positions.add(index);
+      if (name !== null) {
+        check(!names.has(name), "A domain occurs twice or already has a result.");
+        names.add(name);
+      }
+    }
+    if (current) for (const row of current.values()) remember(row.index,row.name);
+    const problems = [], retry = [];
+    let invalid = 0;
+    for (const item of unresolved) {
+      check(item && ["invalid","unsupported_tld","unconfirmed","rate_limited","error"].includes(item.status),
+        "Unrecognized lookup status.");
+      const name = item.status === "invalid" ? null : domain(item.domain);
+      if (name === null) invalid++;
+      remember(item.inputIndex,name);
+      let transient = (item.status === "rate_limited" && item.httpStatus === 429 && item.reason == null) ||
+        (item.status === "error" && ((item.reason === "network" && item.httpStatus == null) ||
+        (item.reason == null && [408,500,502,503,504].includes(item.httpStatus))));
+      // A second normalization would remove another www prefix. Never change the requested name.
+      if (transient) {
+        try {
+          transient = !/^www\..+\./.test(name) && new URL("https://" + name).hostname === name;
+        } catch { transient = false; }
+      }
+      if (transient) retry.push(name);
+      problems.push({index:item.inputIndex, name, status:item.status, transient});
+    }
+    check(inputCount - duplicates - invalid === uniqueDomains &&
+      uniqueDomains - unprocessed === names.size, "Unique domain count does not match the results.");
+    return {problems, retry, unprocessed, stoppedAtLimit, duplicates, delivered, inputCount};
+  }
+  function retryPlan(review, config, confirmed) {
+    if (!review || confirmed !== true || review.stoppedAtLimit || review.unprocessed ||
+        !review.retry.length) return null;
+    return {domains:review.retry.slice(), maxConcurrency:config.concurrency};
+  }
+  return {results, compare, diagnostics, retryPlan, filterRows, reviewCSV};
+})();
+if (typeof module !== "undefined") module.exports = domainReview;
+
+</script>
+<script>
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id), config = JSON.parse($("config").textContent);
+  let latest = null, earlier = null, report = null, list = [], offset = 0, demo = false, busy = false;
+  const pageSize = 50;
+  let visible = [];
+  const money = new Intl.NumberFormat("en-US", {style:"currency",currency:"USD",maximumFractionDigits:8});
+  $("build").textContent = "Actor " + config.build + " · Example checked " + config.checked + " UTC";
+  $("link").href = config.example;
+  function note(text, error = false) {
+    $("status").textContent = text;
+    $("status").classList.toggle("error",error);
+  }
+  function row(values, warning = false) {
+    const tr = document.createElement("tr");
+    values.forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value;
+      if (/^\d{4}-\d\d-\d\d$/.test(value)) td.className = "date";
+      tr.append(td);
+    });
+    if (warning) tr.firstElementChild.className = "flag";
+    return tr;
+  }
+  function show() {
+    visible = domainReview.filterRows(list, $("query").value, $("filter").value, $("cutoff").value);
+    $("export").disabled = demo || busy || !visible.length;
+    $("export").textContent = "Download CSV (" + visible.length + ")";
+    const end = Math.min(visible.length,offset + pageSize);
+    const dates = visible.slice(offset,end).map(r => row([
+      r.name,r.expiry?.slice(0,10) || (r.registered ? "Missing date" : "No record"),
+      r.previous?.slice(0,10) || "—",r.change || (earlier ? "Same" : "—"),
+      r.created?.slice(0,10) || "—",r.age ?? (r.created ? "Check dates" : "—"),
+      r.registrar || "—",r.checked.slice(0,10),r.index],!r.expiry || Boolean(r.change)));
+    $("list").replaceChildren(...dates);
+    $("showing").textContent = end ? (offset+1) + "–" + end + " of " + visible.length : "No matching results";
+    $("prev").disabled = offset === 0;
+    $("next").disabled = end >= visible.length;
+  }
+  function resetFilters() {
+    $("query").value = $("cutoff").value = "";
+    $("filter").value = "all";
+    offset = 0;
+    show();
+  }
+  function refreshResults() {
+    const review = latest ? domainReview.compare(latest,earlier) : {rows:[],absent:0};
+    list = review.rows;
+    $("results").hidden = !latest;
+    $("total").textContent = list.length;
+    $("dated").textContent = list.filter(r => r.expiry).length;
+    $("missing").textContent = list.filter(r => r.registered && !r.expiry).length;
+    $("notFound").textContent = list.filter(r => !r.registered).length;
+    $("changed").disabled = $("firstSeen").disabled = !earlier;
+    $("comparison").textContent = earlier
+      ? "Comparing status and expiry only. " + review.absent +
+        " earlier domains are absent from this export. This cannot establish a lapse."
+      : "Add an earlier export to compare status and registry expiry for matching domain names.";
+    resetFilters();
+  }
+  function plan() {
+    return domainReview.retryPlan(report,config,!demo && !busy && $("confirm").checked);
+  }
+  function refreshPlan() {
+    const input = plan();
+    $("retry").hidden = !input;
+    $("json").textContent = input ? JSON.stringify(input,null,2) : "";
+    $("fee").textContent = input ? input.domains.length + " names · Up to " +
+      money.format(input.domains.length * config.rate) + " in result fees at the verified list price." : "";
+  }
+  function diagnostics() {
+    $("confirm").checked = false;
+    $("issues").hidden = !report;
+    $("problems").replaceChildren();
+    refreshPlan();
+    if (!report) return;
+    const blocked = report.stoppedAtLimit || report.unprocessed;
+    const labels = {invalid:"Correct the original entry",unsupported_tld:"Consult the registry",
+      unconfirmed:"Confirm with the registrar",rate_limited:"Review the limit",error:"Review the response"};
+    $("overview").textContent = report.inputCount + " inputs · " + report.delivered +
+      " results · " + report.duplicates + " duplicates · " + report.unprocessed + " unprocessed";
+    $("limit").hidden = !blocked;
+    $("limit").textContent = (report.stoppedAtLimit ? "The spending limit was reached. " : "") +
+      "Check your original list, missing results and limit before preparing any retry.";
+    $("breakdown").textContent = report.problems.length + " unresolved entries";
+    for (const item of report.problems) {
+      $("problems").append(row([item.name || "Invalid input", item.index,
+        item.status.replaceAll("_"," "), item.transient ? "Retry later" : labels[item.status]]));
+    }
+    const allowed = !demo && !blocked && report.retry.length;
+    $("confirmLabel").hidden = !allowed;
+    $("possible").textContent = allowed ?
+      report.retry.length + " temporary failures. Counts can agree even when files come from different runs. Check the list first." :
+      demo ? "Sample data only. No retry input is created." : "No retry input prepared.";
+  }
+  function reset() {
+    latest = earlier = report = null;
+    demo = false;
+    $("currentName").textContent = "Choose CSV or JSON";
+    $("priorName").textContent = "Optional comparison";
+    $("reportName").textContent = "Optional LOOKUP-REPORT.json";
+    $("problems").closest("details").open = false;
+    refreshResults();
+    diagnostics();
+  }
+  function lock() {
+    for (const id of ["current","prior","report"]) {
+      const input = $(id);
+      input.disabled = busy || (id === "prior" && (!latest || demo)) || (id === "report" && demo);
+      input.parentElement.classList.toggle("off",input.disabled);
+    }
+    $("demo").disabled = busy || Boolean((latest || report) && !demo);
+    $("clear").disabled = busy;
+    $("export").disabled = demo || busy || !visible.length;
+  }
+  for (const id of ["current","prior","report"]) {
+    $(id).onchange = async () => {
+      const file = $(id).files[0];
+      $(id).value = "";
+      if (!file || busy) return;
+      busy = true;
+      lock();
+      if (id === "current") reset();
+      if (id === "prior") {
+        earlier = null;
+        $("priorName").textContent = "Optional comparison";
+        refreshResults();
+      }
+      if (id === "report") {
+        report = null;
+        $("reportName").textContent = "Optional LOOKUP-REPORT.json";
+      }
+      diagnostics();
+      note("Reading locally…");
+      try {
+        const text = new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer());
+        if (id === "report") report = domainReview.diagnostics(text, latest);
+        else {
+          const rows = domainReview.results(text, config);
+          if (id === "current") latest = rows;
+          else { domainReview.compare(latest,rows); earlier = rows; }
+        }
+        $(id + "Name").textContent = file.name;
+        note("Loaded locally. No data sent to Apify.");
+      } catch (error) {
+        note(error instanceof TypeError ? "Select a complete UTF-8 export." : error.message, true);
+      } finally {
+        busy = false;
+        lock();
+        refreshResults();
+        diagnostics();
+      }
+    };
+  }
+  $("clear").onclick = () => { reset(); lock(); note("Files cleared."); };
+  $("demo").onclick = () => {
+    reset();
+    demo = true;
+    const sample = [
+      {domain:"example.com",status:"registered",createdAt:"2023-03-15T00:00:00Z",expiresAt:"2027-03-15T00:00:00Z"},
+      {domain:"example.org",status:"registered",createdAt:"2024-02-29T08:00:00Z",expiresAt:null},
+      {domain:"example.net",status:"available"},
+      {domain:"example.edu",status:"registered",expiresAt:"2027-01-28T00:00:00Z"}
+    ].map((record,i) => ({...record,inputIndex:i+1,checkedAt:"2026-12-20T00:00:00Z"}));
+    latest = domainReview.results(JSON.stringify(sample),config);
+    const old = sample.slice(0,3).map(record => ({...record,checkedAt:"2026-11-20T00:00:00Z"}));
+    old[0].expiresAt = "2026-12-28T00:00:00Z";
+    earlier = domainReview.results(JSON.stringify(old),config);
+    report = domainReview.diagnostics(JSON.stringify({inputCount:7,duplicates:1,uniqueDomains:5,
+      results:4,unprocessed:0,stoppedAtLimit:false,
+      unresolved:[{inputIndex:5,status:"invalid"},{inputIndex:6,domain:"example.info",status:"rate_limited",httpStatus:429}]
+    }),latest);
+    for (const id of ["currentName","reportName","priorName"]) $(id).textContent = "Sample data";
+    refreshResults(); diagnostics(); lock();
+    note("Fictional dates and statuses for illustration. Choose your latest export to replace the sample.");
+  };
+  for (const id of ["query","filter","cutoff"]) $(id).oninput = () => { offset = 0; show(); };
+  $("reset").onclick = resetFilters;
+  $("prev").onclick = () => { offset = Math.max(offset-pageSize,0); show(); };
+  $("next").onclick = () => { offset += pageSize; show(); };
+  $("export").onclick = () => {
+    if (!demo && !busy && visible.length)
+      exportTable.download(domainReview.reviewCSV(visible), "portfolio-review.csv", "text/csv;charset=utf-8");
+  };
+  $("confirm").onchange = refreshPlan;
+  $("download").onclick = () => {
+    const input = plan();
+    if (!input) return;
+    exportTable.download(JSON.stringify(input,null,2), "retry-domains.json");
+  };
+  lock();
+})();
+
+</script>
+</body>
+</html>

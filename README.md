@@ -1,0 +1,24 @@
+# brioq · Compare job listings and check domain dates
+
+Find new and revised openings in two job exports. [Open the free tools](https://paklik1102.github.io/brioq_tools/) in your browser or [download the ZIP](https://github.com/paklik1102/brioq_tools/archive/refs/heads/main.zip), extract the folder and open `index.html`. No installation or API key required.
+
+## Try the job tracker
+
+1. Switch between New, Revised and Same on the sample board.
+2. Choose **Compare my own exports** to load an earlier and a later CSV or JSON file. Use the same filters and the same Actor version. Choose **Saved jobs and revisions** or all fields. Overview omits id and revision.
+3. Select a filter and download the review CSV. Missing jobs may still be open.
+4. Open Job watch to prepare your next search or export regional pay bands.
+
+Domain review also includes a sample. Compare registry expiry dates and check age in days.
+
+## Editable Apify examples
+
+- [AI company jobs from the last 7 days](https://apify.com/brioq/remote-jobs-ats-aggregator/examples/ai-company-jobs-past-week) — Explore openings at OpenAI, Anthropic and Perplexity. See [the guide](https://paklik1102.github.io/brioq_tools/ai-company-jobs-past-week.html) for the input and estimated fees.
+- [Remote jobs with salaries](https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay) — Compare regional pay bands without double-counting roles. See [the guide](https://paklik1102.github.io/brioq_tools/remote-jobs-with-published-pay.html) for the input and estimated fees.
+- [Sales roles across employers](https://apify.com/brioq/remote-jobs-ats-aggregator/examples/sales-openings-across-company-careers-pages) — Filter by job title and skip internships. See [the guide](https://paklik1102.github.io/brioq_tools/sales-openings-across-company-careers-pages.html) for the input and estimated fees.
+- [Domain expiry checklist](https://apify.com/brioq/rdap-domain-availability-checker/examples/check-domain-portfolio-expiry-dates) — Sort registry expiry dates and find gaps in your records. See [the guide](https://paklik1102.github.io/brioq_tools/check-domain-portfolio-expiry-dates.html) for the input and estimated fees.
+- [Bulk registration dates](https://apify.com/brioq/rdap-domain-availability-checker/examples/bulk-domain-registration-dates) — Compare the creation dates published by registries. See [the guide](https://paklik1102.github.io/brioq_tools/bulk-domain-registration-dates.html) for the input and estimated fees.
+
+## Privacy and cost
+
+The files run in your browser. Keep your private inputs, exports and histories off GitHub. Opening a link does not start an Actor. Collecting fresh data on Apify may incur fees. Check your plan and limit before running. Published by brioq.

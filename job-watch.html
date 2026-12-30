@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Job watch for Greenhouse, Lever and Ashby | brioq</title>
+<style>
+:root{--bg:#f4f6f3;--ink:#142f2b;--muted:#526862;--line:#d4dfd9;--green:#086754;--night:#123a34;--acid:#d5fa97}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
+main{max-width:1160px;width:92%;margin:0 auto 26px}
+header,.line,.chips,.buttons,.identity,.foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header,.line,.foot{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--line)}
+.identity{font-size:19px;letter-spacing:-.6px;font-weight:740}
+.identity span{color:var(--muted);font-weight:440;letter-spacing:0;font-size:14px;border-left:1px solid #baccc3;padding-left:13px}
+.identity svg{display:block}
+a{color:var(--green);text-underline-offset:4px;font-weight:650}
+h1,h2,p,pre{margin:0}
+h1{font-size:clamp(32px,4.1vw,54px);letter-spacing:-.048em;font-weight:670;line-height:1.09;margin-bottom:12px}
+.intro{margin:32px 0 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.intro p{color:var(--muted);font-size:16px}
+.offline{flex:none;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:640;color:var(--green);padding:9px 15px;border:1px solid #c7ded3;border-radius:26px;background:#ebf6ee}
+.offline:before{content:'';width:8px;height:8px;border-radius:8px;background:#12835d}
+.workspace{display:grid;grid-template-columns:1.12fr 1fr;gap:20px;align-items:stretch}
+section,.output{border-radius:19px;padding:24px 26px;min-width:0}
+section{background:white;border:1px solid var(--line)}
+h2{font-size:20px;letter-spacing:-.45px;font-weight:660;display:flex;align-items:center;gap:11px}
+.num{font:650 12px/26px ui-monospace,Consolas,monospace;min-width:26px;text-align:center;background:#e8f2ec;color:var(--green);border-radius:9px;letter-spacing:0}
+small,.helper,.foot{font-size:13px;color:var(--muted)}
+button,select,input,.fileLabel{font:inherit;border-radius:9px;border:1px solid #becfc6;min-height:40px;padding:9px 13px;color:inherit;background:white;max-width:100%}
+button,.fileLabel{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:650;cursor:pointer}
+button:hover:not(:disabled),.fileLabel:hover{background:#e5f2ea}
+button:disabled,select:disabled,.fileLabel.busy{opacity:.58;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,.fileLabel:focus-within,pre:focus-visible{outline:3px solid #4690ec;outline-offset:3px}
+button.quiet{border:none;font-size:13px;color:var(--green);background:transparent;padding:5px 8px;min-height:30px;text-decoration:underline;text-underline-offset:3px}
+.choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:17px 0 8px;padding:4px;background:#ecf1ee;border-radius:12px}
+.choice button{min-width:0;padding:8px 4px;font-size:14px;border:0;color:var(--muted);background:transparent;line-height:1.25}
+.choice button[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #143a3420;color:var(--green);opacity:1}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:17px 0 10px}
+.fields label:first-child{grid-column:1 / -1}
+label{display:block;font-size:13px;font-weight:640}
+select,input{display:block;width:100%;margin-top:5px;font-size:14px;font-weight:460}
+.payOnly{display:flex;align-items:center;gap:9px;cursor:pointer;margin:12px 0 6px;font-size:14px}
+.payOnly input{width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:var(--green)}
+.chips{gap:7px}
+.chips button{border:1px solid #cae1d5;background:#eff7f1;border-radius:16px;font-weight:550;min-height:28px;padding:4px 11px;font-size:13px}
+hr{height:1px;border:0;background:var(--line);margin:22px 0}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.93em}
+code{background:#edf3ee;color:#084535;border-radius:4px;padding:1px 4px}
+.guide{margin:11px 0 14px;color:var(--muted);font-size:14px}
+.fileLabel{position:relative;background:var(--green);border-color:var(--green);color:white}
+.fileLabel:hover{background:#0b5346}
+.fileLabel input{margin:0;position:absolute;inset:0;opacity:0;cursor:pointer}
+.status{font-size:13px;line-height:1.45;margin-top:13px;color:var(--muted);min-height:20px;overflow-wrap:anywhere}
+.status[data-error=true]{color:#9e2d1c;background:#fff1eb;border-radius:8px;padding:10px}
+#runNote{border-left:3px solid var(--green);padding:10px 13px;background:#eff7f1;border-radius:4px;color:var(--ink)}
+#runNote[data-error=true]{border-color:#ad572a;background:#fff1eb;color:#782712}
+.tally{font-weight:660;font-size:13px;color:var(--green)}
+.output{display:flex;flex-direction:column;background:var(--night);color:white;box-shadow:0 8px 24px #082b2310}
+.output .num{background:#285449;color:var(--acid)}
+.output p,.output small{color:#c6dcd5}
+.output a{color:var(--acid)}
+.output pre{font-size:13.5px;background:#0a2b26;color:#e2f4ed;border:1px solid #2f554e;flex:1 0 244px;max-height:348px;overflow:auto;padding:17px;border-radius:11px;line-height:1.5;margin:17px 0;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.output .buttons{margin:2px 0 13px}
+.output button{background:transparent;border-color:#749990;color:white}
+.output button.primary{background:var(--acid);border-color:var(--acid);color:var(--ink)}
+.output button:hover:not(:disabled){background:white;color:var(--ink)}
+.price{font-size:13px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:13px}
+.price strong{font-size:21px;color:var(--acid);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.output .helper{color:#c6dcd5}
+details{border-bottom:1px solid var(--line);padding:18px 0;margin-top:5px}
+summary{font-weight:670;cursor:pointer}
+details p{margin:10px 0;max-width:86ch;color:var(--muted)}
+.foot{margin-top:16px}
+[hidden]{display:none!important}
+@media(max-width:830px){.workspace{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column;gap:13px;margin:23px 0}.output pre{max-height:292px}.identity span{display:none}}
+@media(max-width:510px){body{font-size:14px}section,.output{padding:18px 16px}.buttons{gap:7px}.intro p{font-size:15px}.fields{gap:9px}.choice button{padding:7px;font-size:13px}.output pre{font-size:12px}.workspace{gap:13px}.foot{align-items:start;flex-direction:column}h2{font-size:18px}.line{gap:6px}}
+</style>
+<link rel="canonical" href="https://paklik1102.github.io/brioq_tools/job-watch.html">
+<meta property="og:url" content="https://paklik1102.github.io/brioq_tools/job-watch.html">
+<meta name="description" content="Select companies, prepare your next job search and skip unchanged jobs. Export regional pay bands from saved job listings locally.">
+<meta property="og:description" content="Select companies, prepare your next job search and skip unchanged jobs. Export regional pay bands from saved job listings locally.">
+<meta property="og:title" content="Job watch for Greenhouse, Lever and Ashby | brioq">
+</head>
+<body>
+<main><nav style="margin:12px 0"><a href="index.html">← All guides</a></nav>
+  <header>
+    <div class="identity">
+      <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0a6854"/><path d="M8 10h12m-12 6h7m-7 6h5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="m18 20 3 3 5-7" fill="none" stroke="#d5fa97" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      brioq <span>Job watch</span>
+    </div>
+    <a id="actor" target="_blank" rel="noopener noreferrer">View Actor on Apify ↗</a>
+  </header>
+  <div class="intro">
+    <div><h1>Skip jobs you already have.</h1>
+      <p>Prepare a company search for Apify. Bring back your export to skip unchanged listings.</p></div>
+    <div class="offline">Local only · No uploads</div>
+  </div>
+  <noscript>Open this file in a browser with JavaScript enabled to prepare your input.</noscript>
+  <div class="workspace">
+    <section>
+      <div class="line">
+        <h2><span class="num">01</span> Pick a search</h2>
+        <a id="example" target="_blank" rel="noopener noreferrer">See original example ↗</a>
+      </div>
+      <div class="choice" role="group" aria-label="Search type">
+        <button id="pay">Remote jobs</button>
+        <button id="sales">Sales openings</button>
+        <button id="allJobs">All roles</button>
+      </div>
+      <label id="payFilter" class="payOnly"><input id="salaryOnly" type="checkbox" checked>Only jobs with published pay</label>
+      <p id="scope" class="helper"></p>
+      <div class="fields">
+        <label>Add an employer<select id="company"></select></label>
+        <label>Look back (days)<input id="days" type="number" inputmode="numeric" step="1" required aria-describedby="windowNote"></label>
+        <label>Max jobs<input id="limit" type="number" inputmode="numeric" step="1" required></label>
+      </div>
+      <p id="windowNote" class="helper" hidden>Company counts apply only to the original date range. A short window can miss late arrivals and edits to older jobs.</p>
+      <div id="chosen" class="chips" aria-label="Selected employers"></div>
+      <p id="sample" class="status" role="status" hidden></p>
+      <p id="coverage" class="status" role="status" hidden></p>
+      <hr>
+      <div class="line">
+        <h2><span class="num">02</span> Bring back results</h2>
+        <span class="tally" id="count">0 saved IDs</span>
+      </div>
+      <p class="guide"><b>First run?</b> Skip to step 3. After saving your results, export <b>Saved jobs and revisions</b> or the two fields <code>id</code> and <code>revision</code>. The Overview columns omit both.</p>
+      <div class="buttons">
+        <label class="fileLabel" id="upload">Import CSV or JSON<input type="file" id="file" accept=".csv,.json,text/csv,application/json" aria-label="Import dataset or saved history"></label>
+        <button id="save" disabled>Save history</button>
+        <button class="quiet" id="reset">Reset</button>
+      </div>
+      <p id="status" class="status" role="status">Import one run at a time, oldest first. Save history before closing.</p>
+      <p id="runNote" class="status" role="status" hidden></p>
+      <button class="quiet" id="clearReport" hidden>Clear report check</button>
+    </section>
+    <section class="output">
+      <div class="line"><h2><span class="num">03</span> Your next input</h2><small id="mode"></small></div>
+      <div class="price"><strong id="cost">—</strong><span id="rate"></span></div>
+      <pre id="json" tabindex="0" aria-label="Actor input JSON"></pre>
+      <div class="buttons">
+        <button class="primary" id="copy">Copy JSON</button>
+        <button id="download">Download input</button>
+      </div>
+      <small id="copyNote" role="status"></small>
+      <p class="helper"><a id="open" target="_blank" rel="noopener noreferrer">Open Apify ↗</a><span id="viaStore"> and choose <b>Try for free</b> to reach Console</span>. Sign in if needed. In <b>Input</b>, switch to <b>JSON</b> and replace the entire input. Review your plan and spending limit before starting a run. Opening the link sends no job history.</p>
+    </section>
+  </div>
+  <details>
+    <summary>Export a CSV with one row per pay band</summary>
+    <p>Choose the full JSON dataset from one run. The CSV keeps regional bands, original currencies, annual USD estimates when available, attribution and posting links. Jobs without a structured range are skipped.</p>
+    <div class="buttons">
+      <label class="fileLabel" id="payUpload">Choose full JSON<input type="file" id="bandFile" accept=".json,application/json" aria-label="Choose export for pay band review"></label>
+      <button id="bandSave" disabled>Download pay bands</button>
+      <button class="quiet" id="bandClear" disabled>Clear pay data</button>
+    </div>
+    <p id="bandStatus" class="status" role="status">This conversion is independent of your saved search.</p>
+    <p>Keep the original export for your history. This review CSV has several rows for some jobs. Text that resembles a formula starts with <code>[text]</code>. Import text columns as plain text.</p>
+  </details>
+  <details>
+    <summary>How do I keep the feed current?</summary>
+    <p>The remote search starts with the public example’s pay filter. Clear it to include remote openings without structured pay. Every returned job counts toward the result fee. Check for country and time zone restrictions on the original posting.</p>
+    <p>Choose how many days to look back before you import jobs. The filter uses the date supplied by each job board. The limit caps results per run. A shorter window can reduce the first batch, but it also excludes older jobs even when their pay changes. Keep enough overlap between checks. Use this version of the page to restore a custom date range.</p>
+    <p>Keep the same employers and filters. If you change searches, save your history first and reset. Use <b>Import CSV or JSON</b> to restore a saved history before adding newer exports. The input file alone cannot restore it.</p>
+    <p><b>All roles</b> starts with no employers. Add only the companies you need. This local option covers any job title and workplace, including internships and listings without pay details. Review your limit before running.</p>
+    <p>Only the latest saved revision for each ID goes into <code>knownRevisions</code>. Changes to titles, locations or original pay can bring a job back. Changes to descriptions alone do not. Import only after saving the corresponding jobs to your own system.</p>
+    <p>Import the <code>RUN-REPORT</code> from this search to check for skipped boards, the spending limit or more matches beyond your result cap. Import the report first, then the complete dataset for that run. A duplicate or a count mismatch leaves history unchanged. Retry with the complete export. Clearing the check keeps previously imported revisions. Even if counts agree, check that both files came from the same run and used your chosen date range.</p>
+    <p>Moving from Actor 0.2 to 0.3? If <code>RUN-REPORT</code> has <code>revisionUpgrades</code>, import the report with your existing history before adding that run’s rows. This updates the comparison for Ashby pay bands. It leaves your original exported job details untouched.</p>
+    <p>When more listings matched than the limit allowed, the next batch may include older jobs you have never received. A missing job does not prove that it closed.</p>
+    <p>Files stay in this tab. Saved history contains settings, IDs and revisions. Keep it private. The JSON sent to Apify contains your filters and revision values. Only you can choose to submit it.</p>
+  </details>
+  <div class="foot"><span id="build"></span><span>Listings and fees can change. Confirm the current price on Apify.</span></div>
+</main>
+<script type="application/json" id="config">{"presets": [{"name": "remote-jobs-with-published-pay", "url": "https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay", "input": {"companies": ["Ramp", "Cohere", "n8n"], "remoteOnly": true, "salaryOnly": true, "postedWithinDays": 30, "maxItems": 25}}, {"name": "sales-openings-across-company-careers-pages", "url": "https://apify.com/brioq/remote-jobs-ats-aggregator/examples/sales-openings-across-company-careers-pages", "input": {"companies": ["Stripe", "Ramp", "Palantir"], "titleKeywords": ["sales"], "excludeTitleKeywords": ["intern", "internship"], "remoteOnly": false, "postedWithinDays": 30, "maxItems": 25}}], "companyWatch": {"name": "company-openings", "input": {"postedWithinDays": 30, "remoteOnly": false, "salaryOnly": false, "companies": [], "maxItems": 25}}, "actor": "https://apify.com/brioq/remote-jobs-ats-aggregator", "console": null, "build": "0.3.1", "companies": {"Affirm": "greenhouse", "Airbnb": "greenhouse", "Airbyte": "ashby", "Anthropic": "greenhouse", "Ashby": "ashby", "Brex": "greenhouse", "Canonical": "greenhouse", "Clerk": "ashby", "Cloudflare": "greenhouse", "Cohere": "ashby", "Coinbase": "greenhouse", "Contentsquare": "lever", "Databricks": "greenhouse", "Datadog": "greenhouse", "Decagon": "ashby", "Deepgram": "ashby", "Discord": "greenhouse", "DoorDash": "greenhouse", "Dropbox": "greenhouse", "Duolingo": "greenhouse", "Elastic": "greenhouse", "ElevenLabs": "ashby", "Fastly": "greenhouse", "Figma": "greenhouse", "Flexport": "greenhouse", "GitLab": "greenhouse", "Grafana Labs": "greenhouse", "Gusto": "greenhouse", "Helsing": "ashby", "Hightouch": "ashby", "HubSpot": "greenhouse", "Instacart": "greenhouse", "LangChain": "ashby", "Linear": "ashby", "Lovable": "ashby", "Lyft": "greenhouse", "Match Group": "lever", "MongoDB": "greenhouse", "Mozilla": "greenhouse", "n8n": "ashby", "Notion": "ashby", "OpenAI": "ashby", "Palantir": "lever", "Perplexity": "ashby", "Pinterest": "greenhouse", "PostHog": "ashby", "Pylon": "ashby", "Quora": "ashby", "Railway": "ashby", "Ramp": "ashby", "Reddit": "greenhouse", "Replit": "ashby", "Resend": "ashby", "Robinhood": "greenhouse", "Rubrik": "greenhouse", "Runway": "ashby", "Sentry": "ashby", "SoFi": "greenhouse", "Stripe": "greenhouse", "Supabase": "ashby", "Toast": "greenhouse", "Twilio": "greenhouse", "Vanta": "ashby", "Veeva": "lever", "Zapier": "ashby", "Zoox": "lever"}, "aliases": {"DoorDash USA": "DoorDash", "Gusto, Inc.": "Gusto", "Rubrik Job Board": "Rubrik"}, "minDays": 1, "maxDays": 365, "checked": "2026-12-30", "rate": "0.002", "minimum": 1, "maximum": 10000, "guide": {"name": "ai-company-jobs-past-week", "companies": ["OpenAI", "Anthropic", "Perplexity"], "days": 7, "limit": 25}}</script>
+<script>
+"use strict";
+// Comma or semicolon separated exports, including quoted line breaks.
+function exportTable(text, alias = key => key) {
+  function check(condition, message) { if (!condition) throw new Error(message); }
+  text = text.replace(/^\uFEFF/, "");
+  const table = [];
+  let row = [], field = "", quoted = false, closed = false;
+  const delimiter = text.split(/[\r\n]/, 1)[0].includes(";") ? ";" : ",";
+  for (let i = 0; i <= text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c !== '"') { if (c !== undefined) field += c; }
+      else if (text[i + 1] === '"') { field += '"'; i++; }
+      else { quoted = false; closed = true; }
+    } else if (c === delimiter || c === "\n" || c === "\r" || c === undefined) {
+      row.push(field);
+      field = "";
+      closed = false;
+      if (c !== delimiter) {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        if (row.length > 1 || row[0].trim()) table.push(row);
+        row = [];
+      }
+    } else {
+      check(!closed, "Unexpected text after a quoted CSV field.");
+      if (c === '"') {
+        check(!field, "Unexpected quote in CSV.");
+        quoted = true;
+      } else field += c;
+    }
+  }
+  check(!quoted && table.length, "Choose a complete CSV or JSON export.");
+  const headers = table.shift().map(s => alias(s.trim().toLowerCase()));
+  check(new Set(headers).size === headers.length, "The CSV has duplicate headers.");
+  check(table.every(fields => fields.length === headers.length), "A CSV row has the wrong number of columns.");
+  return { headers, rows: table };
+}
+
+// Review copies only. Quote every field and keep formula-like text visibly marked.
+// Preserve the original exports as the source of truth for future imports.
+exportTable.csv = function(headers, rows) {
+  function field(value) {
+    if (value == null) return '""';
+    if (typeof value === "number" && Number.isFinite(value)) return '"' + String(value) + '"';
+    if (typeof value !== "string") throw new Error("Unexpected data type in an export column.");
+    let text = value.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, " ");
+    if (/^[\s\p{Cf}]*[=+@-]/u.test(text.normalize("NFKC"))) text = "[text] " + text;
+    return '"' + text.replaceAll('"','""') + '"';
+  }
+  const lines = [headers.map(field).join(",")];
+  for (const row of rows) {
+    if (row.length !== headers.length) throw new Error("Incomplete review row.");
+    lines.push(row.map(field).join(","));
+  }
+  return "\ufeff" + lines.join("\r\n") + "\r\n";
+};
+
+exportTable.download = function(data, name, type = "application/json") {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([data], { type }));
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+};
+if (typeof module !== "undefined") module.exports = exportTable;
+
+"use strict";
+// Keep the last imported revision per job. No storage, platform client or clock is needed.
+const jobUpdates = (() => {
+  const signature = "brioq-job-history-v1";
+  // Older pages must reject a wider search instead of silently turning salaryOnly back on.
+  const expanded = "brioq-job-history-v2";
+  // Older pages must never silently widen a short lookback when restoring history.
+  const customWindow = "brioq-job-history-v3";
+  function check(condition, text) { if (!condition) throw new Error(text); }
+
+  function csv(text) {
+    const read = typeof exportTable === "function" ? exportTable : require("../export_table.js");
+    const { headers, rows } = read(text, name => name === "job id" ? "id" : name);
+    const id = headers.indexOf("id"), rev = headers.indexOf("revision"), company = headers.indexOf("company");
+    check(id >= 0 && rev >= 0, "Missing id or revision. Export all fields instead of the Overview columns.");
+    return rows.map(fields => ({ id: fields[id], revision: fields[rev], company: fields[company] }));
+  }
+
+  function parse(text) {
+    const clean = text.replace(/^\uFEFF/, "").trim();
+    check(clean, "This file is empty.");
+    if (!/^[\[{]/.test(clean)) return { rows: csv(clean) };
+    let data;
+    try { data = JSON.parse(clean); }
+    catch { throw new Error("Choose a complete JSON array or CSV export."); }
+    if (Array.isArray(data)) return { rows: data };
+    if (Array.isArray(data?.sources)) {
+      const upgrades = Object.hasOwn(data, "revisionUpgrades") ? data.revisionUpgrades : {};
+      check(upgrades && typeof upgrades === "object" && !Array.isArray(upgrades),
+        "Expected a RUN-REPORT with valid revision upgrades.");
+      return { upgrades: Object.entries(upgrades), ...reportNotice(data), sources: data.sources,
+        returned: data.returned };
+    }
+    const legacy = (data?.format === expanded && data.includeWithoutPay === true) ||
+      (data?.format === signature && !Object.hasOwn(data, "includeWithoutPay"));
+    const custom = data?.format === customWindow && Number.isInteger(data.postedWithinDays) &&
+      typeof data.includeWithoutPay === "boolean";
+    check((custom || (legacy && !Object.hasOwn(data, "postedWithinDays"))) && Array.isArray(data.rows),
+      "Choose a dataset export or saved history. Actor input alone has no job IDs.");
+    const saved = { name: data.name, companies: data.companies, limit: data.limit };
+    if (data.includeWithoutPay) saved.includeWithoutPay = true;
+    if (custom) saved.postedWithinDays = data.postedWithinDays;
+    return { rows: data.rows, saved };
+  }
+
+  function reportNotice(data) {
+    const { sources, returned, resultLimitReached, chargeLimitReached, partial } = data;
+    const count = value => Number.isSafeInteger(value) && value >= 0;
+    check(sources.length > 0 && count(returned) &&
+      [resultLimitReached, chargeLimitReached, partial].every(value => typeof value === "boolean") &&
+      sources.every(row => row && ["ok", "unavailable"].includes(row.status) && count(row.eligible) &&
+        count(row.selected) && row.selected <= row.eligible && (row.status === "ok" || row.eligible === 0)),
+      "Incomplete RUN-REPORT.");
+    const remaining = sources.reduce((n, row) => n + row.eligible - row.selected, 0);
+    const selected = sources.reduce((n, row) => n + row.selected, 0);
+    check(Number.isSafeInteger(remaining) && Number.isSafeInteger(selected) && Number.isSafeInteger(selected + remaining) &&
+      partial === sources.some(row => row.status === "unavailable") &&
+      resultLimitReached === (remaining > 0) && (chargeLimitReached ? returned <= selected : returned === selected),
+      "Inconsistent RUN-REPORT totals.");
+    const notes = [returned === 1 ? "1 result." : returned + " results."];
+    if (partial) notes.push("Some boards were unavailable. Check them before assuming coverage.");
+    const withheld = selected - returned;
+    if (chargeLimitReached) {
+      notes.push("The spending limit was reached. Check your budget before continuing.");
+      if (withheld) notes.push(withheld + (withheld === 1 ? " selected match was" : " selected matches were") +
+        " not delivered.");
+    }
+    if (remaining) notes.push(remaining + (remaining === 1 ? " more match was" : " more matches were") +
+      " outside the result limit.");
+    if (!partial && !chargeLimitReached) {
+      if (remaining) notes.push("Pass the latest saved revisions to continue.");
+      else if (returned) notes.push("No further batch is needed for the listings fetched in this run.");
+      else notes.push("No eligible changes in the fetched listings. Check your filters or try later.");
+    }
+    const summary = notes.join(" ");
+    return { summary, notice: summary + (returned ? " Import the saved dataset separately." : "") };
+  }
+
+  function compareReport(report, result) {
+    const count = result.added + result.changed + result.same;
+    if (count !== report.returned || result.duplicates) {
+      return { error:true, text:"Check these files before continuing. RUN-REPORT lists " + report.returned +
+        " results. The export contains " + count + " unique IDs and " + result.duplicates +
+        " duplicate rows. Check the run and export all rows." };
+    }
+    return { error:false, text:"Last RUN-REPORT · " + report.summary +
+      " Counts agree. Verify both files came from the same run." };
+  }
+
+  function validate(config, choice) {
+    const preset = config.presets.find(item => item.name === choice.name) ||
+      (config.companyWatch?.name === choice.name && config.companyWatch);
+    check(preset, "Choose a supported feed.");
+    check(!Object.hasOwn(choice, "includeWithoutPay") ||
+      (choice.includeWithoutPay === true && preset.input.salaryOnly === true && preset.input.remoteOnly === true),
+      "Only the remote search can include jobs without published pay.");
+    if (Object.hasOwn(choice, "postedWithinDays")) {
+      const days = choice.postedWithinDays;
+      check(Number.isInteger(days) && days >= config.minDays && days <= config.maxDays,
+        "Choose a whole number of days from " + config.minDays + " to " + config.maxDays + ".");
+    }
+    check(Array.isArray(choice.companies) && choice.companies.length &&
+      choice.companies.every(c => typeof c === "string" && Object.hasOwn(config.companies, c)) &&
+      new Set(choice.companies).size === choice.companies.length, "Choose at least one unique listed company.");
+    check(Number.isInteger(choice.limit) && choice.limit >= config.minimum && choice.limit <= config.maximum,
+      "Choose a whole number from " + config.minimum + " to " + config.maximum + ".");
+    return preset;
+  }
+
+  function merge(config, choice, previous, text) {
+    const { rows, saved, upgrades, notice, sources, returned, summary } = parse(text);
+    if (upgrades) {
+      validate(config, choice);
+      check(sources.length === choice.companies.length && choice.companies.every((name, i) =>
+        sources[i].source === config.companies[name] + " #" + (i + 1) + " (" + name + ")"),
+        "This RUN-REPORT uses a different employer list or order. Restore the matching search first.");
+      const latest = new Map(previous);
+      const jobs = new Map(Array.from(previous, ([id, rev]) => [rev, id]));
+      check(!upgrades.length || latest.size, "Restore history before importing RUN-REPORT with upgrades.");
+      for (const [from, to] of upgrades) {
+        check(typeof to === "string" && /^v1_[0-9a-f]{64}$/.test(to) &&
+          /^v1_[0-9a-f]{64}$/.test(from) && from !== to, "Invalid revision upgrade.");
+        const id = jobs.get(from);
+        check(id && id.startsWith("ashby:") && !jobs.has(to), "This report does not match the current history.");
+        latest.set(id, to);
+      }
+      check(new Set(latest.values()).size === latest.size, "Duplicate revision in the report.");
+      return { selected: choice, latest, upgraded: upgrades.length, notice, returned, summary };
+    }
+    check(!saved || !previous.size, "Save or clear the current history before restoring a history file.");
+    const selected = saved || choice;
+    validate(config, selected);
+    const providers = new Set(selected.companies.map(c => config.companies[c]));
+    const latest = new Map(previous), batch = new Map();
+    const identities = new Map(Array.from(previous, ([id, rev]) => [rev, id]));
+    let added = 0, changed = 0, same = 0;
+    for (const [index, row] of rows.entries()) {
+      const label = "Row " + (index + 1) + ". ";
+      check(row && typeof row.id === "string" && typeof row.revision === "string",
+        label + "Missing id or revision. Export all fields instead of the Overview columns.");
+      const { id, revision } = row;
+      check(/^(greenhouse|ashby|lever):[\p{L}\p{N}_.-]+$/u.test(id) && !/:(null|none)$/i.test(id) &&
+        /^v1_[0-9a-f]{64}$/.test(revision), label + "Invalid job ID or revision.");
+      const provider = id.split(":")[0];
+      const company = typeof row.company === "string" && Object.hasOwn(config.aliases, row.company)
+        ? config.aliases[row.company] : row.company;
+      check(providers.has(provider) && (company == null ||
+        (selected.companies.includes(company) && config.companies[company] === provider)),
+        label + "Company or job board does not match the selected feed.");
+      check(!batch.has(id) || batch.get(id) === revision, label + "Conflicting revisions for one ID. Import one run at a time.");
+      check(!identities.has(revision) || identities.get(revision) === id, label + "One revision refers to different IDs.");
+      if (batch.has(id)) continue;
+      batch.set(id, revision);
+      identities.set(revision, id);
+      if (!latest.has(id)) added++;
+      else if (latest.get(id) !== revision) changed++;
+      else same++;
+      latest.set(id, revision);
+    }
+    return { selected, latest, added, changed, same, restored: Boolean(saved), duplicates: rows.length - batch.size };
+  }
+
+  // Historical counts describe one employer at a time. They never alter inputs or saved revisions.
+  function sample(config, choice, latest) {
+    if (!config.sample || latest.size || Object.hasOwn(choice, "postedWithinDays")) return null;
+    const key = choice.name === config.companyWatch?.name ? "all" :
+      choice.name === config.presets[0].name ? (choice.includeWithoutPay ? "remote" : "pay") : "sales";
+    if (key === "all" && !Object.values(config.sample.counts).some(c => c && Object.hasOwn(c, key))) return null;
+    const count = name => config.sample.counts[name]?.[key] ?? null;
+    const names = Object.keys(config.companies);
+    const verified = names.filter(name => count(name) !== null);
+    const matching = verified.filter(name => count(name) > 0);
+    const text = config.sample.date + " UTC · " + matching.length + " of " + verified.length +
+      " checked employers had matches. Counts are per employer before the result limit. Openings change.";
+    return {
+      text: verified.length ? text : "No employer counts could be verified for this sample.",
+      label: name => count(name) === null ? "unverified" : count(name) + (count(name) === 1 ? " match" : " matches"),
+      order: (a, b) => ((count(b) ?? -1) - (count(a) ?? -1)) || a.localeCompare(b, "en"),
+    };
+  }
+
+  function coverage(config, choice) {
+    if (choice.includeWithoutPay || !config.presets.find(p => p.name === choice.name)?.input.salaryOnly) return "";
+    const boards = choice.companies.filter(c => config.companies[c] === "greenhouse");
+    if (!boards.length) return "";
+    const action = boards.length === choice.companies.length ? " Clear the pay filter or choose an Ashby or Lever board with published pay." : "";
+    return boards.join(", ") + " · Greenhouse listings in this feed lack the structured pay this search requires." + action;
+  }
+
+  function input(config, choice, latest) {
+    const preset = validate(config, choice);
+    const result = { ...preset.input, companies: choice.companies, maxItems: choice.limit };
+    if (choice.includeWithoutPay) result.salaryOnly = false;
+    if (Object.hasOwn(choice, "postedWithinDays")) result.postedWithinDays = choice.postedWithinDays;
+    if (latest.size) result.knownRevisions = [...latest.values()];
+    return result;
+  }
+
+  function history(choice, latest) {
+    let scope = choice.includeWithoutPay ? { format: expanded, includeWithoutPay: true } : { format: signature };
+    if (Object.hasOwn(choice, "postedWithinDays")) {
+      scope = { format: customWindow, postedWithinDays: choice.postedWithinDays,
+        includeWithoutPay: Boolean(choice.includeWithoutPay) };
+    }
+    return { ...scope, name: choice.name, companies: choice.companies, limit: choice.limit,
+      rows: Array.from(latest, ([id, revision]) => ({ id, revision })) };
+  }
+  // A separate conversion of one complete 0.3 export. Never modify the watchlist.
+  function payBands(text) {
+    let jobs;
+    const help = "Choose one full job dataset in JSON with salaryRanges.";
+    try { jobs = JSON.parse(text.replace(/^\uFEFF/, "")); } catch { throw new Error(help); }
+    check(Array.isArray(jobs) && jobs.length, help);
+    const headers = ["jobId", "company", "title", "location", "band", "bandsInJob", "label",
+      "min", "max", "currency", "period", "minUsdYear", "maxUsdYear", "source", "url", "attribution"];
+    const rows = [], ids = new Set();
+    let withPay = 0;
+    for (const [i, job] of jobs.entries()) {
+      const reason = "Job " + (i+1) + ". " + help;
+      check(job && typeof job.id === "string" && /^(ashby|greenhouse|lever|jobicy|remoteok):[\p{L}\p{N}_.-]+$/u.test(job.id)
+        && job.id.split(":")[0] === job.source && !ids.has(job.id) && Array.isArray(job.salaryRanges)
+        && [job.title,job.company,job.attribution,job.url].every(v => typeof v === "string" && v.trim())
+        && (job.location == null || typeof job.location === "string"), reason);
+      let url;
+      try { url = new URL(job.url); } catch { throw new Error(reason); }
+      check(/^https?:\/\/[^\s\\]+$/i.test(job.url) && !url.username && !url.password, reason);
+      ids.add(job.id);
+      if (job.salaryRanges.length) withPay++;
+      for (const [n, band] of job.salaryRanges.entries()) {
+        check(band && typeof band === "object" && (band.label == null || typeof band.label === "string") &&
+          (band.currency == null || (typeof band.currency === "string" && /^[A-Z]{3}$/.test(band.currency))) &&
+          (band.period == null || ["hour","day","week","month","year"].includes(band.period)) &&
+          [band.min,band.max].every(v => v == null || (Number.isFinite(v) && v > 0)) &&
+          (band.min != null || band.max != null) && (band.min == null || band.max == null || band.min <= band.max) &&
+          ["min","max"].every(k => {
+            const usd = band[k + "UsdYear"];
+            return usd == null || (band[k] != null && band.currency && band.period && Number.isFinite(usd) && usd >= 0);
+          }), reason);
+        rows.push([job.id,job.company,job.title,job.location,n+1,job.salaryRanges.length,band.label,band.min,band.max,
+          band.currency,band.period,band.minUsdYear,band.maxUsdYear,job.source,job.url,job.attribution]);
+      }
+    }
+    const table = typeof exportTable === "function" ? exportTable : require("../export_table.js");
+    return {jobs:jobs.length, withPay, bands:rows.length, csv:rows.length ? table.csv(headers,rows) : null};
+  }
+  return { merge, input, history, coverage, sample, payBands, compareReport };
+})();
+if (typeof module !== "undefined") module.exports = jobUpdates;
+
+</script>
+<script>
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const config = JSON.parse($("config").textContent);
+  const modes = [$("pay"), $("sales"), $("allJobs")];
+  const searches = [...config.presets, config.companyWatch];
+  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD",
+    minimumFractionDigits: 2, maximumFractionDigits: 8 });
+  const start = i => {
+    const preset = searches[i];
+    return { name: preset.name, companies: [...preset.input.companies], limit: preset.input.maxItems };
+  };
+  // Only a guide name can select a preset. Never take companies, limits or history from the URL.
+  function fromGuide() {
+    const hash = window.location?.hash;
+    const selected = config.presets.findIndex(p => hash === "#" + p.name);
+    if (selected >= 0) return start(selected);
+    const guide = config.guide;
+    if (!guide || hash !== "#" + guide.name) return start(0);
+    const entry = start(2);
+    entry.companies = [...guide.companies];
+    entry.limit = guide.limit;
+    if (guide.days !== config.companyWatch.input.postedWithinDays) entry.postedWithinDays = guide.days;
+    return entry;
+  }
+  let choice = fromGuide(), latest = new Map(), busy = false, unsaved = false;
+  $("actor").href = config.actor;
+  $("open").href = config.console || config.actor;
+  $("open").textContent = config.console ? "Open Apify Console ↗" : "Open Apify Store ↗";
+  $("viaStore").hidden = Boolean(config.console);
+  $("build").textContent = "brioq  /  Actor " + config.build + "  ·  Examples verified " + config.checked + " UTC";
+  $("limit").min = config.minimum;
+  $("limit").max = config.maximum;
+  $("days").min = config.minDays;
+  $("days").max = config.maxDays;
+
+  function message(text, error = false) {
+    $("status").textContent = text;
+    $("status").dataset.error = String(error);
+  }
+  // Keep the check pending across bad imports and edits to the next run's limit.
+  let report = null;
+  const searchKey = () => JSON.stringify([choice.name, choice.companies, choice.includeWithoutPay, choice.postedWithinDays]);
+  function showReport(result = null) {
+    const note = $("runNote");
+    report = result && { summary: result.summary, returned: result.returned, search: searchKey(),
+      awaitingRows: result.returned > 0 };
+    note.hidden = !report;
+    note.dataset.error = "false";
+    note.textContent = report ? "Last RUN-REPORT · " + result.notice : "";
+    $("clearReport").hidden = !report;
+  }
+  function acceptsExport(result) {
+    if (!report) return true;
+    if (result.restored || report.checked || report.search !== searchKey()) {
+      showReport();
+      return true;
+    }
+    const comparison = jobUpdates.compareReport(report, result);
+    report.checked = !comparison.error;
+    report.awaitingRows = comparison.error;
+    $("runNote").dataset.error = String(comparison.error);
+    $("runNote").textContent = comparison.text;
+    return report.checked;
+  }
+  function preview() {
+    if (report && report.search !== searchKey()) showReport();
+    $("clearReport").disabled = busy;
+    $("copyNote").textContent = "";
+    $("rate").textContent = "max result fee at " + money.format(Number(config.rate) * 1000) + " / 1,000 jobs";
+    try {
+      if (report?.awaitingRows) {
+        throw new Error("Import the full export from this run before copying the next input. Clear the report check only if you intend to skip this export.");
+      }
+      const parameters = jobUpdates.input(config, choice, latest);
+      $("json").textContent = JSON.stringify(parameters, null, 2);
+      $("cost").textContent = money.format(Number(config.rate) * choice.limit);
+      $("copy").disabled = $("download").disabled = busy;
+    } catch (err) {
+      $("json").textContent = err.message;
+      $("cost").textContent = "—";
+      $("copy").disabled = $("download").disabled = true;
+    }
+  }
+  function render(editingDays = false) {
+    const locked = busy || latest.size > 0;
+    const current = searches.findIndex(p => p.name === choice.name);
+    modes.forEach((button, i) => {
+      button.setAttribute("aria-pressed", String(i === current));
+      button.disabled = locked;
+    });
+    const allRoles = choice.name === config.companyWatch.name;
+    $("example").hidden = allRoles;
+    $("example").href = searches[current].url || config.actor;
+    $("payFilter").hidden = current !== 0;
+    $("salaryOnly").checked = current === 0 && !choice.includeWithoutPay;
+    $("salaryOnly").disabled = locked || current !== 0;
+    const days = choice.postedWithinDays ?? searches[current].input.postedWithinDays;
+    if (!editingDays) $("days").value = Number.isFinite(days) ? days : "";
+    $("days").disabled = locked;
+    $("windowNote").hidden = !Object.hasOwn(choice, "postedWithinDays");
+    let scope = "Sales in title · Any workplace · Excludes interns";
+    if (allRoles) scope = "Any title and workplace. All returned jobs count toward the fee.";
+    else if (current === 0) scope = choice.includeWithoutPay
+      ? "Remote only · Jobs without pay data also count toward the fee"
+      : "Remote only · At least one pay figure";
+    const validDays = Number.isInteger(days) && days >= config.minDays && days <= config.maxDays;
+    $("scope").textContent = validDays ? "Last " + days + (days === 1 ? " day" : " days") + " · " + scope : scope;
+    $("coverage").textContent = jobUpdates.coverage(config, choice);
+    $("coverage").hidden = !$("coverage").textContent;
+    $("limit").value = choice.limit;
+    $("limit").disabled = busy;
+    const options = Object.keys(config.companies).filter(c => !choice.companies.includes(c));
+    const observed = jobUpdates.sample(config, choice, latest);
+    $("sample").hidden = !observed;
+    $("sample").textContent = observed?.text || "";
+    if (observed) options.sort(observed.order);
+    const display = name => name + (observed ? " · " + observed.label(name) : "");
+    $("company").replaceChildren(new Option(locked ? "Search locked" : "Choose a company", ""),
+      ...options.map(c => new Option(display(c) + " · " + config.companies[c], c)));
+    $("company").disabled = locked || !options.length;
+    $("chosen").replaceChildren(...choice.companies.map(c => {
+      const button = document.createElement("button");
+      button.textContent = display(c) + (locked ? "" : "  ×");
+      button.setAttribute("aria-label", (locked ? "" : "Remove ") + display(c));
+      button.disabled = locked;
+      button.onclick = () => { choice.companies = choice.companies.filter(x => x !== c); render(); };
+      return button;
+    }));
+    $("mode").textContent = latest.size ? "Update" : "First run";
+    $("count").textContent = latest.size + (latest.size === 1 ? " saved ID" : " saved IDs");
+    $("reset").disabled = $("file").disabled = busy;
+    $("upload").classList.toggle("busy", busy);
+    $("save").disabled = !latest.size || busy || !$("limit").checkValidity();
+    preview();
+  }
+  const download = exportTable.download;
+  let bandData = null, bandRead = 0;
+  function clearBands() {
+    bandRead++;
+    bandData = null;
+    $("bandClear").disabled = $("bandSave").disabled = true;
+    $("bandFile").disabled = false;
+    $("payUpload").classList.remove("busy");
+    $("bandStatus").textContent = "This conversion is independent of your saved search.";
+    $("bandStatus").dataset.error = "false";
+  }
+  $("bandClear").onclick = clearBands;
+  $("bandFile").onchange = async () => {
+    const file = $("bandFile").files[0];
+    if (!file) return;
+    $("bandFile").value = "";
+    clearBands();
+    const reading = bandRead;
+    $("bandFile").disabled = true;
+    $("bandClear").disabled = false;
+    $("payUpload").classList.add("busy");
+    $("bandStatus").textContent = "Reading locally…";
+    try {
+      const bytes = await file.arrayBuffer();
+      if (reading !== bandRead) return;
+      const {jobs, withPay, bands, csv} = jobUpdates.payBands(new TextDecoder("utf-8", { fatal:true }).decode(bytes));
+      bandData = csv;
+      $("bandSave").disabled = !csv;
+      $("bandStatus").textContent = file.name + " · " + withPay + " of " + jobs +
+        " jobs with pay · " + bands + " bands · Saved search unchanged.";
+    } catch (err) {
+      if (reading !== bandRead) return;
+      $("bandStatus").textContent = err instanceof TypeError ? "Choose a UTF-8 JSON file." : err.message;
+      $("bandStatus").dataset.error = "true";
+    } finally {
+      if (reading === bandRead) {
+        $("bandFile").disabled = false;
+        $("payUpload").classList.remove("busy");
+      }
+    }
+  };
+  $("bandSave").onclick = () => {
+    if (bandData) download(bandData, "job-pay-bands.csv", "text/csv;charset=utf-8");
+  };
+  modes.forEach((button, i) => {
+    button.onclick = () => {
+      if (choice.name === searches[i].name) return;
+      choice = start(i);
+      render();
+      message(choice.name === config.companyWatch.name ? "Add an employer above or restore your saved search." :
+        "Companies reset to this example. Import older runs before newer ones.");
+    };
+  });
+  $("salaryOnly").onchange = e => {
+    if (e.target.checked) delete choice.includeWithoutPay;
+    else choice.includeWithoutPay = true;
+    render();
+    message("Use exports from this search. Once you import jobs, the pay filter is locked.");
+  };
+  $("company").onchange = e => {
+    if (e.target.value && !choice.companies.includes(e.target.value)) choice.companies.push(e.target.value);
+    render();
+  };
+  $("days").oninput = () => {
+    if (busy || latest.size) return;
+    const days = $("days").valueAsNumber;
+    const original = searches.find(p => p.name === choice.name).input.postedWithinDays;
+    if (days === original) delete choice.postedWithinDays;
+    else choice.postedWithinDays = days;
+    render(true);
+  };
+  $("limit").oninput = () => {
+    choice.limit = $("limit").valueAsNumber;
+    if (latest.size) unsaved = true;
+    $("save").disabled = !latest.size || !$("limit").checkValidity();
+    preview();
+  };
+  $("clearReport").onclick = () => {
+    showReport();
+    preview();
+    message("Report check cleared. Saved IDs and revision upgrades are unchanged. Omitted jobs may return again.");
+  };
+  $("file").onchange = async () => {
+    const file = $("file").files[0];
+    if (!file || busy) return;
+    busy = true;
+    $("file").value = "";
+    render();
+    message("Reading the file locally…");
+    try {
+      const text = new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer());
+      const result = jobUpdates.merge(config, choice, latest, text);
+      if (result.upgraded === undefined && !acceptsExport(result)) {
+        message("Export rejected. History unchanged. Choose the complete file for this report.", true);
+        return;
+      }
+      choice = result.selected;
+      latest = result.latest;
+      if (result.upgraded !== undefined) {
+        unsaved = unsaved || result.upgraded > 0;
+        const updated = result.upgraded ? result.upgraded + " revisions upgraded. Save history before closing. " : "";
+        showReport(result);
+        message(updated || "Report loaded. No job rows were imported.");
+        return;
+      }
+      unsaved = !result.restored && (unsaved || result.added > 0 || result.changed > 0);
+      message(result.restored ? "Saved search and history restored. Add newer runs next." :
+        result.added + " added · " + result.changed + " updated · " + result.same + " unchanged · " +
+        result.duplicates + " duplicate rows. " + (unsaved ? "Save history before closing." : "History is up to date."));
+    } catch (err) {
+      const reason = err instanceof TypeError ? "Choose a UTF-8 CSV or JSON file." : err.message;
+      if (report?.checked) showReport();
+      message(reason + " History unchanged.", true);
+    } finally {
+      busy = false;
+      render();
+    }
+  };
+  $("save").onclick = () => {
+    download(JSON.stringify(jobUpdates.history(choice, latest), null, 2), "job-history.json");
+    unsaved = false;
+    message("History download requested. Verify the file before closing. Use it here on your next visit.");
+  };
+  $("download").onclick = () => download($("json").textContent, "actor-input.json");
+  $("copy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($("json").textContent);
+      $("copyNote").textContent = "Input copied.";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents($("json"));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      $("copyNote").textContent = "Text selected. Press Ctrl+C or ⌘C, or download the input.";
+    }
+  };
+  $("reset").onclick = () => {
+    if (latest.size && !confirm("Clear the saved IDs in this tab? Save history first if you need them.")) return;
+    clearBands();
+    showReport();
+    latest = new Map();
+    unsaved = false;
+    choice = start(searches.findIndex(p => p.name === choice.name));
+    render();
+    message("History cleared. You can import another history file or start a new search.");
+  };
+  window.addEventListener("beforeunload", event => {
+    if (unsaved || busy) { event.preventDefault(); event.returnValue = true; }
+  });
+  render();
+})();
+
+</script>
+</body>
+</html>
