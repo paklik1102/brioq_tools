@@ -44,6 +44,15 @@ p,li{color:var(--soft)}
 .item:last-of-type{padding-bottom:0}
 .arr{font-size:23px}
 .menu{margin-top:22px}
+.integration{margin-top:16px}
+.salary h1{font-size:clamp(34px,4vw,56px)}
+.demo .actions{margin-top:20px;gap:12px}
+.demo .ruler{margin-bottom:18px}
+.demo .kicker{margin:0}
+.demo .ruler span{color:var(--brand);font-weight:640}
+#previewRows div{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+#previewRows p{font-variant-numeric:tabular-nums}
+code{overflow-wrap:anywhere}
 .btn,button{display:inline-block;background:var(--brand);color:white;border-radius:10px;font-size:15px;font-family:inherit;border:0;text-decoration:none;cursor:pointer;padding:12px 17px;font-weight:650;line-height:1.4}
 .btn:hover,button:hover{filter:brightness(1.12)}
 .actions{gap:20px;font-size:15px}
@@ -164,7 +173,7 @@ button:disabled{opacity:.55;cursor:default}
   </section>
   <section class="panel"><h2>Before you run</h2><details><summary>Does this include only AI engineering jobs?</summary><p>The search covers every department at these three employers, including onsite, hybrid and remote roles. To focus on a team, add title keywords in the full Actor input.</p></details><details><summary>What does the seven-day window mean?</summary><p>Each run looks back seven days from its start time, using the date supplied by the job board. A board may supply an update date. Check the original posting for details.</p></details><details><summary>How do I get the next batch?</summary><p>Save the job IDs and revisions. Check RUN-REPORT for missing boards or a spending limit. If resultLimitReached is true, pass the latest saved revision for every job in knownRevisions with the same filters.</p></details><details><summary>Can I reuse the list next week?</summary><p>Yes. Use overlapping date ranges to catch late listings. Saved revisions skip unchanged jobs. A job missing from the latest batch may still be open.</p></details><details><summary>How much does the example cost?</summary><p>At $2 per 1,000 results, up to 25 listings cost up to $0.05 in result fees. Check your plan and set a maximum charge before running.</p></details></section>
 </div>
-<section class="explain"><h2>Other ways to use this tool</h2><div class="menu"><a class="item" href="remote-jobs-with-published-pay.html"><span>Remote jobs with salaries<small>Compare regional pay bands without double-counting roles.</small></span><span class="arr" aria-hidden="true">→</span></a><a class="item" href="sales-openings-across-company-careers-pages.html"><span>Sales roles across employers<small>Filter by job title and skip internships.</small></span><span class="arr" aria-hidden="true">→</span></a></div></section>
+<section class="explain"><h2>Other ways to use this tool</h2><p class="muted"><a href="n8n-job-salary-bands.html">Split salary bands with n8n →</a></p><div class="menu"><a class="item" href="remote-jobs-with-published-pay.html"><span>Remote jobs with salaries<small>Compare regional pay bands without double-counting roles.</small></span><span class="arr" aria-hidden="true">→</span></a><a class="item" href="sales-openings-across-company-careers-pages.html"><span>Sales roles across employers<small>Filter by job title and skip internships.</small></span><span class="arr" aria-hidden="true">→</span></a></div></section>
 
 </main>
 <footer class="frame"><strong>brioq</strong><span>Examples checked 2026-12-30 UTC. Apify plan prices and results may change.</span><a href="index.html">All guides ↑</a></footer>

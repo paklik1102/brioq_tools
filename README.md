@@ -11,6 +11,10 @@ Find new and revised openings in two job exports. [Open the free tools](https://
 
 Domain review also includes a sample. Compare registry expiry dates and check age in days.
 
+## n8n salary workflow
+
+Open [the interactive demo](https://paklik1102.github.io/brioq_tools/n8n-job-salary-bands.html) to try the sample. Import [the workflow JSON](https://paklik1102.github.io/brioq_tools/n8n-job-pay-bands.json) into n8n. Run manually to turn two fictional jobs into three spreadsheet rows. No API calls or credentials. For real results, replace the sample node with Apify Get Dataset Items and use one full job per item. Review your n8n storage settings before importing any data.
+
 ## Editable Apify examples
 
 - [AI company jobs from the last 7 days](https://apify.com/brioq/remote-jobs-ats-aggregator/examples/ai-company-jobs-past-week) — Explore openings at OpenAI, Anthropic and Perplexity. See [the guide](https://paklik1102.github.io/brioq_tools/ai-company-jobs-past-week.html) for the input and estimated fees.

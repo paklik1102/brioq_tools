@@ -1,0 +1,74 @@
+{
+  "name": "Split job listings into salary rows",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Start manually",
+      "id": "9fdf9e88-0627-448e-ae5a-49e63997203c",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        160
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Two fictional jobs",
+      "id": "657f989c-addc-4015-bf04-e547706a5b43",
+      "position": [
+        240,
+        160
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Fictional jobs only. Replace this node with one item per job from an existing dataset.\nfunction sampleJobs() {\n  return [\n    {json:{\n      id:\"ashby:sample-1\", source:\"ashby\", company:\"Northstar Studio\", title:\"Platform engineer\",\n      url:\"https://example.org/jobs/1\", attribution:\"Fictional example\", location:\"Remote\",\n      salaryRanges:[\n        {label:\"US\",min:120000,max:155000,currency:\"USD\",period:\"year\"},\n        {label:\"Canada\",min:130000,max:160000,currency:\"CAD\",period:\"year\"}\n      ]\n    }},\n    {json:{\n      id:\"greenhouse:sample-2\", source:\"greenhouse\", company:\"Juniper Labs\", title:\"Product designer\",\n      url:\"https://example.org/jobs/2\", attribution:\"Fictional example\", location:\"London\", salaryRanges:[]\n    }}\n  ];\n}\n\nreturn sampleJobs();"
+      }
+    },
+    {
+      "name": "Split salary bands",
+      "id": "ddd4c9df-9ebe-4463-a5a6-c1a982b125e4",
+      "position": [
+        480,
+        160
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// n8n Code node, Run Once for All Items. Use full dataset items from one run.\nfunction salaryRows(items) {\n  const ids = new Set();\n  const out = [];\n  function text(value) {\n    if (value == null) return \"\";\n    if (typeof value !== \"string\") throw new Error(\"Expected a text field.\");\n    const s = value.replace(/[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]+/g, \" \");\n    return /^[\\s\\p{Cf}]*[=+@-]/u.test(s.normalize(\"NFKC\")) ? \"[text] \" + s : s;\n  }\n  for (const [i,item] of items.entries()) {\n    const job = item.json;\n    const fail = detail => { throw new Error(\"Job \" + (i+1) + \". \" + detail); };\n    if (!job || !Array.isArray(job.salaryRanges) ||\n        ![job.id, job.title, job.company, job.source, job.url, job.attribution].every(v => typeof v === \"string\" && v.trim())) {\n      fail(\"Provide one full job per input item, including salaryRanges. Overview is missing fields.\");\n    }\n    if (!/^(ashby|greenhouse|lever|jobicy|remoteok):[\\p{L}\\p{N}_.-]+$/u.test(job.id) ||\n        job.id.split(\":\")[0] !== job.source || !/^https?:\\/\\/[^@\\\\\\s/?#]+(?:[/?#][^\\s\\\\]*)?$/i.test(job.url)) {\n      fail(\"Check the source, job ID and URL.\");\n    }\n    if (ids.has(job.id)) fail(\"Duplicate job ID. Use results from one run only.\");\n    ids.add(job.id);\n    // Preserve jobs without structured pay as a single, clearly marked review row.\n    const bands = job.salaryRanges.length ? job.salaryRanges : [{}];\n    for (const [j,b] of bands.entries()) {\n      const paid = job.salaryRanges.length > 0;\n      if (paid && (!b || (b.min == null && b.max == null) ||\n          ![b.min,b.max].every(v => v == null || (Number.isFinite(v) && v > 0)) ||\n          (b.min != null && b.max != null && b.min > b.max) ||\n          (b.currency != null && (typeof b.currency !== \"string\" || !/^[A-Z]{3}$/.test(b.currency))) ||\n          (b.period != null && ![\"hour\",\"day\",\"week\",\"month\",\"year\"].includes(b.period)))) {\n        fail(\"Check the bounds, currency and period of band \" + (j+1) + \".\");\n      }\n      const json = {\n        jobId: job.id, company: text(job.company), title: text(job.title), location: text(job.location),\n        band: paid ? j+1 : null, bandsInJob: job.salaryRanges.length, status: paid ? \"Published\" : \"No structured pay\",\n        label: text(b.label), minimum: b.min ?? null, maximum: b.max ?? null,\n        currency: text(b.currency), period: text(b.period), source: job.source,\n        url: job.url, attribution: text(job.attribution)\n      };\n      out.push({json, pairedItem: {item:i}});\n    }\n  }\n  return out;\n}\n\nreturn salaryRows($input.all());"
+      }
+    }
+  ],
+  "connections": {
+    "Start manually": {
+      "main": [
+        [
+          {
+            "node": "Two fictional jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Two fictional jobs": {
+      "main": [
+        [
+          {
+            "node": "Split salary bands",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
