@@ -2,6 +2,10 @@
 
 Find new and revised openings in two job exports. [Open the free tools](https://paklik1102.github.io/brioq_tools/) in your browser or [download the ZIP](https://github.com/paklik1102/brioq_tools/archive/refs/heads/main.zip), extract the folder and open `index.html`. No installation or API key required.
 
+## Get your first job export
+
+Pick a search on the homepage to review the companies, date range and result fees. Opening a search does not start a run. Save the full JSON after your first run. Use the same filters and version later to compare two snapshots.
+
 ## Try the job tracker
 
 1. Switch between New, Revised and Same on the sample board.

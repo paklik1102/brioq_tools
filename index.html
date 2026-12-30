@@ -122,6 +122,18 @@ button:disabled{opacity:.55;cursor:default}
 @media(max-width:820px){.hero,.grid{grid-template-columns:1fr;gap:20px}.hero{padding:34px 0}.panel,.dark,.strip{padding:21px}}
 @media(max-width:480px){.bar{gap:8px;min-height:66px}.brand{font-size:21px}nav{gap:12px;font-size:13px}.lede{font-size:16px}.actions{gap:14px}.dark pre{font-size:13px}.strip{align-items:start}.item{font-size:15px}h1{font-size:34px}}
 @media(max-width:350px){.bar{padding:12px 0}nav{width:100%;justify-content:space-between}}
+.home-page .feature{border-radius:22px}
+.home-page .feature>p{max-width:none}
+.home-page .feature>.muted{margin-top:18px}
+.search-grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:23px}
+.search-card{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border-radius:15px;padding:21px;color:var(--ink)}
+.search-card h3{font-size:21px;letter-spacing:-.035em}
+.search-card p,.search-card small{color:var(--soft);margin:9px 0 0;font-size:14px}
+.search-card small{margin:2px 0 18px}
+.search-card .cost{margin-top:auto;color:var(--ink);font-size:14px;font-weight:600}
+.search-card .actions{gap:12px;margin-top:15px;font-size:14px}
+.search-card .btn{font-size:14px;padding:10px 14px}
+@media(max-width:980px){.search-grid{grid-template-columns:1fr}.search-card small{margin-bottom:9px}.home-page .feature{padding:20px}}
 </style>
 <link rel="canonical" href="https://paklik1102.github.io/brioq_tools/">
 <meta property="og:url" content="https://paklik1102.github.io/brioq_tools/">
@@ -136,7 +148,7 @@ button:disabled{opacity:.55;cursor:default}
   <div>
     <p class="kicker">brioq Job Watch &nbsp; / &nbsp; Free browser tool</p>
     <h1>See what changed<br>on the <em>job board.</em></h1>
-    <p class="lede">Compare two job exports. Spot new listings and revised roles, then download the changes as a CSV. Your files stay in your browser.</p>
+    <p class="lede">Compare two brioq job exports and download new or revised roles as a CSV. Your files stay in your browser. Try the sample or choose a search below.</p>
     <div class="actions"><a class="btn" href="job-watch.html#ai-company-jobs-past-week">Build a job search →</a><a href="n8n-job-salary-bands.html">Split salary bands →</a></div>
     <details class="import" id="compare">
       <summary>Compare my own exports</summary>
@@ -161,11 +173,12 @@ button:disabled{opacity:.55;cursor:default}
     <div class="ruler"><p id="count" role="status"></p><button type="button" id="getCSV" class="quiet" disabled>Download CSV ↓</button></div>
   </section>
 </div>
-<section class="strip feature">
-  <div><p class="kicker">Featured search &nbsp; / &nbsp; Last 7 days</p>
-    <h2>Who’s hiring in AI?</h2>
-    <p>Check openings at OpenAI, Anthropic and Perplexity across all departments. Edit the companies and dates before running.</p></div>
-  <div><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/ai-company-jobs-past-week">View Apify example ↗</a><p class="muted">Up to $0.05 for 25 jobs at list price.</p></div>
+<section class="feature" aria-labelledby="searchTitle">
+  <p class="kicker">Your first export</p>
+  <h2 id="searchTitle">Choose a job search</h2>
+  <p>View the input here or review it on Apify. Opening a link starts no run. Check your spending limit before running.</p>
+  <div class="search-grid"><article class="search-card"><h3>Remote jobs with salaries</h3><p>Ramp · Cohere · n8n</p><small>Last 30 days</small><p class="cost">Up to $0.05 for 25 jobs at list price.</p><div class="actions"><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay" aria-label="Open in Apify ↗ · Remote jobs with salaries">Open in Apify ↗</a><a href="remote-jobs-with-published-pay.html" aria-label="View input · Remote jobs with salaries">View input</a></div></article><article class="search-card"><h3>AI company jobs from the last 7 days</h3><p>OpenAI · Anthropic · Perplexity</p><small>Last 7 days</small><p class="cost">Up to $0.05 for 25 jobs at list price.</p><div class="actions"><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/ai-company-jobs-past-week" aria-label="Open in Apify ↗ · AI company jobs from the last 7 days">Open in Apify ↗</a><a href="ai-company-jobs-past-week.html" aria-label="View input · AI company jobs from the last 7 days">View input</a></div></article><article class="search-card"><h3>Sales roles across employers</h3><p>Stripe · Ramp · Palantir</p><small>Last 30 days</small><p class="cost">Up to $0.05 for 25 jobs at list price.</p><div class="actions"><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/sales-openings-across-company-careers-pages" aria-label="Open in Apify ↗ · Sales roles across employers">Open in Apify ↗</a><a href="sales-openings-across-company-careers-pages.html" aria-label="View input · Sales roles across employers">View input</a></div></article></div>
+  <p class="muted">Save all fields as JSON. Repeat with the same filters and Actor version to compare changes. Actual charges depend on results and your plan.</p>
 </section>
 <div class="grid">
   <section class="panel">
@@ -183,7 +196,7 @@ button:disabled{opacity:.55;cursor:default}
 </svg>
 <h2>Company jobs</h2></div>
     <p>Choose employers on Greenhouse, Lever and Ashby. Keep one record per opening, even when pay varies by location.</p>
-    <div class="menu"><a class="item" href="ai-company-jobs-past-week.html"><span>AI company jobs from the last 7 days<small>Explore openings at OpenAI, Anthropic and Perplexity.</small></span><span class="arr" aria-hidden="true">→</span></a><a class="item" href="remote-jobs-with-published-pay.html"><span>Remote jobs with salaries<small>Compare regional pay bands without double-counting roles.</small></span><span class="arr" aria-hidden="true">→</span></a><a class="item" href="sales-openings-across-company-careers-pages.html"><span>Sales roles across employers<small>Filter by job title and skip internships.</small></span><span class="arr" aria-hidden="true">→</span></a></div>
+    <a class="item integration" href="job-watch.html#ai-company-jobs-past-week"><span>Build a custom search<small>Edit employers, check fees and skip unchanged roles.</small></span><span class="arr" aria-hidden="true">→</span></a>
     <a class="item integration" href="n8n-job-salary-bands.html"><span>Free n8n workflow<small>See two jobs become three salary rows. Download the template.</small></span><span class="arr" aria-hidden="true">→</span></a>
   </section>
   <section class="panel domain">
