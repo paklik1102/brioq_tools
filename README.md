@@ -1,10 +1,12 @@
 # brioq Job Watch · Remote jobs with salary ranges
 
+[Preview the 5-job Greenhouse search](https://apify.com/brioq/remote-jobs-ats-aggregator/examples/greenhouse-remote-job-salaries) at Dropbox, GitLab and Coinbase. Up to $0.01 in result fees at list price. Check your limit before running.
+
 [Preview the 25-job search on Apify](https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay) for Ramp, Cohere, n8n. Up to $0.05 in result fees at list price. Opening the example starts no run. Review your spending limit first.
 
 ## Check the employer list first
 
-[Check Greenhouse pay for up to five jobs](https://paklik1102.github.io/brioq_tools/remote-jobs-by-company.html#greenhouse) at Dropbox, GitLab and Coinbase. The counts below cover board listings only. A posting can include extra salary ranges on its detail page.
+[Check Greenhouse pay for up to five jobs](https://paklik1102.github.io/brioq_tools/remote-jobs-by-company.html#greenhouse) at Dropbox, GitLab and Coinbase. The counts below cover board listings only. A posting can include extra salary ranges on its detail page. [Reproduce a two-range example in Python](https://dev.to/brio_vaughn/why-a-missing-salary-field-can-hide-two-pay-ranges-in-the-greenhouse-job-board-api-d4m).
 
 Use the 2026-12-31 UTC snapshot in [the company directory](https://paklik1102.github.io/brioq_tools/remote-jobs-by-company.html). A blank means unverified. Zero means no matching job in the feed. Use the CSV in a spreadsheet or change the notebook filters and run all cells. The notebook prepares a search without sending it to Apify.
 

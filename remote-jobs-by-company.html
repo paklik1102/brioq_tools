@@ -139,9 +139,19 @@ button:disabled{opacity:.55;cursor:default}
 .directory .dark pre{max-height:230px;overflow:auto;margin-bottom:0}
 .directory .dark .actions{gap:10px}
 .directory .dark button:disabled{opacity:.6;cursor:default}
+#boardCap{display:block;width:100%;margin-top:7px;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);background:white;font:inherit}
+#boardCap:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+#boardHint{padding:10px 12px;border-radius:10px;background:var(--haze)}
 #copyState{margin-top:10px}
 #greenhouse{align-items:center;margin:0 0 24px;scroll-margin-top:16px}
-#greenhouse pre{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+#greenhouse pre{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;background:var(--bg);padding:14px;border-radius:10px;margin:12px 0}
+#greenhouse .pay-example{padding:clamp(16px,3vw,34px);background:var(--haze);border-radius:16px;min-width:0}
+#greenhouse .pay-example .kicker{margin-top:0}
+.pay-example dl{margin:18px 0;font-variant-numeric:tabular-nums}
+.pay-example dl div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #bfd7c7}
+.pay-example dd{margin:0;font-weight:680}
+#greenhouse details{padding-bottom:0}
+#greenhouse code{overflow-wrap:anywhere}
 #greenhouse .actions{gap:12px}
 @media(max-width:830px){#greenhouse{grid-template-columns:minmax(0,1fr);padding:20px}}
 @media(max-width:950px){.board-layout{grid-template-columns:minmax(0,1fr)}.boards .scroll{max-height:410px}}
@@ -178,15 +188,15 @@ button:disabled{opacity:.55;cursor:default}
 </div>
 <section id="greenhouse" class="grid panel" aria-labelledby="ghHeading">
   <div>
-    <p class="kicker">Greenhouse / Five-job search</p>
-    <h2 id="ghHeading">Find pay ranges missing from the board</h2>
-    <p>Check up to 15 individual postings across Dropbox, GitLab and Coinbase. Return up to five remote jobs with published pay. Two regions on one posting still count as one job.</p>
-    <p><b>Up to $0.01 in result fees</b> at list price. Actual matches vary. Opening the link starts no run.</p>
-    <p>Copy this input. In Apify, switch to JSON, replace the entire input and check your spending limit. After the run, open <b>Published pay by tier</b> in Overview.</p>
-    <div class="actions"><button id="copyDetail" type="button">Copy 5-job input</button><a href="https://apify.com/brioq/remote-jobs-ats-aggregator">Open on Apify ↗</a></div>
-    <p id="detailState" role="status"></p>
-  </div>
-  <pre tabindex="0" id="detailInput">{
+    <p class="kicker">Greenhouse / 3 employers</p>
+    <h2 id="ghHeading">Find remote jobs with salary ranges</h2>
+    <p>Check up to 15 postings at Dropbox, GitLab and Coinbase. Get up to five jobs with published pay, including ranges missing from the board list.</p>
+    <div class="actions"><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/greenhouse-remote-job-salaries">Open 5-job preset on Apify ↗</a></div>
+    <p class="muted"><b>Up to $0.01 in result fees</b> at list price. Opening the example starts no run. Check <b>Maximum jobs</b> is 5 and review your spending limit before starting.</p>
+    <p>In Overview, look for <b>Published pay by tier</b>. Export the full JSON to keep each region in <code>salaryRanges</code>.</p>
+    <details>
+      <summary>View or copy the 5-job input</summary>
+      <pre tabindex="0" id="detailInput">{
   "companies": [
     "Dropbox",
     "GitLab",
@@ -197,6 +207,21 @@ button:disabled{opacity:.55;cursor:default}
   "greenhousePayLimit": 15,
   "maxItems": 5
 }</pre>
+      <button id="copyDetail" type="button">Copy 5-job input</button>
+      <p id="detailState" role="status"></p>
+      <p class="muted">Using the <a href="https://apify.com/brioq/remote-jobs-ats-aggregator">standard Actor</a>? Replace its entire JSON input with the settings above and review the limits.</p>
+    </details>
+  </div>
+  <aside class="pay-example" aria-label="Illustrative pay ranges">
+    <p class="kicker">Fictional sample · 1 job</p>
+    <h3>Platform engineer · US remote</h3>
+    <dl>
+      <div><dt>Zone 1</dt><dd>USD 148,000–180,000</dd></div>
+      <div><dt>Zone 2</dt><dd>USD 126,000–152,000</dd></div>
+    </dl>
+    <p>Two regional ranges count as one result. If the posting omits a pay period, the annual estimate stays blank.</p>
+    <a href="https://dev.to/brio_vaughn/why-a-missing-salary-field-can-hide-two-pay-ranges-in-the-greenhouse-job-board-api-d4m">Reproduce the lookup in Python ↗</a>
+  </aside>
 </section>
 <div class="board-layout">
   <section class="panel boards">
@@ -206,6 +231,7 @@ button:disabled{opacity:.55;cursor:default}
       <label><input id="onlyPay" type="checkbox"> Pay in board listing</label>
     </div>
     <p class="muted" id="matchTotal" role="status"></p>
+    <p class="muted" id="boardHint" hidden>Greenhouse listings can show zero pay matches even when individual postings include salary ranges. <a href="remote-jobs-by-company.html#greenhouse">See a detail search ↑</a></p>
     <div class="scroll" role="region" aria-label="Company results" tabindex="0">
       <table>
         <caption>2026-12-31 UTC · Previous 30 days</caption>
@@ -282,12 +308,18 @@ button:disabled{opacity:.55;cursor:default}
   <section class="dark">
     <p class="kicker">Custom search / Remote with pay</p>
     <h2 id="selectedTotal" role="status">Select employers</h2>
-    <p>Check a company to include it. Filters hide rows but keep your selections. Copy the JSON and replace the full input in Apify.</p>
+    <p>Choose companies, then copy the JSON and replace the full input in Apify. Changing filters keeps your selections.</p>
+    <label for="boardCap">Job limit across all selected companies</label>
+    <select id="boardCap">
+      <option value="5">5 jobs · up to $0.01</option>
+      <option value="25" selected>25 jobs · up to $0.05</option>
+    </select>
+    <p class="muted">Result fees at list price. Check the limit in Apify before starting.</p>
+    <p id="boardDetailNote" class="muted" hidden>Greenhouse pay comes from posting details. A lookup limit can leave some jobs unchecked.</p>
     <pre id="boardInput" tabindex="0">Your input will appear here.</pre>
     <div class="actions"><button type="button" id="copyBoards" disabled>Copy input</button><button type="button" id="clearBoards" disabled>Clear selection</button></div>
     <p role="status" id="copyState"></p>
-    <p class="muted">The 25-result limit applies to all selected companies combined. Maximum result fee at list price is $0.05. Check your plan and spending limit before running.</p>
-    <a href="https://apify.com/brioq/remote-jobs-ats-aggregator">Open the Apify tool ↗</a>
+    <a href="https://apify.com/brioq/remote-jobs-ats-aggregator">Open Apify to paste your input ↗</a>
     <noscript>Enable JavaScript to filter companies and build a custom search.</noscript>
   </section>
 </div>
@@ -308,24 +340,31 @@ button:disabled{opacity:.55;cursor:default}
   const rows = Array.from(document.querySelectorAll(".boards tbody tr"), tr => ({
     tr, check: tr.querySelector("input"),
     words: [tr.cells[0].textContent, tr.cells[1].textContent].join(" ").toLowerCase(),
-    withPay: Number(tr.cells[2].textContent) > 0
+    withPay: Number(tr.cells[2].textContent) > 0,
+    details: tr.cells[1].textContent === "Greenhouse"
   }));
   const field = get("findBoard"), match = get("onlyPay");
   const box = get("boardInput"), copy = get("copyBoards"), clear = get("clearBoards");
-  const message = get("copyState");
+  const message = get("copyState"), cap = get("boardCap");
   function filter() {
     const term = field.value.trim().toLowerCase();
-    let count = 0;
+    let count = 0, showHint = false;
     for (const row of rows) {
-      row.tr.hidden = !row.words.includes(term) || (match.checked && !row.withPay);
+      const found = row.words.includes(term);
+      row.tr.hidden = !found || (match.checked && !row.withPay);
+      if (found && row.details && !row.withPay && (term || match.checked)) showHint = true;
       if (!row.tr.hidden) count++;
     }
     get("matchTotal").textContent = count + " of " + rows.length + " boards shown";
+    get("boardHint").hidden = !showHint;
   }
   function update() {
-    const companies = rows.filter(row => row.check.checked).map(row => row.check.value);
+    const selected = rows.filter(row => row.check.checked);
+    const companies = selected.map(row => row.check.value);
+    const maxItems = Number(cap.value);
+    get("boardDetailNote").hidden = !selected.some(row => row.details);
     get("selectedTotal").textContent = companies.length ? companies.length + " selected" : "Select employers";
-    box.textContent = companies.length ? JSON.stringify({...paySearch,companies}, null, 2) : "Your input will appear here.";
+    box.textContent = companies.length ? JSON.stringify({...paySearch,companies,maxItems}, null, 2) : "Your input will appear here.";
     copy.disabled = clear.disabled = !companies.length;
     message.textContent = "";
   }
@@ -337,21 +376,27 @@ button:disabled{opacity:.55;cursor:default}
       message.textContent = text === box.textContent ? "Copied. Review the full input before running." :
         "Your selection changed. Copy again.";
     } catch {
-      message.textContent = "Select the JSON above and copy it manually.";
-      box.focus();
+      message.textContent = "Copy the JSON above using your device’s Copy command.";
+      selectInput(box);
     }
   };
+  function selectInput(element) {
+    element.focus();
+    const selection = window.getSelection();
+    if (selection) selection.selectAllChildren(element);
+  }
   get("copyDetail").onclick = async () => {
     const preview = get("detailInput");
     try {
       await navigator.clipboard.writeText(preview.textContent);
       get("detailState").textContent = "Copied. Replace the full JSON input in Apify.";
     } catch {
-      preview.focus();
-      get("detailState").textContent = "Select the five-job JSON and copy it manually.";
+      selectInput(preview);
+      get("detailState").textContent = "Copy the five-job JSON above using your device’s Copy command.";
     }
   };
   field.oninput = match.onchange = filter;
+  cap.onchange = update;
   for (const row of rows) row.check.onchange = update;
   clear.onclick = () => {
     for (const row of rows) row.check.checked = false;
