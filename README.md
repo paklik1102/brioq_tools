@@ -6,6 +6,8 @@
 
 ## Check the employer list first
 
+[Filter employers in Google Sheets](https://paklik1102.github.io/brioq_tools/remote-jobs-google-sheets.html) with one formula. Preview the dated counts or download a CSV for free.
+
 [Check Greenhouse pay for up to five jobs](https://paklik1102.github.io/brioq_tools/remote-jobs-by-company.html#greenhouse) at Dropbox, GitLab and Coinbase. The counts below cover board listings only. A posting can include extra salary ranges on its detail page. [Reproduce a two-range example in Python](https://dev.to/brio_vaughn/why-a-missing-salary-field-can-hide-two-pay-ranges-in-the-greenhouse-job-board-api-d4m).
 
 Use the 2026-12-31 UTC snapshot in [the company directory](https://paklik1102.github.io/brioq_tools/remote-jobs-by-company.html). A blank means unverified. Zero means no matching job in the feed. Use the CSV in a spreadsheet or change the notebook filters and run all cells. The notebook prepares a search without sending it to Apify.

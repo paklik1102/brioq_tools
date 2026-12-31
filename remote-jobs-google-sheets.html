@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Remote jobs by company in Google Sheets | Free salary coverage CSV | brioq</title>
+<meta name="description" content="Filter company job boards by remote openings with published pay. Copy one Google Sheets formula or download the free CSV. No API key needed.">
+<meta property="og:title" content="Remote jobs by company in Google Sheets | Free salary coverage CSV">
+<meta property="og:description" content="Filter company job boards by remote openings with published pay. Copy one Google Sheets formula or download the free CSV. No API key needed.">
+<meta property="og:type" content="website">
+<style>:root{--ink:#142922;--soft:#52645e;--bg:#f6f8f4;--line:#d7dfd8;--brand:#07563f;--haze:#e3f3e9;--lime:#c6f678;--blue:#253dab}
+body.domain{--brand:var(--blue);--haze:#e7ecff;--lime:#8cf0dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.frame{width:min(1120px,92%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,.brand,nav,footer,.row,.actions,.ruler{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.bar,.ruler,footer{justify-content:space-between}
+.bar{min-height:76px}
+a{color:var(--brand);text-underline-offset:4px;font-weight:630}
+.brand{color:var(--ink);gap:9px;font-size:25px;letter-spacing:-1px;text-decoration:none;font-weight:760}
+nav{gap:26px;font-size:14px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,pre:focus-visible{outline:3px solid #dc7900;outline-offset:4px}
+h1,h2,h3,p,pre{margin:0}
+h1,h2,h3{font-weight:680;line-height:1.08;letter-spacing:-.043em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,64px)}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:22px;line-height:1.24}
+p,li{color:var(--soft)}
+.lede{font-size:18px;max-width:62ch;margin:19px 0 24px}
+.kicker{font:650 12px/1.4 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--brand);margin-bottom:16px}
+.hero,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.hero{align-items:center;padding:56px 0;gap:48px}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:28px;min-width:0}
+.panel .row{align-items:center;gap:14px;margin-bottom:15px}
+.row svg{flex:none;height:52px;width:52px}
+.item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:17px 0;text-decoration:none}
+.item:hover span:first-child{text-decoration:underline}
+.item small{display:block;color:var(--soft);font-weight:440;font-size:14px;margin-top:4px}
+.item:last-of-type{padding-bottom:0}
+.arr{font-size:23px}
+.menu{margin-top:22px}
+.integration{margin-top:16px}
+.salary h1{font-size:clamp(34px,4vw,56px)}
+.demo [hidden]{display:none}
+.demo .actions{margin-top:20px;gap:12px}
+.demo .ruler{margin-bottom:18px}
+.demo .kicker{margin:0}
+.demo .ruler span{color:var(--brand);font-weight:640}
+#previewRows div{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+#previewRows p{font-variant-numeric:tabular-nums}
+code{overflow-wrap:anywhere}
+.btn,button{display:inline-block;background:var(--brand);color:white;border-radius:10px;font-size:15px;font-family:inherit;border:0;text-decoration:none;cursor:pointer;padding:12px 17px;font-weight:650;line-height:1.4}
+.btn:hover,button:hover{filter:brightness(1.12)}
+.actions{gap:20px;font-size:15px}
+.dark{background:var(--brand);color:white;border-radius:22px;overflow:hidden;padding:25px;min-width:0}
+.dark .kicker,.dark p{color:white}
+.dark .kicker{margin:0}
+.dark .ruler{margin-bottom:24px}
+.dark strong{color:var(--lime);font-size:24px;letter-spacing:-.04em}
+.dark pre{padding:18px;background:#0003;font:14px/1.52 ui-monospace,Consolas,monospace;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.dark button{background:var(--lime);color:#102a24;margin-top:16px}
+#feedback{font-size:13px;margin-top:10px}
+.muted{font-size:14px;margin-top:13px}
+.strip{background:var(--haze);border-radius:16px;padding:24px;margin:30px 0;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.strip p{max-width:68ch;color:var(--ink)}
+.strip h2{margin-bottom:8px}
+label{font-weight:600;font-size:14px}
+input{display:block;border:1px solid #94a59f;border-radius:9px;padding:10px 14px;font-size:18px;max-width:150px;margin-top:5px}
+output{font-size:24px;letter-spacing:-.03em;color:var(--brand);display:block;font-weight:670;overflow-wrap:anywhere}
+summary{font-weight:620;cursor:pointer}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:first-of-type{margin-top:20px}
+details p{margin:10px 0 0}
+.explain{margin:30px 0}
+.scroll{overflow-x:auto}
+.scroll:focus-visible{outline:3px solid #dc7900}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--brand);font-weight:650;margin-bottom:14px}
+td,th{padding:10px 14px;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{background:var(--haze);font-size:14px}
+.preview p{margin-top:14px;font-size:15px}
+ol{padding-left:24px;margin-bottom:0}
+li{padding:4px}
+footer.frame{border-top:1px solid var(--line);margin-top:50px;padding:22px 0 36px;font-size:14px;color:var(--soft)}
+.spotlight{padding-bottom:0}
+.spotlight h1{font-size:clamp(40px,4.8vw,66px);line-height:1.03}
+.spotlight em{color:var(--brand);font-style:normal}
+.import{border:0;padding:0}
+.import summary{color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+.import label{display:block;margin:12px 0}
+.import input{max-width:100%;width:100%;padding:8px;font-size:14px}
+.import button{margin:0 10px 0 0}
+.board{box-shadow:0 12px 36px -16px #284f3940;border-top:5px solid var(--brand)}
+.board #source{font-size:12px;font-weight:610;color:#486458;text-transform:uppercase;letter-spacing:.05em}
+#filters{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 10px}
+#filters button{font-size:14px;padding:7px 12px;border-radius:30px}
+#filters button[aria-pressed=false]{background:#eff4f0;color:#375549}
+#results{list-style:none;overflow-y:auto;margin:0;padding:0;max-height:300px;min-height:143px}
+#results li{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #e8eeea;padding:13px 0}
+#results div{min-width:0;overflow-wrap:anywhere}
+#results b{color:var(--ink);display:block;line-height:1.25;font-weight:650}
+#results small{display:block;font-size:13px;margin-top:3px}
+#results span{border-radius:5px;padding:3px 9px;font-weight:650;background:#eef1ef;font-size:13px}
+#results .fresh{color:#115b39;background:#dbf8de}
+#results .changed{color:#324394;background:#e8edff}
+.board .ruler:last-child{margin-top:12px;gap:6px;font-size:14px}
+button.quiet{background:transparent;padding:6px 0;color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.55;cursor:default}
+.feature{padding:28px 32px;background:#0b4337;color:white;margin:44px 0 26px}
+.feature h2{margin-bottom:10px}
+.feature p{color:#e2f4ed;max-width:60ch}
+.feature .kicker{color:var(--lime)}
+.feature .btn{background:var(--lime);color:var(--ink)}
+.feature .muted{margin-top:8px;font-size:13px}
+.panel.domain{--brand:var(--blue)}
+#results:focus-visible{outline:3px solid #dc7900}
+@media(max-width:480px){#filters button{font-size:13px;padding:7px 9px}.board{padding:16px}.spotlight .actions{gap:12px}.spotlight h1{font-size:36px}.feature{padding:22px}}
+@media(max-width:820px){.hero,.grid{grid-template-columns:1fr;gap:20px}.hero{padding:34px 0}.panel,.dark,.strip{padding:21px}}
+@media(max-width:480px){.bar{gap:8px;min-height:66px}.brand{font-size:21px}nav{gap:12px;font-size:13px}.lede{font-size:16px}.actions{gap:14px}.dark pre{font-size:13px}.strip{align-items:start}.item{font-size:15px}h1{font-size:34px}}
+@media(max-width:350px){.bar{padding:12px 0}nav{width:100%;justify-content:space-between}}
+.sheets [hidden]{display:none}
+.shortlist{margin-top:36px}
+.shortlist .scroll{max-height:260px;margin-top:14px}
+.shortlist th{position:sticky;top:0}
+.shortlist th:not(:first-child),.shortlist td:not(:first-child){text-align:right}
+.shortlist td:nth-child(2){font-weight:700;color:var(--brand)}
+.shortlist li{padding:6px 4px}
+.sheets .feature p a{color:var(--lime)}
+@media(max-width:520px){.shortlist td,.shortlist th{padding:10px 5px;font-size:13px}.shortlist .board{padding:16px}}
+</style>
+<link rel="canonical" href="https://paklik1102.github.io/brioq_tools/remote-jobs-google-sheets.html">
+<meta property="og:url" content="https://paklik1102.github.io/brioq_tools/remote-jobs-google-sheets.html">
+</head>
+<body class="sheets">
+<header><div class="frame bar">
+<a class="brand" href="index.html"><svg height="32" width="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M8 10h16M8 16h11M8 22h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="22" r="3" fill="#c4f778"/></svg>brioq</a>
+<nav aria-label="Tools"><a href="job-watch.html">Job watch</a><a href="portfolio-review.html">Domain review</a></nav>
+</div></header>
+<main class="frame">
+<div class="hero spotlight">
+  <div>
+    <p class="kicker">Free CSV · 2026-12-31 UTC</p>
+    <h1>Find remote jobs with pay ranges in <em>Google Sheets</em></h1>
+    <p class="lede">Which employers share pay up front? Compare 66 job boards from Ashby, Greenhouse and Lever. Each row counts jobs at one company over 30 days.</p>
+    <div class="actions"><a href="remote-job-coverage.csv" download>Download CSV ↓</a><a href="remote-jobs-by-company.html">Browse companies →</a></div>
+  </div>
+  <section class="dark" aria-label="Google Sheets formula">
+    <div class="ruler"><span class="kicker">Paste in a blank sheet</span><strong>A1</strong></div>
+    <pre id="sheetFormula" tabindex="0">=IMPORTDATA("https://paklik1102.github.io/brioq_tools/remote-job-coverage.csv")</pre>
+    <button type="button" id="copyFormula" hidden>Copy formula</button>
+    <p id="feedback" role="status"></p>
+    <p class="muted">Sheets will read the public CSV. If prompted, check the address above before allowing access. No API key or Apify run needed.</p>
+  </section>
+</div>
+<div class="grid shortlist">
+  <section class="panel board">
+    <p class="kicker">Preview · 30 days ending 2026-12-31 UTC</p>
+    <h2>Where is pay visible?</h2>
+    <div id="filters" role="group" aria-label="Minimum remote jobs with pay" hidden>
+      <button type="button" aria-pressed="true" value="1">1+ with pay</button>
+      <button type="button" aria-pressed="false" value="5">5+ with pay</button>
+      <button type="button" aria-pressed="false" value="10">10+ with pay</button>
+    </div>
+    <p class="muted" role="status"><b id="shown">14</b> of 66 verified boards match</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Matching companies">
+      <table aria-label="Remote openings by company">
+        <thead><tr><th scope="col">Company</th><th scope="col">With pay</th><th scope="col">All remote</th></tr></thead>
+        <tbody><tr><td>Cohere</td><td>29</td><td>40</td></tr>
+<tr><td>OpenAI</td><td>8</td><td>11</td></tr>
+<tr><td>Ashby</td><td>7</td><td>7</td></tr>
+<tr><td>n8n</td><td>7</td><td>27</td></tr>
+<tr><td>Ramp</td><td>7</td><td>7</td></tr>
+<tr><td>Deepgram</td><td>5</td><td>7</td></tr>
+<tr><td>Vanta</td><td>5</td><td>5</td></tr>
+<tr><td>LangChain</td><td>2</td><td>3</td></tr>
+<tr><td>Perplexity</td><td>2</td><td>2</td></tr>
+<tr><td>Airbyte</td><td>1</td><td>1</td></tr>
+<tr><td>Decagon</td><td>1</td><td>1</td></tr>
+<tr><td>Pylon</td><td>1</td><td>1</td></tr>
+<tr><td>Replit</td><td>1</td><td>1</td></tr>
+<tr><td>Zapier</td><td>1</td><td>1</td></tr></tbody>
+      </table>
+    </div>
+    <p id="empty" class="muted" hidden>No boards match this filter. Try a lower minimum or browse all companies.</p>
+  </section>
+  <section class="panel">
+    <p class="kicker">From counts to listings</p>
+    <h2>Build your shortlist</h2>
+    <ol>
+      <li>Paste the formula into <b>A1</b>. If your organization blocks external imports, import the downloaded CSV instead.</li>
+      <li>Copy the table to a new tab using <b>Paste special → Values only</b>. Select columns <b>A–G</b> and choose <b>Data → Create a filter</b>. Filter column <b>E</b> (<code>remote_with_pay</code>) for values greater than zero and sort Z → A.</li>
+      <li>Compare E with <b>F</b> (<code>remote</code>). A job with several pay ranges counts once. Blank counts mean the board was unverified. A zero means no match in the list.</li>
+    </ol>
+    <p class="muted">The preview filters only this page. The formula loads the whole snapshot. Check column A for the date. Download the CSV to keep this version.</p>
+    <p class="muted"><a href="remote-jobs-by-company.html">Choose employers for a fresh search →</a></p>
+  </section>
+</div>
+<section class="strip feature">
+  <div>
+    <p class="kicker">Optional · Live search</p>
+    <h2>What if Greenhouse shows zero?</h2>
+    <p>Pay can appear inside the posting. Check up to five remote jobs at Dropbox, GitLab and Coinbase with a separate <a href="remote-jobs-by-company.html#greenhouse">Greenhouse detail search</a>.</p>
+    <p class="muted">Up to $0.01 in result fees at list price. Opening the preset starts no run. Check your limit on Apify.</p>
+  </div>
+  <a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/greenhouse-remote-job-salaries">Open 5-job preset on Apify ↗</a>
+</section>
+
+</main>
+<footer class="frame"><strong>brioq</strong><span>Examples checked 2026-12-31 UTC. Apify plan prices and results may change.</span><a href="index.html">All guides ↑</a></footer>
+<script>"use strict";
+(() => {
+  const get = id => document.getElementById(id);
+  const buttons = get("filters").querySelectorAll("button");
+  const rows = document.querySelectorAll(".shortlist tbody tr");
+  function filter(minimum) {
+    let count = 0;
+    for (const button of buttons) button.setAttribute("aria-pressed", String(button.value === minimum));
+    for (const row of rows) {
+      row.hidden = Number(row.cells[1].textContent) < Number(minimum);
+      if (!row.hidden) count++;
+    }
+    get("shown").textContent = String(count);
+    get("empty").hidden = count !== 0;
+    document.querySelector(".shortlist .scroll").scrollTop = 0;
+  }
+  for (const button of buttons) button.onclick = () => filter(button.value);
+  filter(buttons[0].value);
+  get("filters").hidden = false;
+  const box = get("sheetFormula"), copy = get("copyFormula");
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(box.textContent);
+      get("feedback").textContent = "Copied. Paste into cell A1 in Google Sheets.";
+    } catch {
+      box.focus();
+      window.getSelection()?.selectAllChildren(box);
+      get("feedback").textContent = "Use your device’s Copy command, then paste in A1.";
+    }
+  };
+  copy.hidden = false;
+})();
+</script>
+</body>
+</html>
