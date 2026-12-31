@@ -140,6 +140,10 @@ button:disabled{opacity:.55;cursor:default}
 .directory .dark .actions{gap:10px}
 .directory .dark button:disabled{opacity:.6;cursor:default}
 #copyState{margin-top:10px}
+#greenhouse{align-items:center;margin:0 0 24px;scroll-margin-top:16px}
+#greenhouse pre{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+#greenhouse .actions{gap:12px}
+@media(max-width:830px){#greenhouse{grid-template-columns:minmax(0,1fr);padding:20px}}
 @media(max-width:950px){.board-layout{grid-template-columns:minmax(0,1fr)}.boards .scroll{max-height:410px}}
 @media(max-width:540px){.boards th,.boards td{font-size:12px;padding:9px 5px}.boards label{font-size:13px}.boards td:first-child{white-space:normal}.boards td:nth-child(2),.boards th:nth-child(2){display:none}.boards td:first-child{min-width:100px}}
 </style>
@@ -166,24 +170,46 @@ button:disabled{opacity:.55;cursor:default}
     <h2>Read the counts</h2>
     <p>Each column counts jobs on one board before the result limit. A job with several regional pay bands still counts once.</p>
     <ul>
-      <li><b>Remote with pay</b> is part of <b>All remote</b>. At least one structured pay figure is required. Greenhouse listings in this feed lack that field.</li>
+      <li><b>Remote with pay</b> is part of <b>All remote</b>. At least one structured pay figure is required. These counts cover lists only. <a href="remote-jobs-by-company.html#greenhouse">Check Greenhouse details</a> for pay missing from the list.</li>
       <li><b>Sales</b> includes any workplace, filters titles for sales and excludes intern titles. It can overlap with remote jobs. <a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/sales-openings-across-company-careers-pages">See the sales example ↗</a></li>
       <li>A dash means the board could not be verified. Zero means the filter found no matches. Listings and dates can change.</li>
     </ul>
   </section>
 </div>
+<section id="greenhouse" class="grid panel" aria-labelledby="ghHeading">
+  <div>
+    <p class="kicker">Greenhouse / Five-job search</p>
+    <h2 id="ghHeading">Find pay ranges missing from the board</h2>
+    <p>Check up to 15 individual postings across Dropbox, GitLab and Coinbase. Return up to five remote jobs with published pay. Two regions on one posting still count as one job.</p>
+    <p><b>Up to $0.01 in result fees</b> at list price. Actual matches vary. Opening the link starts no run.</p>
+    <p>Copy this input. In Apify, switch to JSON, replace the entire input and check your spending limit. After the run, open <b>Published pay by tier</b> in Overview.</p>
+    <div class="actions"><button id="copyDetail" type="button">Copy 5-job input</button><a href="https://apify.com/brioq/remote-jobs-ats-aggregator">Open on Apify ↗</a></div>
+    <p id="detailState" role="status"></p>
+  </div>
+  <pre tabindex="0" id="detailInput">{
+  "companies": [
+    "Dropbox",
+    "GitLab",
+    "Coinbase"
+  ],
+  "remoteOnly": true,
+  "salaryOnly": true,
+  "greenhousePayLimit": 15,
+  "maxItems": 5
+}</pre>
+</section>
 <div class="board-layout">
   <section class="panel boards">
     <h2>Compare companies</h2>
     <div class="ruler">
       <label>Find a company or platform<input id="findBoard" type="search" placeholder="Company or ATS"></label>
-      <label><input id="onlyPay" type="checkbox"> Has remote jobs with pay</label>
+      <label><input id="onlyPay" type="checkbox"> Pay in board listing</label>
     </div>
     <p class="muted" id="matchTotal" role="status"></p>
     <div class="scroll" role="region" aria-label="Company results" tabindex="0">
       <table>
         <caption>2026-12-31 UTC · Previous 30 days</caption>
-        <thead><tr><th scope="col">Employer</th><th scope="col">Board</th><th scope="col">Remote with pay</th><th scope="col">All remote</th><th scope="col">Sales</th></tr></thead>
+        <thead><tr><th scope="col">Employer</th><th scope="col">Board</th><th scope="col">Pay in list</th><th scope="col">All remote</th><th scope="col">Sales</th></tr></thead>
         <tbody><tr><td><label><input type="checkbox" value="Cohere"> Cohere</label></td><td>Ashby</td><td>29</td><td>40</td><td>0</td></tr>
 <tr><td><label><input type="checkbox" value="OpenAI"> OpenAI</label></td><td>Ashby</td><td>8</td><td>11</td><td>9</td></tr>
 <tr><td><label><input type="checkbox" value="Ashby"> Ashby</label></td><td>Ashby</td><td>7</td><td>7</td><td>1</td></tr>
@@ -211,7 +237,7 @@ button:disabled{opacity:.55;cursor:default}
 <tr><td><label><input type="checkbox" value="Datadog"> Datadog</label></td><td>Greenhouse</td><td>0</td><td>23</td><td>38</td></tr>
 <tr><td><label><input type="checkbox" value="Discord"> Discord</label></td><td>Greenhouse</td><td>0</td><td>1</td><td>0</td></tr>
 <tr><td><label><input type="checkbox" value="DoorDash"> DoorDash</label></td><td>Greenhouse</td><td>0</td><td>17</td><td>15</td></tr>
-<tr><td><label><input type="checkbox" value="Dropbox"> Dropbox</label></td><td>Greenhouse</td><td>0</td><td>58</td><td>3</td></tr>
+<tr><td><label><input type="checkbox" value="Dropbox"> Dropbox</label></td><td>Greenhouse</td><td>0</td><td>56</td><td>3</td></tr>
 <tr><td><label><input type="checkbox" value="Duolingo"> Duolingo</label></td><td>Greenhouse</td><td>0</td><td>2</td><td>0</td></tr>
 <tr><td><label><input type="checkbox" value="Elastic"> Elastic</label></td><td>Greenhouse</td><td>0</td><td>0</td><td>6</td></tr>
 <tr><td><label><input type="checkbox" value="ElevenLabs"> ElevenLabs</label></td><td>Ashby</td><td>0</td><td>15</td><td>0</td></tr>
@@ -313,6 +339,16 @@ button:disabled{opacity:.55;cursor:default}
     } catch {
       message.textContent = "Select the JSON above and copy it manually.";
       box.focus();
+    }
+  };
+  get("copyDetail").onclick = async () => {
+    const preview = get("detailInput");
+    try {
+      await navigator.clipboard.writeText(preview.textContent);
+      get("detailState").textContent = "Copied. Replace the full JSON input in Apify.";
+    } catch {
+      preview.focus();
+      get("detailState").textContent = "Select the five-job JSON and copy it manually.";
     }
   };
   field.oninput = match.onchange = filter;

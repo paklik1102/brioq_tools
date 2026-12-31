@@ -4,6 +4,8 @@
 
 ## Check the employer list first
 
+[Check Greenhouse pay for up to five jobs](https://paklik1102.github.io/brioq_tools/remote-jobs-by-company.html#greenhouse) at Dropbox, GitLab and Coinbase. The counts below cover board listings only. A posting can include extra salary ranges on its detail page.
+
 Use the 2026-12-31 UTC snapshot in [the company directory](https://paklik1102.github.io/brioq_tools/remote-jobs-by-company.html). A blank means unverified. Zero means no matching job in the feed. Use the CSV in a spreadsheet or change the notebook filters and run all cells. The notebook prepares a search without sending it to Apify.
 
 Download [company counts (CSV)](https://paklik1102.github.io/brioq_tools/remote-job-coverage.csv) and [the Python notebook](https://paklik1102.github.io/brioq_tools/remote-job-coverage.ipynb) or [open it in Google Colab](https://colab.research.google.com/github/paklik1102/brioq_tools/blob/main/remote-job-coverage.ipynb).
