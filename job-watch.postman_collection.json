@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "brioq Job Watch | Remote job salary data",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Two public snapshots. No sign-in, live collection or Apify charges. Count distinct job IDs before flattening regional ranges. [SQL, Python and optional fresh data](https://paklik1102.github.io/brioq_tools/remote-jobs-sql-python.html)"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "Inspect five remote jobs and six pay bands",
+      "request": {
+        "method": "GET",
+        "url": "https://paklik1102.github.io/brioq_tools/greenhouse-job-sample.json",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "description": "Five selected jobs from 2026-12-31 UTC. The first has two US zones. A missing period stays null."
+      }
+    },
+    {
+      "name": "Compare pay coverage by employer",
+      "request": {
+        "method": "GET",
+        "url": "https://paklik1102.github.io/brioq_tools/remote-job-coverage.csv",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/csv"
+          }
+        ],
+        "description": "Check the date in column A. Blank means unchecked. Zero in the feed can hide pay on a detail page."
+      }
+    }
+  ]
+}

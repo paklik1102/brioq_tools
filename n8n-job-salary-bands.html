@@ -138,16 +138,16 @@ button:disabled{opacity:.55;cursor:default}
     <p class="kicker"><a href="index.html">All guides</a> / Free n8n workflow</p>
     <h1>Which salary bands <em>changed?</em></h1>
     <p class="lede">Compare two job exports by region. See which ranges moved and which need a closer look. Try the free sample or bring your own files.</p>
-    <div class="actions"><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay">Get jobs with pay on Apify ↗</a><a href="n8n-salary-review.json" download>Download free n8n workflow ↓</a></div>
-    <p class="muted">Want current listings? <a href="remote-jobs-with-published-pay.html">Preview the input</a> for Ramp, Cohere and n8n. Up to $0.05 for 25 jobs at list price. Opening the example starts no run.</p>
-    <p class="muted"><a href="remote-jobs-by-company.html">Browse employers by pay coverage →</a> 14 of 66 checked boards listed structured remote pay on 2026-12-31 UTC.</p><p class="muted"><a href="remote-jobs-by-company.html#greenhouse">Check Greenhouse salaries →</a> Look inside postings, including jobs with multiple regional ranges.</p>
+    <div class="actions"><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/greenhouse-remote-job-salaries">Get jobs with pay on Apify ↗</a><a href="n8n-salary-review.json" download>Download free n8n workflow ↓</a></div>
+    <p class="muted">Check up to 15 postings at Dropbox, GitLab and Coinbase. Confirm Maximum jobs is 5. Up to $0.01 in result fees for 5 jobs at list price. Opening the example starts no run.</p>
+    <p class="muted"><a href="remote-jobs-by-company.html">Browse employers by pay coverage →</a> 14 of 66 checked boards listed structured remote pay on 2026-12-31 UTC.</p><p class="muted"><a href="remote-jobs-by-company.html#greenhouse">Check Greenhouse salaries →</a> Look inside postings, including jobs with multiple regional ranges.</p><p class="muted"><a href="remote-jobs-sql-python.html">Run SQL or try the JSON sample →</a> Free examples for Python, Postman and n8n.</p>
     <p class="muted">Already have exports? Compare them here without signing in. The n8n workflow uses built-in nodes and needs no credentials or API calls.</p>
   </div>
   <section class="panel demo" aria-label="Sample output">
     <div class="ruler"><p class="kicker" id="jobSource">Two fictional jobs</p><span id="rowTotal">3 rows</span></div>
     <h2>Review regional pay</h2>
-    <p class="muted">The sample follows two regions on one job. Its US range rose by USD 5,000 at both ends. Canada stayed flat.</p>
-    <div class="actions"><button type="button" id="preview">Compare sample</button><button id="saveRows" class="quiet" disabled>Download sample CSV ↓</button></div>
+    <p class="muted">The fictional comparison follows two regions on one job. Its US range rose by USD 5,000 at both ends. Canada stayed flat.</p>
+    <div class="actions"><button type="button" class="quiet" id="greenhouse-sample">Try 5 Greenhouse jobs</button><button type="button" id="preview">Compare fictional jobs</button><button id="saveRows" class="quiet" disabled>Download sample CSV ↓</button></div>
     <details class="import"><summary>Compare my own JSON files</summary>
       <p>Choose full brioq job exports with all fields. Match sources, filters and Actor version. Skip incremental results. Files stay in this browser.</p>
       <label>Latest JSON (required)<input type="file" id="payFile" accept=".json,application/json"></label>
@@ -161,8 +161,8 @@ button:disabled{opacity:.55;cursor:default}
       <div class="actions" id="reports" hidden><button type="button" class="quiet" id="saveChanges">Pay changes CSV ↓</button><button type="button" class="quiet" id="saveCoverage">Job coverage CSV ↓</button></div>
       <p class="muted" id="nextStep"></p>
       <div class="actions"><button type="button" id="saveInput" class="quiet">Download n8n input ↓</button>
-        <a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay" id="realJobs">Review remote jobs with pay ↗</a></div>
-      <p class="muted">The live search is limited to 25 jobs. At list price, that’s up to $0.05 if you run it with these settings. Opening it is free.</p>
+        <a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/greenhouse-remote-job-salaries" id="realJobs">Review remote jobs with pay ↗</a></div>
+      <p class="muted">The preset returns up to 5 jobs. At list price, that’s up to $0.01 in result fees. Opening it is free.</p>
       <p class="muted">Replace the entire object in <b>Job input</b> in Fixed mode. Import the workflow separately.</p>
     </div>
     <noscript>Enable JavaScript for the sample or download the workflow above.</noscript>
@@ -176,7 +176,7 @@ button:disabled{opacity:.55;cursor:default}
     <p class="muted">n8n may retain execution data. Use a workspace you trust. The sample runs without Apify.</p>
   </section>
   <section class="panel"><h2>Use your own job data</h2>
-    <ol><li>Use an existing brioq dataset or open the <a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay">remote jobs with pay example</a>. Check spending limits first. At list price the example costs up to $0.05 for 25 results.</li>
+    <ol><li>Use an existing brioq dataset or open the <a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/greenhouse-remote-job-salaries">remote jobs with pay example</a>. Check spending limits first. At list price the example costs up to $0.01 for 5 results.</li>
       <li>Export all fields as JSON. Load one or two full exports above, then download the n8n input. It contains <code>jobs</code> and an optional <code>previousJobs</code> array.</li>
       <li>Review unmatched labels, currencies and periods separately. A missing listing may be outside your result limit. Count unique job IDs to avoid counting one opening twice.</li></ol>
   </section>
@@ -260,6 +260,106 @@ exportTable.download = function(data, name, type = "application/json") {
 if (typeof module !== "undefined") module.exports = exportTable;
 
 const sampleInput = {"jobs": [{"id": "ashby:sample-1", "source": "ashby", "company": "Northstar Studio", "title": "Platform engineer", "url": "https://example.org/jobs/1", "attribution": "Fictional example", "location": "Remote", "salaryRanges": [{"label": "US", "min": 120000, "max": 155000, "currency": "USD", "period": "year"}, {"label": "Canada", "min": 130000, "max": 160000, "currency": "CAD", "period": "year"}]}, {"id": "greenhouse:sample-2", "source": "greenhouse", "company": "Juniper Labs", "title": "Product designer", "url": "https://example.org/jobs/2", "attribution": "Fictional example", "location": "London", "salaryRanges": []}], "previousJobs": [{"id": "ashby:sample-1", "source": "ashby", "company": "Northstar Studio", "title": "Platform engineer", "url": "https://example.org/jobs/1", "attribution": "Fictional example", "location": "Remote", "salaryRanges": [{"label": "Canada", "min": 130000, "max": 160000, "currency": "CAD", "period": "year"}, {"label": "US", "min": 115000, "max": 150000, "currency": "USD", "period": "year"}]}, {"id": "greenhouse:sample-3", "source": "greenhouse", "company": "Juniper Labs", "title": "Research lead", "url": "https://example.org/jobs/3", "attribution": "Fictional example", "location": "London", "salaryRanges": []}]};
+const greenhouseSample = [
+  {
+    "id": "greenhouse:8494956",
+    "source": "greenhouse",
+    "company": "Dropbox",
+    "title": "Program Manager, GTM Enablement Onboarding & Content",
+    "url": "https://jobs.dropbox.com/listing/8494956?gh_jid=8494956",
+    "location": "Remote - US: Select locations",
+    "attribution": "Job listing from the company job board on Greenhouse",
+    "salaryRanges": [
+      {
+        "label": "US Zone 2",
+        "currency": "USD",
+        "min": 138500,
+        "max": 187300,
+        "period": null
+      },
+      {
+        "label": "US Zone 3",
+        "currency": "USD",
+        "min": 123100,
+        "max": 166500,
+        "period": null
+      }
+    ]
+  },
+  {
+    "id": "greenhouse:8494957",
+    "source": "greenhouse",
+    "company": "Dropbox",
+    "title": "Program Manager, GTM Enablement Onboarding & Content",
+    "url": "https://jobs.dropbox.com/listing/8494957?gh_jid=8494957",
+    "location": "Remote - Canada: Select locations",
+    "attribution": "Job listing from the company job board on Greenhouse",
+    "salaryRanges": [
+      {
+        "label": "Canada Pay Range",
+        "currency": "CAD",
+        "min": 139400,
+        "max": 188600,
+        "period": null
+      }
+    ]
+  },
+  {
+    "id": "greenhouse:8997945002",
+    "source": "greenhouse",
+    "company": "GitLab",
+    "title": "Solutions Architect (SMB)",
+    "url": "https://job-boards.greenhouse.io/gitlab/jobs/8997945002",
+    "location": "Remote, United States",
+    "attribution": "Job listing from the company job board on Greenhouse",
+    "salaryRanges": [
+      {
+        "label": "United States Salary Range",
+        "currency": "USD",
+        "min": 113000,
+        "max": 159000,
+        "period": null
+      }
+    ]
+  },
+  {
+    "id": "greenhouse:8997893002",
+    "source": "greenhouse",
+    "company": "GitLab",
+    "title": "Senior Solutions Architect (West)",
+    "url": "https://job-boards.greenhouse.io/gitlab/jobs/8997893002",
+    "location": "Remote, United States",
+    "attribution": "Job listing from the company job board on Greenhouse",
+    "salaryRanges": [
+      {
+        "label": "United States Salary Range",
+        "currency": "USD",
+        "min": 137000,
+        "max": 192000,
+        "period": null
+      }
+    ]
+  },
+  {
+    "id": "greenhouse:8496999",
+    "source": "greenhouse",
+    "company": "Coinbase",
+    "title": "Staff Network Engineer - IT Ops Engineering",
+    "url": "https://www.coinbase.com/careers/positions/8496999?gh_jid=8496999",
+    "location": "Remote - USA",
+    "attribution": "Job listing from the company job board on Greenhouse",
+    "salaryRanges": [
+      {
+        "label": "Annual base salary range (excluding equity and bonus):",
+        "currency": "USD",
+        "min": 193970,
+        "max": 228200,
+        "period": null
+      }
+    ]
+  }
+]
+;
 function reviewSnapshots(jobs, previousJobs) {
   const pair = $json => ({
   jobId: $json.id,
@@ -489,6 +589,19 @@ function salaryRows(items) {
     clear("");
     show(sampleInput.jobs, sampleInput.previousJobs, true);
   };
+  if (greenhouseSample) {
+    const button = get("greenhouse-sample");
+    button.onclick = () => {
+      input.value = prior.value = "";
+      clear("");
+      show(greenhouseSample, [], true);
+      get("jobSource").textContent = "Greenhouse · 2026-12-31 UTC";
+      get("comparison").textContent = "One snapshot. Count unique job IDs to avoid double-counting pay zones.";
+      get("nextStep").textContent = "Download these five jobs for n8n or review the preset for fresh listings.";
+      name = "greenhouse-pay-bands.csv";
+    };
+    if (location.hash === "#" + button.id) button.click();
+  }
   get("clearPay").onclick = () => {
     input.value = prior.value = "";
     clear("Files cleared.");

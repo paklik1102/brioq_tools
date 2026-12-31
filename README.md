@@ -6,6 +6,10 @@
 
 [Preview five sample jobs](https://paklik1102.github.io/brioq_tools/#sample) or [download the CSV](https://paklik1102.github.io/brioq_tools/greenhouse-job-sample.csv). Selected from a Greenhouse test on 2026-12-31 UTC. Current postings can change or expire.
 
+## SQL and automation examples
+
+[Run a query in your browser](https://paklik1102.github.io/brioq_tools/remote-jobs-sql-python.html) or download [standalone SQLite](https://paklik1102.github.io/brioq_tools/remote-pay-coverage.sql). Test the [five-job JSON](https://paklik1102.github.io/brioq_tools/greenhouse-job-sample.json) with the [Python script](https://paklik1102.github.io/brioq_tools/salary_bands.py) or [Postman collection](https://paklik1102.github.io/brioq_tools/job-watch.postman_collection.json). These samples make no Apify requests. Count job IDs separately from pay ranges.
+
 ## Check the employer list first
 
 [Filter employers in Google Sheets](https://paklik1102.github.io/brioq_tools/remote-jobs-google-sheets.html) with one formula. Preview the dated counts or download a CSV for free.

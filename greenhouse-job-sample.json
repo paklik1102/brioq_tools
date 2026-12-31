@@ -1,0 +1,99 @@
+[
+  {
+    "id": "greenhouse:8494956",
+    "source": "greenhouse",
+    "company": "Dropbox",
+    "title": "Program Manager, GTM Enablement Onboarding & Content",
+    "url": "https://jobs.dropbox.com/listing/8494956?gh_jid=8494956",
+    "location": "Remote - US: Select locations",
+    "attribution": "Job listing from the company job board on Greenhouse",
+    "salaryRanges": [
+      {
+        "label": "US Zone 2",
+        "currency": "USD",
+        "min": 138500,
+        "max": 187300,
+        "period": null
+      },
+      {
+        "label": "US Zone 3",
+        "currency": "USD",
+        "min": 123100,
+        "max": 166500,
+        "period": null
+      }
+    ]
+  },
+  {
+    "id": "greenhouse:8494957",
+    "source": "greenhouse",
+    "company": "Dropbox",
+    "title": "Program Manager, GTM Enablement Onboarding & Content",
+    "url": "https://jobs.dropbox.com/listing/8494957?gh_jid=8494957",
+    "location": "Remote - Canada: Select locations",
+    "attribution": "Job listing from the company job board on Greenhouse",
+    "salaryRanges": [
+      {
+        "label": "Canada Pay Range",
+        "currency": "CAD",
+        "min": 139400,
+        "max": 188600,
+        "period": null
+      }
+    ]
+  },
+  {
+    "id": "greenhouse:8997945002",
+    "source": "greenhouse",
+    "company": "GitLab",
+    "title": "Solutions Architect (SMB)",
+    "url": "https://job-boards.greenhouse.io/gitlab/jobs/8997945002",
+    "location": "Remote, United States",
+    "attribution": "Job listing from the company job board on Greenhouse",
+    "salaryRanges": [
+      {
+        "label": "United States Salary Range",
+        "currency": "USD",
+        "min": 113000,
+        "max": 159000,
+        "period": null
+      }
+    ]
+  },
+  {
+    "id": "greenhouse:8997893002",
+    "source": "greenhouse",
+    "company": "GitLab",
+    "title": "Senior Solutions Architect (West)",
+    "url": "https://job-boards.greenhouse.io/gitlab/jobs/8997893002",
+    "location": "Remote, United States",
+    "attribution": "Job listing from the company job board on Greenhouse",
+    "salaryRanges": [
+      {
+        "label": "United States Salary Range",
+        "currency": "USD",
+        "min": 137000,
+        "max": 192000,
+        "period": null
+      }
+    ]
+  },
+  {
+    "id": "greenhouse:8496999",
+    "source": "greenhouse",
+    "company": "Coinbase",
+    "title": "Staff Network Engineer - IT Ops Engineering",
+    "url": "https://www.coinbase.com/careers/positions/8496999?gh_jid=8496999",
+    "location": "Remote - USA",
+    "attribution": "Job listing from the company job board on Greenhouse",
+    "salaryRanges": [
+      {
+        "label": "Annual base salary range (excluding equity and bonus):",
+        "currency": "USD",
+        "min": 193970,
+        "max": 228200,
+        "period": null
+      }
+    ]
+  }
+]
