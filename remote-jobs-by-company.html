@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Remote jobs with salary by company | Ashby, Lever and Greenhouse | brioq</title>
+<meta name="description" content="Find employers with remote jobs and published pay. Compare company counts, choose job boards and build a capped Apify search with local controls.">
+<meta property="og:title" content="Remote jobs with salary by company | Ashby, Lever and Greenhouse">
+<meta property="og:description" content="Find employers with remote jobs and published pay. Compare company counts, choose job boards and build a capped Apify search with local controls.">
+<meta property="og:type" content="website">
+<style>:root{--ink:#142922;--soft:#52645e;--bg:#f6f8f4;--line:#d7dfd8;--brand:#07563f;--haze:#e3f3e9;--lime:#c6f678;--blue:#253dab}
+body.domain{--brand:var(--blue);--haze:#e7ecff;--lime:#8cf0dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.frame{width:min(1120px,92%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,.brand,nav,footer,.row,.actions,.ruler{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.bar,.ruler,footer{justify-content:space-between}
+.bar{min-height:76px}
+a{color:var(--brand);text-underline-offset:4px;font-weight:630}
+.brand{color:var(--ink);gap:9px;font-size:25px;letter-spacing:-1px;text-decoration:none;font-weight:760}
+nav{gap:26px;font-size:14px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,pre:focus-visible{outline:3px solid #dc7900;outline-offset:4px}
+h1,h2,h3,p,pre{margin:0}
+h1,h2,h3{font-weight:680;line-height:1.08;letter-spacing:-.043em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,64px)}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:22px;line-height:1.24}
+p,li{color:var(--soft)}
+.lede{font-size:18px;max-width:62ch;margin:19px 0 24px}
+.kicker{font:650 12px/1.4 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--brand);margin-bottom:16px}
+.hero,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.hero{align-items:center;padding:56px 0;gap:48px}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:28px;min-width:0}
+.panel .row{align-items:center;gap:14px;margin-bottom:15px}
+.row svg{flex:none;height:52px;width:52px}
+.item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:17px 0;text-decoration:none}
+.item:hover span:first-child{text-decoration:underline}
+.item small{display:block;color:var(--soft);font-weight:440;font-size:14px;margin-top:4px}
+.item:last-of-type{padding-bottom:0}
+.arr{font-size:23px}
+.menu{margin-top:22px}
+.integration{margin-top:16px}
+.salary h1{font-size:clamp(34px,4vw,56px)}
+.demo [hidden]{display:none}
+.demo .actions{margin-top:20px;gap:12px}
+.demo .ruler{margin-bottom:18px}
+.demo .kicker{margin:0}
+.demo .ruler span{color:var(--brand);font-weight:640}
+#previewRows div{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+#previewRows p{font-variant-numeric:tabular-nums}
+code{overflow-wrap:anywhere}
+.btn,button{display:inline-block;background:var(--brand);color:white;border-radius:10px;font-size:15px;font-family:inherit;border:0;text-decoration:none;cursor:pointer;padding:12px 17px;font-weight:650;line-height:1.4}
+.btn:hover,button:hover{filter:brightness(1.12)}
+.actions{gap:20px;font-size:15px}
+.dark{background:var(--brand);color:white;border-radius:22px;overflow:hidden;padding:25px;min-width:0}
+.dark .kicker,.dark p{color:white}
+.dark .kicker{margin:0}
+.dark .ruler{margin-bottom:24px}
+.dark strong{color:var(--lime);font-size:24px;letter-spacing:-.04em}
+.dark pre{padding:18px;background:#0003;font:14px/1.52 ui-monospace,Consolas,monospace;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.dark button{background:var(--lime);color:#102a24;margin-top:16px}
+#feedback{font-size:13px;margin-top:10px}
+.muted{font-size:14px;margin-top:13px}
+.strip{background:var(--haze);border-radius:16px;padding:24px;margin:30px 0;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.strip p{max-width:68ch;color:var(--ink)}
+.strip h2{margin-bottom:8px}
+label{font-weight:600;font-size:14px}
+input{display:block;border:1px solid #94a59f;border-radius:9px;padding:10px 14px;font-size:18px;max-width:150px;margin-top:5px}
+output{font-size:24px;letter-spacing:-.03em;color:var(--brand);display:block;font-weight:670;overflow-wrap:anywhere}
+summary{font-weight:620;cursor:pointer}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:first-of-type{margin-top:20px}
+details p{margin:10px 0 0}
+.explain{margin:30px 0}
+.scroll{overflow-x:auto}
+.scroll:focus-visible{outline:3px solid #dc7900}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--brand);font-weight:650;margin-bottom:14px}
+td,th{padding:10px 14px;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{background:var(--haze);font-size:14px}
+.preview p{margin-top:14px;font-size:15px}
+ol{padding-left:24px;margin-bottom:0}
+li{padding:4px}
+footer.frame{border-top:1px solid var(--line);margin-top:50px;padding:22px 0 36px;font-size:14px;color:var(--soft)}
+.spotlight{padding-bottom:0}
+.spotlight h1{font-size:clamp(40px,4.8vw,66px);line-height:1.03}
+.spotlight em{color:var(--brand);font-style:normal}
+.import{border:0;padding:0}
+.import summary{color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+.import label{display:block;margin:12px 0}
+.import input{max-width:100%;width:100%;padding:8px;font-size:14px}
+.import button{margin:0 10px 0 0}
+.board{box-shadow:0 12px 36px -16px #284f3940;border-top:5px solid var(--brand)}
+.board #source{font-size:12px;font-weight:610;color:#486458;text-transform:uppercase;letter-spacing:.05em}
+#filters{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 10px}
+#filters button{font-size:14px;padding:7px 12px;border-radius:30px}
+#filters button[aria-pressed=false]{background:#eff4f0;color:#375549}
+#results{list-style:none;overflow-y:auto;margin:0;padding:0;max-height:300px;min-height:143px}
+#results li{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #e8eeea;padding:13px 0}
+#results div{min-width:0;overflow-wrap:anywhere}
+#results b{color:var(--ink);display:block;line-height:1.25;font-weight:650}
+#results small{display:block;font-size:13px;margin-top:3px}
+#results span{border-radius:5px;padding:3px 9px;font-weight:650;background:#eef1ef;font-size:13px}
+#results .fresh{color:#115b39;background:#dbf8de}
+#results .changed{color:#324394;background:#e8edff}
+.board .ruler:last-child{margin-top:12px;gap:6px;font-size:14px}
+button.quiet{background:transparent;padding:6px 0;color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.55;cursor:default}
+.feature{padding:28px 32px;background:#0b4337;color:white;margin:44px 0 26px}
+.feature h2{margin-bottom:10px}
+.feature p{color:#e2f4ed;max-width:60ch}
+.feature .kicker{color:var(--lime)}
+.feature .btn{background:var(--lime);color:var(--ink)}
+.feature .muted{margin-top:8px;font-size:13px}
+.panel.domain{--brand:var(--blue)}
+#results:focus-visible{outline:3px solid #dc7900}
+@media(max-width:480px){#filters button{font-size:13px;padding:7px 9px}.board{padding:16px}.spotlight .actions{gap:12px}.spotlight h1{font-size:36px}.feature{padding:22px}}
+@media(max-width:820px){.hero,.grid{grid-template-columns:1fr;gap:20px}.hero{padding:34px 0}.panel,.dark,.strip{padding:21px}}
+@media(max-width:480px){.bar{gap:8px;min-height:66px}.brand{font-size:21px}nav{gap:12px;font-size:13px}.lede{font-size:16px}.actions{gap:14px}.dark pre{font-size:13px}.strip{align-items:start}.item{font-size:15px}h1{font-size:34px}}
+@media(max-width:350px){.bar{padding:12px 0}nav{width:100%;justify-content:space-between}}
+.board-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:22px;align-items:start}
+.boards .ruler{margin-top:16px}
+.boards .scroll{max-height:580px;margin-top:14px}
+.boards input[type=search]{width:100%;max-width:260px;font-size:16px}
+.boards input[type=checkbox]{display:inline-block;margin:0 5px 0 0;accent-color:var(--brand);width:17px;height:17px;vertical-align:middle}
+.boards th,.boards td{padding:10px 9px;font-size:14px}
+.boards th{position:sticky;top:0;white-space:normal;line-height:1.3}
+.boards label{cursor:pointer}
+.boards td:nth-child(n+3),.boards th:nth-child(n+3){text-align:right}
+.boards td:nth-child(3){color:var(--brand);font-weight:750}
+.boards tr:has(:checked){background:var(--haze)}
+.directory .dark a{color:var(--lime);display:inline-block;margin-top:12px}
+.directory .dark h2,.directory .panel p,.directory .dark pre{margin:14px 0}
+.directory .dark pre{max-height:230px;overflow:auto;margin-bottom:0}
+.directory .dark .actions{gap:10px}
+.directory .dark button:disabled{opacity:.6;cursor:default}
+#copyState{margin-top:10px}
+@media(max-width:950px){.board-layout{grid-template-columns:minmax(0,1fr)}.boards .scroll{max-height:410px}}
+@media(max-width:540px){.boards th,.boards td{font-size:12px;padding:9px 5px}.boards label{font-size:13px}.boards td:first-child{white-space:normal}.boards td:nth-child(2),.boards th:nth-child(2){display:none}.boards td:first-child{min-width:100px}}
+</style>
+<link rel="canonical" href="https://paklik1102.github.io/brioq_tools/remote-jobs-by-company.html">
+<meta property="og:url" content="https://paklik1102.github.io/brioq_tools/remote-jobs-by-company.html">
+</head>
+<body class="directory">
+<header><div class="frame bar">
+<a class="brand" href="index.html"><svg height="32" width="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M8 10h16M8 16h11M8 22h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="22" r="3" fill="#c4f778"/></svg>brioq</a>
+<nav aria-label="Tools"><a href="job-watch.html">Job watch</a><a href="portfolio-review.html">Domain review</a></nav>
+</div></header>
+<main class="frame">
+<div class="hero salary">
+  <div>
+    <p class="kicker"><a href="index.html">Job Watch</a> / 2026-12-31 UTC</p>
+    <h1>Which employers list pay for remote jobs?</h1>
+    <p class="lede">Check 66 public career boards before you run a search. Compare the last 30 days in this snapshot, then choose the employers you want to track.</p>
+    <div class="actions"><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay">Try the remote pay example ↗</a><a href="n8n-job-salary-bands.html">Compare salary ranges →</a></div>
+    <p class="muted">The example opens on Apify with its own company list. Up to $0.05 in result fees for 25 jobs at list price. Opening it starts no run.</p>
+  </div>
+  <section class="panel">
+    <h2>Read the counts</h2>
+    <p>Each column counts jobs on one board before the result limit. A job with several regional pay bands still counts once.</p>
+    <ul>
+      <li><b>Remote with pay</b> is part of <b>All remote</b>. At least one structured pay figure is required. Greenhouse listings in this feed lack that field.</li>
+      <li><b>Sales</b> includes any workplace, filters titles for sales and excludes intern titles. It can overlap with remote jobs. <a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/sales-openings-across-company-careers-pages">See the sales example ↗</a></li>
+      <li>A dash means the board could not be verified. Zero means the filter found no matches. Listings and dates can change.</li>
+    </ul>
+  </section>
+</div>
+<div class="board-layout">
+  <section class="panel boards">
+    <h2>Compare companies</h2>
+    <div class="ruler">
+      <label>Find a company or platform<input id="findBoard" type="search" placeholder="Company or ATS"></label>
+      <label><input id="onlyPay" type="checkbox"> Has remote jobs with pay</label>
+    </div>
+    <p class="muted" id="matchTotal" role="status"></p>
+    <div class="scroll" role="region" aria-label="Company results" tabindex="0">
+      <table>
+        <caption>2026-12-31 UTC · Previous 30 days</caption>
+        <thead><tr><th scope="col">Employer</th><th scope="col">Board</th><th scope="col">Remote with pay</th><th scope="col">All remote</th><th scope="col">Sales</th></tr></thead>
+        <tbody><tr><td><label><input type="checkbox" value="Cohere"> Cohere</label></td><td>Ashby</td><td>29</td><td>40</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="OpenAI"> OpenAI</label></td><td>Ashby</td><td>8</td><td>11</td><td>9</td></tr>
+<tr><td><label><input type="checkbox" value="Ashby"> Ashby</label></td><td>Ashby</td><td>7</td><td>7</td><td>1</td></tr>
+<tr><td><label><input type="checkbox" value="n8n"> n8n</label></td><td>Ashby</td><td>7</td><td>27</td><td>2</td></tr>
+<tr><td><label><input type="checkbox" value="Ramp"> Ramp</label></td><td>Ashby</td><td>7</td><td>7</td><td>2</td></tr>
+<tr><td><label><input type="checkbox" value="Deepgram"> Deepgram</label></td><td>Ashby</td><td>5</td><td>7</td><td>1</td></tr>
+<tr><td><label><input type="checkbox" value="Vanta"> Vanta</label></td><td>Ashby</td><td>5</td><td>5</td><td>1</td></tr>
+<tr><td><label><input type="checkbox" value="LangChain"> LangChain</label></td><td>Ashby</td><td>2</td><td>3</td><td>7</td></tr>
+<tr><td><label><input type="checkbox" value="Perplexity"> Perplexity</label></td><td>Ashby</td><td>2</td><td>2</td><td>2</td></tr>
+<tr><td><label><input type="checkbox" value="Airbyte"> Airbyte</label></td><td>Ashby</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Decagon"> Decagon</label></td><td>Ashby</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Pylon"> Pylon</label></td><td>Ashby</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Replit"> Replit</label></td><td>Ashby</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Zapier"> Zapier</label></td><td>Ashby</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Affirm"> Affirm</label></td><td>Greenhouse</td><td>0</td><td>57</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Airbnb"> Airbnb</label></td><td>Greenhouse</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Anthropic"> Anthropic</label></td><td>Greenhouse</td><td>0</td><td>10</td><td>7</td></tr>
+<tr><td><label><input type="checkbox" value="Brex"> Brex</label></td><td>Greenhouse</td><td>0</td><td>0</td><td>4</td></tr>
+<tr><td><label><input type="checkbox" value="Canonical"> Canonical</label></td><td>Greenhouse</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Clerk"> Clerk</label></td><td>Ashby</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Cloudflare"> Cloudflare</label></td><td>Greenhouse</td><td>0</td><td>1</td><td>6</td></tr>
+<tr><td><label><input type="checkbox" value="Coinbase"> Coinbase</label></td><td>Greenhouse</td><td>0</td><td>40</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Contentsquare"> Contentsquare</label></td><td>Lever</td><td>0</td><td>2</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Databricks"> Databricks</label></td><td>Greenhouse</td><td>0</td><td>7</td><td>8</td></tr>
+<tr><td><label><input type="checkbox" value="Datadog"> Datadog</label></td><td>Greenhouse</td><td>0</td><td>23</td><td>38</td></tr>
+<tr><td><label><input type="checkbox" value="Discord"> Discord</label></td><td>Greenhouse</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="DoorDash"> DoorDash</label></td><td>Greenhouse</td><td>0</td><td>17</td><td>15</td></tr>
+<tr><td><label><input type="checkbox" value="Dropbox"> Dropbox</label></td><td>Greenhouse</td><td>0</td><td>58</td><td>3</td></tr>
+<tr><td><label><input type="checkbox" value="Duolingo"> Duolingo</label></td><td>Greenhouse</td><td>0</td><td>2</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Elastic"> Elastic</label></td><td>Greenhouse</td><td>0</td><td>0</td><td>6</td></tr>
+<tr><td><label><input type="checkbox" value="ElevenLabs"> ElevenLabs</label></td><td>Ashby</td><td>0</td><td>15</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Fastly"> Fastly</label></td><td>Greenhouse</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td><label><input type="checkbox" value="Figma"> Figma</label></td><td>Greenhouse</td><td>0</td><td>0</td><td>3</td></tr>
+<tr><td><label><input type="checkbox" value="Flexport"> Flexport</label></td><td>Greenhouse</td><td>0</td><td>1</td><td>5</td></tr>
+<tr><td><label><input type="checkbox" value="GitLab"> GitLab</label></td><td>Greenhouse</td><td>0</td><td>102</td><td>6</td></tr>
+<tr><td><label><input type="checkbox" value="Grafana Labs"> Grafana Labs</label></td><td>Greenhouse</td><td>0</td><td>29</td><td>3</td></tr>
+<tr><td><label><input type="checkbox" value="Gusto"> Gusto</label></td><td>Greenhouse</td><td>0</td><td>0</td><td>4</td></tr>
+<tr><td><label><input type="checkbox" value="Helsing"> Helsing</label></td><td>Ashby</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Hightouch"> Hightouch</label></td><td>Ashby</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="HubSpot"> HubSpot</label></td><td>Greenhouse</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Instacart"> Instacart</label></td><td>Greenhouse</td><td>0</td><td>33</td><td>2</td></tr>
+<tr><td><label><input type="checkbox" value="Linear"> Linear</label></td><td>Ashby</td><td>0</td><td>6</td><td>1</td></tr>
+<tr><td><label><input type="checkbox" value="Lovable"> Lovable</label></td><td>Ashby</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td><label><input type="checkbox" value="Lyft"> Lyft</label></td><td>Greenhouse</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td><label><input type="checkbox" value="Match Group"> Match Group</label></td><td>Lever</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="MongoDB"> MongoDB</label></td><td>Greenhouse</td><td>0</td><td>0</td><td>5</td></tr>
+<tr><td><label><input type="checkbox" value="Mozilla"> Mozilla</label></td><td>Greenhouse</td><td>0</td><td>26</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Notion"> Notion</label></td><td>Ashby</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td><label><input type="checkbox" value="Palantir"> Palantir</label></td><td>Lever</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td><label><input type="checkbox" value="Pinterest"> Pinterest</label></td><td>Greenhouse</td><td>0</td><td>20</td><td>3</td></tr>
+<tr><td><label><input type="checkbox" value="PostHog"> PostHog</label></td><td>Ashby</td><td>0</td><td>3</td><td>1</td></tr>
+<tr><td><label><input type="checkbox" value="Quora"> Quora</label></td><td>Ashby</td><td>0</td><td>2</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Railway"> Railway</label></td><td>Ashby</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Reddit"> Reddit</label></td><td>Greenhouse</td><td>0</td><td>23</td><td>13</td></tr>
+<tr><td><label><input type="checkbox" value="Resend"> Resend</label></td><td>Ashby</td><td>0</td><td>11</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Robinhood"> Robinhood</label></td><td>Greenhouse</td><td>0</td><td>2</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Rubrik"> Rubrik</label></td><td>Greenhouse</td><td>0</td><td>7</td><td>31</td></tr>
+<tr><td><label><input type="checkbox" value="Runway"> Runway</label></td><td>Ashby</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Sentry"> Sentry</label></td><td>Ashby</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="SoFi"> SoFi</label></td><td>Greenhouse</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td><label><input type="checkbox" value="Stripe"> Stripe</label></td><td>Greenhouse</td><td>0</td><td>20</td><td>8</td></tr>
+<tr><td><label><input type="checkbox" value="Supabase"> Supabase</label></td><td>Ashby</td><td>0</td><td>15</td><td>0</td></tr>
+<tr><td><label><input type="checkbox" value="Toast"> Toast</label></td><td>Greenhouse</td><td>0</td><td>41</td><td>17</td></tr>
+<tr><td><label><input type="checkbox" value="Twilio"> Twilio</label></td><td>Greenhouse</td><td>0</td><td>49</td><td>2</td></tr>
+<tr><td><label><input type="checkbox" value="Veeva"> Veeva</label></td><td>Lever</td><td>0</td><td>51</td><td>6</td></tr>
+<tr><td><label><input type="checkbox" value="Zoox"> Zoox</label></td><td>Lever</td><td>0</td><td>0</td><td>0</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="dark">
+    <p class="kicker">Custom search / Remote with pay</p>
+    <h2 id="selectedTotal" role="status">Select employers</h2>
+    <p>Check a company to include it. Filters hide rows but keep your selections. Copy the JSON and replace the full input in Apify.</p>
+    <pre id="boardInput" tabindex="0">Your input will appear here.</pre>
+    <div class="actions"><button type="button" id="copyBoards" disabled>Copy input</button><button type="button" id="clearBoards" disabled>Clear selection</button></div>
+    <p role="status" id="copyState"></p>
+    <p class="muted">The 25-result limit applies to all selected companies combined. Maximum result fee at list price is $0.05. Check your plan and spending limit before running.</p>
+    <a href="https://apify.com/brioq/remote-jobs-ats-aggregator">Open the Apify tool ↗</a>
+    <noscript>Enable JavaScript to filter companies and build a custom search.</noscript>
+  </section>
+</div>
+<section class="strip"><div><h2>Looking for a different role?</h2><p>Adjust the date range, include roles without pay or compare a saved export.</p></div>
+  <a href="job-watch.html">Edit a job search →</a></section>
+
+</main>
+<footer class="frame"><strong>brioq</strong><span>Examples checked 2026-12-31 UTC. Apify plan prices and results may change.</span><a href="index.html">All guides ↑</a></footer>
+<script>const paySearch = {"companies": ["Ramp", "Cohere", "n8n"], "remoteOnly": true, "salaryOnly": true, "postedWithinDays": 30, "maxItems": 25};
+"use strict";
+(() => {
+  const get = id => document.getElementById(id);
+  const rows = Array.from(document.querySelectorAll(".boards tbody tr"), tr => ({
+    tr, check: tr.querySelector("input"),
+    words: [tr.cells[0].textContent, tr.cells[1].textContent].join(" ").toLowerCase(),
+    withPay: Number(tr.cells[2].textContent) > 0
+  }));
+  const field = get("findBoard"), match = get("onlyPay");
+  const box = get("boardInput"), copy = get("copyBoards"), clear = get("clearBoards");
+  const message = get("copyState");
+  function filter() {
+    const term = field.value.trim().toLowerCase();
+    let count = 0;
+    for (const row of rows) {
+      row.tr.hidden = !row.words.includes(term) || (match.checked && !row.withPay);
+      if (!row.tr.hidden) count++;
+    }
+    get("matchTotal").textContent = count + " of " + rows.length + " boards shown";
+  }
+  function update() {
+    const companies = rows.filter(row => row.check.checked).map(row => row.check.value);
+    get("selectedTotal").textContent = companies.length ? companies.length + " selected" : "Select employers";
+    box.textContent = companies.length ? JSON.stringify({...paySearch,companies}, null, 2) : "Your input will appear here.";
+    copy.disabled = clear.disabled = !companies.length;
+    message.textContent = "";
+  }
+  copy.onclick = async () => {
+    if (copy.disabled) return;
+    const text = box.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      message.textContent = text === box.textContent ? "Copied. Review the full input before running." :
+        "Your selection changed. Copy again.";
+    } catch {
+      message.textContent = "Select the JSON above and copy it manually.";
+      box.focus();
+    }
+  };
+  field.oninput = match.onchange = filter;
+  for (const row of rows) row.check.onchange = update;
+  clear.onclick = () => {
+    for (const row of rows) row.check.checked = false;
+    update();
+  };
+  filter();
+  update();
+})();
+</script>
+</body>
+</html>

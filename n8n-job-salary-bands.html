@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>n8n workflow to split job salary bands for spreadsheets | brioq</title>
-<meta name="description" content="Turn Apify job data into salary rows in n8n. Keep regional pay bands, original currencies and missing pay separate. Try two sample jobs or download the JSON.">
-<meta property="og:title" content="n8n workflow to split job salary bands for spreadsheets">
-<meta property="og:description" content="Turn Apify job data into salary rows in n8n. Keep regional pay bands, original currencies and missing pay separate. Try two sample jobs or download the JSON.">
+<title>Track salary changes by region | Free CSV comparison and n8n workflow | brioq</title>
+<meta name="description" content="Compare two job exports by region, currency and pay period. Download three CSV reports in your browser or repeat the check in n8n. Try the free sample.">
+<meta property="og:title" content="Track salary changes by region | Free CSV comparison and n8n workflow">
+<meta property="og:description" content="Compare two job exports by region, currency and pay period. Download three CSV reports in your browser or repeat the check in n8n. Try the free sample.">
 <meta property="og:type" content="website">
 <style>:root{--ink:#142922;--soft:#52645e;--bg:#f6f8f4;--line:#d7dfd8;--brand:#07563f;--haze:#e3f3e9;--lime:#c6f678;--blue:#253dab}
 body.domain{--brand:var(--blue);--haze:#e7ecff;--lime:#8cf0dc}
@@ -46,6 +46,7 @@ p,li{color:var(--soft)}
 .menu{margin-top:22px}
 .integration{margin-top:16px}
 .salary h1{font-size:clamp(34px,4vw,56px)}
+.demo [hidden]{display:none}
 .demo .actions{margin-top:20px;gap:12px}
 .demo .ruler{margin-bottom:18px}
 .demo .kicker{margin:0}
@@ -135,54 +136,61 @@ button:disabled{opacity:.55;cursor:default}
 <div class="hero salary">
   <div>
     <p class="kicker"><a href="index.html">All guides</a> / Free n8n workflow</p>
-    <h1>Turn job listings into salary rows.</h1>
-    <p class="lede">Split a job’s regional pay bands into rows for a spreadsheet. Keep the original currencies, periods and job IDs. Flag jobs with no structured pay.</p>
-    <div class="actions"><a class="btn" href="n8n-job-pay-bands.json" download>Download n8n JSON ↓</a><a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay">Get job data on Apify ↗</a></div>
-    <p class="muted">Code nodes disabled? <a href="https://github.com/paklik1102/brioq_tools/releases/download/v1.2.0/n8n-job-pay-bands-native.json">Download the built-in nodes version from GitHub ↓</a> Both workflows take the same input and produce the same sample CSV. Import just one.</p>
+    <h1>Which salary bands <em>changed?</em></h1>
+    <p class="lede">Compare two job exports by region. See which ranges moved and which need a closer look. Try the free sample or bring your own files.</p>
+    <div class="actions"><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay">Get jobs with pay on Apify ↗</a><a href="n8n-salary-review.json" download>Download free n8n workflow ↓</a></div>
     <p class="muted">Want current listings? <a href="remote-jobs-with-published-pay.html">Preview the input</a> for Ramp, Cohere and n8n. Up to $0.05 for 25 jobs at list price. Opening the example starts no run.</p>
-    <p class="muted">The template runs manually with fictional data. It has no credentials, API calls, schedules or external writes. You need your own n8n instance to import it.</p>
+    <p class="muted"><a href="remote-jobs-by-company.html">Browse employers by pay coverage →</a> 14 of 66 checked boards matched the remote pay filter on 2026-12-31 UTC.</p>
+    <p class="muted">Already have exports? Compare them here without signing in. The n8n workflow uses built-in nodes and needs no credentials or API calls.</p>
   </div>
   <section class="panel demo" aria-label="Sample output">
     <div class="ruler"><p class="kicker" id="jobSource">Two fictional jobs</p><span id="rowTotal">3 rows</span></div>
-    <h2>See the pay bands</h2>
-    <p class="muted">Run the example or convert your own full job export. No sign-in required.</p>
-    <div class="actions"><button type="button" id="preview">Run sample</button><button id="saveRows" class="quiet" disabled>Download sample CSV ↓</button></div>
-    <details class="import"><summary>Convert my own JSON to CSV</summary>
-      <p>Choose a complete brioq job dataset with all fields from one run. Your data stays in this browser. Preview the first three rows and download the full CSV.</p>
-      <label>Full job export in JSON<input type="file" id="payFile" accept=".json,application/json"></label>
-      <button type="button" id="clearPay" class="quiet">Clear file</button>
+    <h2>Review regional pay</h2>
+    <p class="muted">The sample follows two regions on one job. Its US range rose by USD 5,000 at both ends. Canada stayed flat.</p>
+    <div class="actions"><button type="button" id="preview">Compare sample</button><button id="saveRows" class="quiet" disabled>Download sample CSV ↓</button></div>
+    <details class="import"><summary>Compare my own JSON files</summary>
+      <p>Choose full brioq job exports with all fields. Match sources, filters and Actor version. Skip incremental results. Files stay in this browser.</p>
+      <label>Latest JSON (required)<input type="file" id="payFile" accept=".json,application/json"></label>
+      <label>Earlier JSON (optional)<input type="file" id="priorFile" accept=".json,application/json"></label>
+      <button type="button" id="clearPay" class="quiet">Clear files</button>
     </details>
     <p class="muted" id="payStatus" role="status"></p>
     <div id="previewRows" aria-live="polite" style="overflow-wrap:anywhere"></div>
     <div id="afterPreview" hidden>
+      <p class="muted" id="comparison"></p>
+      <div class="actions" id="reports" hidden><button type="button" class="quiet" id="saveChanges">Pay changes CSV ↓</button><button type="button" class="quiet" id="saveCoverage">Job coverage CSV ↓</button></div>
       <p class="muted" id="nextStep"></p>
       <div class="actions"><button type="button" id="saveInput" class="quiet">Download n8n input ↓</button>
         <a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay" id="realJobs">Review remote jobs with pay ↗</a></div>
       <p class="muted">The live search is limited to 25 jobs. At list price, that’s up to $0.05 if you run it with these settings. Opening it is free.</p>
-      <p class="muted">Paste the input file’s contents into <b>Job input</b> in Fixed mode. Use this file for job data only. Import the workflow separately.</p>
+      <p class="muted">Replace the entire object in <b>Job input</b> in Fixed mode. Import the workflow separately.</p>
     </div>
     <noscript>Enable JavaScript for the sample or download the workflow above.</noscript>
   </section>
 </div>
 <div class="grid">
-  <section class="panel"><h2>Try it in n8n</h2>
-    <ol><li>Download the workflow JSON. In a new workflow, use the import menu to open the file. Review <b>Job input</b> and the validation steps before running it.</li>
-      <li>Run the workflow manually. The last node produces <code>salary-bands.csv</code>. Download it from the binary output. Check for three data rows from two listings.</li>
-      <li>Compare the first two rows. The US and Canada bands share a job ID. The last row has blank pay fields. It never implies a zero salary.</li></ol>
+  <section class="panel"><h2>Repeat the check in n8n</h2>
+    <ol><li>Download the <a href="n8n-salary-review.json" download>salary review workflow</a>. In a new workflow, use the import menu to open the file. Review <b>Job input</b> and the validation steps before running it.</li>
+      <li>Run the workflow manually. Download <code>salary-review.zip</code> from the last node. The three CSV files cover current pay, job coverage and pay changes.</li>
+      <li>The sample has two current roles and three salary rows. In the change report, filter for <b>Pay changed</b>. One role changed in one region. Blank pay means the listing has no structured range.</li></ol>
     <p class="muted">n8n may retain execution data. Use a workspace you trust. The sample runs without Apify.</p>
   </section>
   <section class="panel"><h2>Use your own job data</h2>
     <ol><li>Use an existing brioq dataset or open the <a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay">remote jobs with pay example</a>. Check spending limits first. At list price the example costs up to $0.05 for 25 results.</li>
-      <li>Export all fields as JSON. In <b>Job input</b>, replace the array under <code>jobs</code> with the full array from your file. Keep the outer object and use Fixed mode. Never paste job data into the Code node.</li>
-      <li>Use the CSV or connect a spreadsheet to <b>Split salary bands</b> for row-by-row output. Group by <code>jobId</code> to count openings. Compare only matching currencies and periods.</li></ol>
+      <li>Export all fields as JSON. Load one or two full exports above, then download the n8n input. It contains <code>jobs</code> and an optional <code>previousJobs</code> array.</li>
+      <li>Review unmatched labels, currencies and periods separately. A missing listing may be outside your result limit. Count unique job IDs to avoid counting one opening twice.</li></ol>
   </section>
 </div>
+<details class="import"><summary>Need the original single CSV workflow?</summary>
+  <p>Download the <a href="n8n-job-pay-bands.json" download>single CSV workflow</a> for one batch. It uses a Code node and produces <code>salary-bands.csv</code>.</p>
+  <p class="muted">Code nodes disabled? <a href="https://github.com/paklik1102/brioq_tools/releases/download/v1.2.0/n8n-job-pay-bands-native.json">Download the built-in nodes version from GitHub ↓</a> This older version produces the current salary CSV only.</p>
+</details>
 <section class="strip"><div><h2>Only want published bands?</h2><p>In Job watch, expand the pay band exporter and choose a full JSON file. This export contains published bands only.</p></div>
   <a href="job-watch.html#remote-jobs-with-published-pay">Open Job watch →</a></section>
 <section class="explain"><h2>More hiring guides</h2><div class="menu"><a class="item" href="ai-company-jobs-past-week.html"><span>AI company jobs from the last 7 days<small>Explore openings at OpenAI, Anthropic and Perplexity.</small></span><span class="arr" aria-hidden="true">→</span></a><a class="item" href="remote-jobs-with-published-pay.html"><span>Remote jobs with salaries<small>Compare regional pay bands without double-counting roles.</small></span><span class="arr" aria-hidden="true">→</span></a><a class="item" href="sales-openings-across-company-careers-pages.html"><span>Sales roles across employers<small>Filter by job title and skip internships.</small></span><span class="arr" aria-hidden="true">→</span></a></div></section>
 
 </main>
-<footer class="frame"><strong>brioq</strong><span>Examples checked 2026-12-30 UTC. Apify plan prices and results may change.</span><a href="index.html">All guides ↑</a></footer>
+<footer class="frame"><strong>brioq</strong><span>Examples checked 2026-12-31 UTC. Apify plan prices and results may change.</span><a href="index.html">All guides ↑</a></footer>
 <script>"use strict";
 // Comma or semicolon separated exports, including quoted line breaks.
 function exportTable(text, alias = key => key) {
@@ -251,7 +259,107 @@ exportTable.download = function(data, name, type = "application/json") {
 };
 if (typeof module !== "undefined") module.exports = exportTable;
 
-const sampleJobs = [{"id": "ashby:sample-1", "source": "ashby", "company": "Northstar Studio", "title": "Platform engineer", "url": "https://example.org/jobs/1", "attribution": "Fictional example", "location": "Remote", "salaryRanges": [{"label": "US", "min": 120000, "max": 155000, "currency": "USD", "period": "year"}, {"label": "Canada", "min": 130000, "max": 160000, "currency": "CAD", "period": "year"}]}, {"id": "greenhouse:sample-2", "source": "greenhouse", "company": "Juniper Labs", "title": "Product designer", "url": "https://example.org/jobs/2", "attribution": "Fictional example", "location": "London", "salaryRanges": []}];
+const sampleInput = {"jobs": [{"id": "ashby:sample-1", "source": "ashby", "company": "Northstar Studio", "title": "Platform engineer", "url": "https://example.org/jobs/1", "attribution": "Fictional example", "location": "Remote", "salaryRanges": [{"label": "US", "min": 120000, "max": 155000, "currency": "USD", "period": "year"}, {"label": "Canada", "min": 130000, "max": 160000, "currency": "CAD", "period": "year"}]}, {"id": "greenhouse:sample-2", "source": "greenhouse", "company": "Juniper Labs", "title": "Product designer", "url": "https://example.org/jobs/2", "attribution": "Fictional example", "location": "London", "salaryRanges": []}], "previousJobs": [{"id": "ashby:sample-1", "source": "ashby", "company": "Northstar Studio", "title": "Platform engineer", "url": "https://example.org/jobs/1", "attribution": "Fictional example", "location": "Remote", "salaryRanges": [{"label": "Canada", "min": 130000, "max": 160000, "currency": "CAD", "period": "year"}, {"label": "US", "min": 115000, "max": 150000, "currency": "USD", "period": "year"}]}, {"id": "greenhouse:sample-3", "source": "greenhouse", "company": "Juniper Labs", "title": "Research lead", "url": "https://example.org/jobs/3", "attribution": "Fictional example", "location": "London", "salaryRanges": []}]};
+function reviewSnapshots(jobs, previousJobs) {
+  const pair = $json => ({
+  jobId: $json.id,
+  company: (($json.now ?? $json.old).company ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ')
+    .replace(/^(?=[\s\p{Cf}]*[=+@＝＋＠－﹦﹢﹫﹣⁺⁻⁼₊₋₌-])/u, '[text] '),
+  title: (($json.now ?? $json.old).title ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ')
+    .replace(/^(?=[\s\p{Cf}]*[=+@＝＋＠－﹦﹢﹫﹣⁺⁻⁼₊₋₌-])/u, '[text] '),
+  location: (($json.now ?? $json.old).location ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ')
+    .replace(/^(?=[\s\p{Cf}]*[=+@＝＋＠－﹦﹢﹫﹣⁺⁻⁼₊₋₌-])/u, '[text] '),
+  url: ($json.now ?? $json.old).url,
+  attribution: (($json.now ?? $json.old).attribution ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ')
+    .replace(/^(?=[\s\p{Cf}]*[=+@＝＋＠－﹦﹢﹫﹣⁺⁻⁼₊₋₌-])/u, '[text] '),
+  presence: !$json.now ? 'Prior only' : !$json.compared ? 'No baseline' :
+    !$json.old ? 'New to snapshot' : 'Both',
+  changedFields: $json.old && $json.now ? ['company','title','location'].filter(k =>
+    ($json.old[k] ?? '') !== ($json.now[k] ?? '')).join(', ') : '',
+  current: ($json.now?.salaryRanges ?? []).map(b => ({
+  key: JSON.stringify([b.label ?? '', b.currency ?? '', b.period ?? '']),
+  label: b.label ?? '', currency: b.currency ?? '', period: b.period ?? '',
+  min: b.min ?? null, max: b.max ?? null
+})),
+  prior: ($json.old?.salaryRanges ?? []).map(b => ({
+  key: JSON.stringify([b.label ?? '', b.currency ?? '', b.period ?? '']),
+  label: b.label ?? '', currency: b.currency ?? '', period: b.period ?? '',
+  min: b.min ?? null, max: b.max ?? null
+}))
+});
+  const coverage = $json => ({
+  jobId: $json.jobId,
+  company: $json.company,
+  title: $json.title,
+  location: $json.location,
+  presence: $json.presence,
+  changedFields: $json.changedFields,
+  previousBands: ['Both','Prior only'].includes($json.presence) ? $json.prior.length : null,
+  currentBands: $json.presence === 'Prior only' ? null : $json.current.length,
+  url: $json.url,
+  attribution: $json.attribution
+});
+  const groups = $json => ({
+  rows: ($json.current.length || $json.prior.length ?
+    Array.from(new Set($json.current.concat($json.prior).map(b => b.key))) : [null]).map(key => ({
+    jobId: $json.jobId, company: $json.company, title: $json.title, presence: $json.presence, url: $json.url,
+    attribution: $json.attribution, old: $json.prior.filter(b => b.key === key),
+    now: $json.current.filter(b => b.key === key),
+    hasSeveral: $json.current.length > 1 || $json.prior.length > 1
+  }))
+});
+  const match = $json => ({
+  jobId: $json.jobId,
+  company: $json.company,
+  title: $json.title,
+  presence: $json.presence,
+  label: (($json.now[0] ?? $json.old[0])?.label ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ')
+    .replace(/^(?=[\s\p{Cf}]*[=+@＝＋＠－﹦﹢﹫﹣⁺⁻⁼₊₋₌-])/u, '[text] '),
+  currency: ($json.now[0] ?? $json.old[0])?.currency ?? '',
+  period: ($json.now[0] ?? $json.old[0])?.period ?? '',
+  previousMin: $json.old.length === 1 ? $json.old[0].min : null,
+  previousMax: $json.old.length === 1 ? $json.old[0].max : null,
+  currentMin: $json.now.length === 1 ? $json.now[0].min : null,
+  currentMax: $json.now.length === 1 ? $json.now[0].max : null,
+  status: !$json.now.length && !$json.old.length ? 'No structured pay' :
+    $json.now.length > 1 || $json.old.length > 1 ? 'Ambiguous tier' :
+    $json.presence !== 'Both' ? $json.presence :
+    !$json.now.length ? 'Prior tier only' : !$json.old.length ? 'Current tier only' :
+    !$json.now[0].currency || !$json.now[0].period ? 'Missing unit' :
+    $json.hasSeveral && !$json.now[0].label.trim() ? 'Missing label' :
+    ['min','max'].some(k => ($json.now[0][k] == null) !== ($json.old[0][k] == null)) ? 'Coverage changed' :
+    ['min','max'].some(k => $json.now[0][k] !== $json.old[0][k]) ? 'Pay changed' : 'Same pay',
+  url: $json.url,
+  attribution: $json.attribution
+});
+  const delta = $json => ({
+  jobId: $json.jobId,
+  company: $json.company,
+  title: $json.title,
+  presence: $json.presence,
+  status: $json.status,
+  label: $json.label,
+  currency: $json.currency,
+  period: $json.period,
+  previousMin: $json.previousMin,
+  previousMax: $json.previousMax,
+  currentMin: $json.currentMin,
+  currentMax: $json.currentMax,
+  deltaMin: ['Pay changed','Same pay'].includes($json.status) && $json.currentMin != null ? Number(($json.currentMin - $json.previousMin).toPrecision(12)) : null,
+  deltaMax: ['Pay changed','Same pay'].includes($json.status) && $json.currentMax != null ? Number(($json.currentMax - $json.previousMax).toPrecision(12)) : null,
+  url: $json.url,
+  attribution: $json.attribution
+});
+  const prior = new Map(previousJobs.map(job => [job.id, job]));
+  const paired = jobs.map(now => {
+    const old = prior.get(now.id);
+    prior.delete(now.id);
+    return pair({id:now.id, now, old, compared:previousJobs.length > 0});
+  });
+  for (const [id, old] of prior) paired.push(pair({id, old}));
+  const changes = paired.flatMap(job => groups(job).rows.map(row => delta(match(row))));
+  return {coverage:paired.map(coverage), changes};
+}
 // n8n Code node, Run Once for All Items. Use full dataset items from one run.
 function salaryRows(items) {
   const ids = new Set();
@@ -304,11 +412,17 @@ function salaryRows(items) {
   const get = id => document.getElementById(id);
   const amounts = new Intl.NumberFormat("en-US", {maximumFractionDigits: 8});
   const save = get("saveRows"), input = get("payFile"), status = get("payStatus");
-  let rows = [], batch = [], name, generation = 0;
+  const prior = get("priorFile");
+  let rows = [], batch = [], older = [], changes = [], coverage = [], name, generation = 0;
   function clear(message) {
     generation++;
     rows = [];
     batch = [];
+    older = [];
+    changes = [];
+    coverage = [];
+    get("reports").hidden = true;
+    get("comparison").textContent = "";
     get("afterPreview").hidden = true;
     save.disabled = true;
     save.textContent = "Download CSV ↓";
@@ -317,10 +431,33 @@ function salaryRows(items) {
     get("previewRows").replaceChildren();
     status.textContent = message;
   }
-  function show(jobs, sample) {
+  function show(jobs, earlier, sample) {
+    if (earlier.length) {
+      salaryRows(earlier.map(json => ({json})));
+      const combined = jobs.concat(earlier);
+      if (new Set(combined.map(j => j?.attribution === "Fictional example")).size > 1) {
+        throw new Error("Keep sample records separate from real job data.");
+      }
+    }
     const items = jobs.map(json => ({json}));
     rows = salaryRows(items).map(item => item.json);
     batch = jobs;
+    older = earlier;
+    if (earlier.length) {
+      ({changes, coverage} = reviewSnapshots(jobs, earlier));
+      const moved = changes.filter(r => r.status === "Pay changed");
+      const count = new Set(moved.map(r => r.jobId)).size;
+      const first = moved[0];
+      const signed = n => n == null ? "—" : (n > 0 ? "+" : "") + amounts.format(n);
+      const detail = first ? " First change: " + first.title + (first.label ? " · " + first.label : "") +
+        " · " + first.currency + " per " + first.period + " · minimum " + signed(first.deltaMin) +
+        " / maximum " + signed(first.deltaMax) + "." : "";
+      get("comparison").textContent = "Jobs with confirmed pay changes: " + count + "." + detail +
+        " Check the CSVs for unmatched tiers and jobs seen in only one file.";
+      get("reports").hidden = false;
+    } else {
+      get("comparison").textContent = "One snapshot. Choose an earlier file to see pay changes.";
+    }
     name = sample ? "sample-pay-bands.csv" : "salary-bands.csv";
     get("jobSource").textContent = sample ? "Two fictional jobs" : "Your export";
     get("rowTotal").textContent = rows.length + (rows.length === 1 ? " row" : " rows");
@@ -348,43 +485,49 @@ function salaryRows(items) {
       "Your CSV and n8n input are ready. The input includes all fields from your original file. Keep it private.";
   }
   get("preview").onclick = () => {
-    input.value = "";
+    input.value = prior.value = "";
     clear("");
-    show(sampleJobs, true);
+    show(sampleInput.jobs, sampleInput.previousJobs, true);
   };
   get("clearPay").onclick = () => {
-    input.value = "";
-    clear("File cleared.");
+    input.value = prior.value = "";
+    clear("Files cleared.");
   };
-  input.onchange = async () => {
-    const file = input.files[0];
-    clear(file ? "Reading locally…" : "");
+  async function read(file) {
+    let items;
+    try {
+      items = JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
+    } catch {
+      throw new Error("Could not read the file. Choose a complete JSON array.");
+    }
+    if (!Array.isArray(items) || !items.length) throw new Error("Choose a nonempty array of full job records.");
+    return items;
+  }
+  input.onchange = prior.onchange = async () => {
+    const file = input.files[0], earlier = prior.files[0];
+    clear(file ? "Reading locally…" : "Choose the latest file first.");
     if (!file) return;
     const current = generation;
-    let jobs;
     try {
-      jobs = JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
-    } catch {
-      if (current === generation) clear("Could not read the file. Choose a complete JSON array.");
-      return;
-    }
-    if (current !== generation) return;
-    if (!Array.isArray(jobs) || !jobs.length) return clear("Choose a nonempty array of full job records.");
-    try {
-      show(jobs, false);
+      const [jobs, before] = await Promise.all([read(file), earlier ? read(earlier) : []]);
+      if (current === generation) show(jobs, before, false);
     } catch (err) {
-      clear(err.message);
+      if (current === generation) clear(err.message);
     }
   };
   get("saveInput").onclick = () => {
-    if (batch.length) exportTable.download(JSON.stringify({jobs:batch}, null, 2), "job-input.json");
+    const payload = older.length ? {jobs:batch, previousJobs:older} : {jobs:batch};
+    if (batch.length) exportTable.download(JSON.stringify(payload, null, 2), "job-input.json");
   };
-  save.onclick = () => {
-    if (!rows.length) return;
-    const fields = Object.keys(rows[0]);
-    const table = exportTable.csv(fields, rows.map(job => fields.map(f => job[f])));
-    exportTable.download(table, name, "text/csv;charset=utf-8");
-  };
+  function download(records, filename) {
+    if (!records.length) return;
+    const fields = Object.keys(records[0]);
+    const table = exportTable.csv(fields, records.map(job => fields.map(f => job[f])));
+    exportTable.download(table, filename, "text/csv;charset=utf-8");
+  }
+  save.onclick = () => download(rows, name);
+  get("saveChanges").onclick = () => download(changes, "pay-changes.csv");
+  get("saveCoverage").onclick = () => download(coverage, "job-coverage.csv");
 })();
 </script>
 </body>

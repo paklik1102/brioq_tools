@@ -46,6 +46,7 @@ p,li{color:var(--soft)}
 .menu{margin-top:22px}
 .integration{margin-top:16px}
 .salary h1{font-size:clamp(34px,4vw,56px)}
+.demo [hidden]{display:none}
 .demo .actions{margin-top:20px;gap:12px}
 .demo .ruler{margin-bottom:18px}
 .demo .kicker{margin:0}
@@ -173,10 +174,10 @@ button:disabled{opacity:.55;cursor:default}
   </section>
   <section class="panel"><h2>Before you run</h2><details><summary>What counts as a job with salary information?</summary><p>The remote jobs search requires at least one positive pay figure from the employer. A job can have just a minimum or a maximum. Annual USD estimates can be empty if the currency, period or exchange rate is missing.</p></details><details><summary>Why do some jobs have several pay ranges?</summary><p>A company may publish different base pay by location or level. One job counts as one result. Read Published pay by tier or export salaryRanges in JSON. If currencies or periods differ, the job totals stay empty. Check each band instead.</p></details><details><summary>Can I apply from any country?</summary><p>Remote jobs may be limited to certain countries, states or time zones. Check the location and the original posting before applying.</p></details><details><summary>Can I change the employers?</summary><p>Replace the company names with other employers from the Actor&#x27;s directory or paste supported Greenhouse, Lever and Ashby board links. This example only checks the employers you enter.</p></details><details><summary>What if more than 25 salary matches are available?</summary><p>Check resultLimitReached in RUN-REPORT. To collect the rest of the salary matches, keep your filters and send all previously saved revision values in knownRevisions on the next run. Only new and changed rows are returned.</p></details><details><summary>What if I saved jobs before version 0.3?</summary><p>Keep sending your saved revisions. If RUN-REPORT shows revisionUpgrades, replace each old revision in your list with its new value. This lets later runs detect changes across all pay bands. It leaves your saved salary details as they were.</p></details><details><summary>How much does the sample cost?</summary><p>The remote jobs sample returns up to 25 jobs. At $2 per 1,000 rows, 25 results cost $0.05 in result fees. Check the price for your plan and set a maximum charge before running.</p></details></section>
 </div>
-<section class="explain"><h2>Other ways to use this tool</h2><p class="muted"><a href="n8n-job-salary-bands.html">Split salary bands with n8n →</a></p><div class="menu"><a class="item" href="ai-company-jobs-past-week.html"><span>AI company jobs from the last 7 days<small>Explore openings at OpenAI, Anthropic and Perplexity.</small></span><span class="arr" aria-hidden="true">→</span></a><a class="item" href="sales-openings-across-company-careers-pages.html"><span>Sales roles across employers<small>Filter by job title and skip internships.</small></span><span class="arr" aria-hidden="true">→</span></a></div></section>
+<section class="explain"><h2>Other ways to use this tool</h2><p class="muted"><a href="n8n-job-salary-bands.html">Track regional pay changes with n8n →</a></p><div class="menu"><a class="item" href="ai-company-jobs-past-week.html"><span>AI company jobs from the last 7 days<small>Explore openings at OpenAI, Anthropic and Perplexity.</small></span><span class="arr" aria-hidden="true">→</span></a><a class="item" href="sales-openings-across-company-careers-pages.html"><span>Sales roles across employers<small>Filter by job title and skip internships.</small></span><span class="arr" aria-hidden="true">→</span></a></div></section>
 
 </main>
-<footer class="frame"><strong>brioq</strong><span>Examples checked 2026-12-30 UTC. Apify plan prices and results may change.</span><a href="index.html">All guides ↑</a></footer>
+<footer class="frame"><strong>brioq</strong><span>Examples checked 2026-12-31 UTC. Apify plan prices and results may change.</span><a href="index.html">All guides ↑</a></footer>
 <script>"use strict";
 const byId = id => document.getElementById(id);
 const amount = byId("amount");

@@ -1,0 +1,969 @@
+{
+  "name": "Export regional job salary bands to CSV and compare two job snapshots",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Start manually",
+      "id": "9f66ca2a-ea56-584f-84d8-769f5fec64ef",
+      "position": [
+        0,
+        128
+      ],
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "name": "Job input",
+      "id": "e33665e5-d44f-5491-8214-c304fc915262",
+      "position": [
+        224,
+        128
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"jobs\": [\n    {\n      \"id\": \"ashby:sample-1\",\n      \"source\": \"ashby\",\n      \"company\": \"Northstar Studio\",\n      \"title\": \"Platform engineer\",\n      \"url\": \"https://example.org/jobs/1\",\n      \"attribution\": \"Fictional example\",\n      \"location\": \"Remote\",\n      \"salaryRanges\": [\n        {\n          \"label\": \"US\",\n          \"min\": 120000,\n          \"max\": 155000,\n          \"currency\": \"USD\",\n          \"period\": \"year\"\n        },\n        {\n          \"label\": \"Canada\",\n          \"min\": 130000,\n          \"max\": 160000,\n          \"currency\": \"CAD\",\n          \"period\": \"year\"\n        }\n      ]\n    },\n    {\n      \"id\": \"greenhouse:sample-2\",\n      \"source\": \"greenhouse\",\n      \"company\": \"Juniper Labs\",\n      \"title\": \"Product designer\",\n      \"url\": \"https://example.org/jobs/2\",\n      \"attribution\": \"Fictional example\",\n      \"location\": \"London\",\n      \"salaryRanges\": []\n    }\n  ],\n  \"previousJobs\": [\n    {\n      \"id\": \"ashby:sample-1\",\n      \"source\": \"ashby\",\n      \"company\": \"Northstar Studio\",\n      \"title\": \"Platform engineer\",\n      \"url\": \"https://example.org/jobs/1\",\n      \"attribution\": \"Fictional example\",\n      \"location\": \"Remote\",\n      \"salaryRanges\": [\n        {\n          \"label\": \"Canada\",\n          \"min\": 130000,\n          \"max\": 160000,\n          \"currency\": \"CAD\",\n          \"period\": \"year\"\n        },\n        {\n          \"label\": \"US\",\n          \"min\": 115000,\n          \"max\": 150000,\n          \"currency\": \"USD\",\n          \"period\": \"year\"\n        }\n      ]\n    },\n    {\n      \"id\": \"greenhouse:sample-3\",\n      \"source\": \"greenhouse\",\n      \"company\": \"Juniper Labs\",\n      \"title\": \"Research lead\",\n      \"url\": \"https://example.org/jobs/3\",\n      \"attribution\": \"Fictional example\",\n      \"location\": \"London\",\n      \"salaryRanges\": []\n    }\n  ]\n}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Receive snapshots from a workflow",
+      "id": "b4acbd18-a96d-51a3-89e9-378770120532",
+      "position": [
+        224,
+        368
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "name": "One batch of jobs?",
+      "id": "ac8280f1-5dfb-51f4-821a-b64c8c8820db",
+      "position": [
+        496,
+        240
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b24bc09f-14fe-5574-8158-623377606e76",
+              "leftValue": "={{ ($input.all().length === 1) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "e8f9134c-9075-5720-8089-bbaa9283b32a",
+              "leftValue": "={{ (Array.isArray($json.jobs)) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "62b5f723-3b4d-50c6-b59e-8df517ddac90",
+              "leftValue": "={{ ($json.previousJobs === undefined || Array.isArray($json.previousJobs)) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Valid job batch?",
+      "id": "73747dba-5e78-5581-ba4c-beffc9140ddf",
+      "position": [
+        720,
+        144
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "846cdfbe-c5a3-5b95-9a4b-30c6d51afc1f",
+              "leftValue": "={{ ($json.jobs.concat($json.previousJobs ?? []).map(j => j?.attribution === 'Fictional example').unique().length <= 1) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "43d22792-eab4-55c1-8078-0a82151a831d",
+              "leftValue": "={{ ([$json.jobs, $json.previousJobs ?? []].every(batch => batch.every(j => j && ['id','company','title','source','url','attribution'].every(k => typeof j[k] === 'string' && j[k].trim()) && (j.location == null || typeof j.location === 'string') && Array.isArray(j.salaryRanges)))) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "ffff7908-0131-518a-a6f7-2d9709b35cf4",
+              "leftValue": "={{ ([$json.jobs, $json.previousJobs ?? []].every(batch => batch.map(j => j.id).unique().length === batch.length)) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "9f8fc5f4-de80-5b7f-829b-ba102f2b0a6f",
+              "leftValue": "={{ ($json.jobs.concat($json.previousJobs ?? []).every(j =>\n/^(ashby|greenhouse|lever|jobicy|remoteok):[\\p{L}\\p{N}_.-]+$/u.test(j.id) &&\nj.id.split(':')[0] === j.source && /^https?:\\/\\/[^@\\\\\\s/?#]+(?:[/?#][^\\s\\\\]*)?$/i.test(j.url))) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "2aeadd59-a23e-5e29-86d5-997f25c9af37",
+              "leftValue": "={{ ($json.jobs.concat($json.previousJobs ?? []).every(j => j.salaryRanges.every(b =>\nb && (b.min != null || b.max != null) && [b.min, b.max].every(n => n == null || (Number.isFinite(n) && n > 0)) &&\n(b.min == null || b.max == null || b.min <= b.max)))) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "eb8502f0-c823-541c-8e98-28704974b480",
+              "leftValue": "={{ ($json.jobs.concat($json.previousJobs ?? []).every(j => j.salaryRanges.every(b =>\n(b.label == null || typeof b.label === 'string') &&\n(b.currency == null || (typeof b.currency === 'string' && /^[A-Z]{3}$/.test(b.currency))) &&\n(b.period == null || ['hour','day','week','month','year'].includes(b.period))))) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Check batch format",
+      "id": "68dca425-d096-5ffd-82c7-e855be32fa22",
+      "position": [
+        720,
+        416
+      ],
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "parameters": {
+        "errorMessage": "Send one object with jobs and optional previousJobs. Each must be an array."
+      }
+    },
+    {
+      "name": "Review input records",
+      "id": "ba49d0e8-ca0c-53b4-ba83-3f2805f2deda",
+      "position": [
+        944,
+        416
+      ],
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "parameters": {
+        "errorMessage": "Check required fields, source IDs, URLs, pay and duplicate IDs per file. Remove sample records from both arrays."
+      }
+    },
+    {
+      "name": "Separate snapshots",
+      "id": "c25de7dd-80f3-5db8-bd1c-f862866f6592",
+      "position": [
+        944,
+        144
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ ({\n  current: $json.jobs.map(job => ({id: job.id, now: job, compared: ($json.previousJobs ?? []).length > 0})),\n  earlier: $json.jobs.length ? ($json.previousJobs ?? []).map(job => ({id: job.id, old: job})) : []\n}) }}",
+        "options": {}
+      }
+    },
+    {
+      "name": "One item per job",
+      "id": "715dac1d-d139-5014-8c5f-d910512a5c62",
+      "position": [
+        1216,
+        128
+      ],
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "parameters": {
+        "fieldToSplitOut": "current",
+        "options": {}
+      }
+    },
+    {
+      "name": "Earlier listings",
+      "id": "9048d297-0c4c-5ff7-9622-ff7ef6c60d2d",
+      "position": [
+        1216,
+        368
+      ],
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "parameters": {
+        "fieldToSplitOut": "earlier",
+        "options": {}
+      }
+    },
+    {
+      "name": "Match job IDs",
+      "id": "ca2d761c-4c76-587e-9161-9b3091b3a314",
+      "position": [
+        1440,
+        240
+      ],
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByFields",
+        "fieldsToMatchString": "id",
+        "joinMode": "keepEverything",
+        "options": {}
+      }
+    },
+    {
+      "name": "Prepare CSV rows",
+      "id": "395d224b-2399-55a1-bc0b-c83b841580d9",
+      "position": [
+        1712,
+        -288
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ ({\n  rows: \n($json.now.salaryRanges.length ? $json.now.salaryRanges : [{}]).map((b, i) => ({\n  jobId: $json.id,\n  company: ($json.now.company ?? '').replace(/[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]+/g, ' ')\n    .replace(/^(?=[\\s\\p{Cf}]*[=+@＝＋＠－﹦﹢﹫﹣⁺⁻⁼₊₋₌-])/u, '[text] '),\n  title: ($json.now.title ?? '').replace(/[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]+/g, ' ')\n    .replace(/^(?=[\\s\\p{Cf}]*[=+@＝＋＠－﹦﹢﹫﹣⁺⁻⁼₊₋₌-])/u, '[text] '),\n  location: ($json.now.location ?? '').replace(/[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]+/g, ' ')\n    .replace(/^(?=[\\s\\p{Cf}]*[=+@＝＋＠－﹦﹢﹫﹣⁺⁻⁼₊₋₌-])/u, '[text] '),\n  band: $json.now.salaryRanges.length ? i + 1 : null,\n  bandsInJob: $json.now.salaryRanges.length,\n  status: $json.now.salaryRanges.length ? 'Published' : 'No structured pay',\n  label: (b.label ?? '').replace(/[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]+/g, ' ')\n    .replace(/^(?=[\\s\\p{Cf}]*[=+@＝＋＠－﹦﹢﹫﹣⁺⁻⁼₊₋₌-])/u, '[text] '),\n  minimum: b.min ?? null,\n  maximum: b.max ?? null,\n  currency: b.currency ?? '',\n  period: b.period ?? '',\n  source: $json.now.source,\n  url: $json.now.url,\n  attribution: ($json.now.attribution ?? '').replace(/[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]+/g, ' ')\n    .replace(/^(?=[\\s\\p{Cf}]*[=+@＝＋＠－﹦﹢﹫﹣⁺⁻⁼₊₋₌-])/u, '[text] ')\n}))\n}) }}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Split salary bands",
+      "id": "feac7eb2-5fef-5e7f-857a-877c72093bcc",
+      "position": [
+        1936,
+        -288
+      ],
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "parameters": {
+        "fieldToSplitOut": "rows",
+        "options": {}
+      }
+    },
+    {
+      "name": "Download salary CSV",
+      "id": "5865e603-a84e-58e7-9c09-69eadb230703",
+      "position": [
+        2160,
+        -288
+      ],
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "salary",
+        "options": {
+          "fileName": "salary-bands.csv",
+          "headerRow": true
+        }
+      }
+    },
+    {
+      "name": "Label snapshot coverage",
+      "id": "bd364fc3-971a-50db-a6c6-6c59759bd704",
+      "position": [
+        1712,
+        144
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ ({\n  jobId: $json.id,\n  company: (($json.now ?? $json.old).company ?? '').replace(/[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]+/g, ' ')\n    .replace(/^(?=[\\s\\p{Cf}]*[=+@＝＋＠－﹦﹢﹫﹣⁺⁻⁼₊₋₌-])/u, '[text] '),\n  title: (($json.now ?? $json.old).title ?? '').replace(/[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]+/g, ' ')\n    .replace(/^(?=[\\s\\p{Cf}]*[=+@＝＋＠－﹦﹢﹫﹣⁺⁻⁼₊₋₌-])/u, '[text] '),\n  location: (($json.now ?? $json.old).location ?? '').replace(/[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]+/g, ' ')\n    .replace(/^(?=[\\s\\p{Cf}]*[=+@＝＋＠－﹦﹢﹫﹣⁺⁻⁼₊₋₌-])/u, '[text] '),\n  url: ($json.now ?? $json.old).url,\n  attribution: (($json.now ?? $json.old).attribution ?? '').replace(/[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]+/g, ' ')\n    .replace(/^(?=[\\s\\p{Cf}]*[=+@＝＋＠－﹦﹢﹫﹣⁺⁻⁼₊₋₌-])/u, '[text] '),\n  presence: !$json.now ? 'Prior only' : !$json.compared ? 'No baseline' :\n    !$json.old ? 'New to snapshot' : 'Both',\n  changedFields: $json.old && $json.now ? ['company','title','location'].filter(k =>\n    ($json.old[k] ?? '') !== ($json.now[k] ?? '')).join(', ') : '',\n  current: ($json.now?.salaryRanges ?? []).map(b => ({\n  key: JSON.stringify([b.label ?? '', b.currency ?? '', b.period ?? '']),\n  label: b.label ?? '', currency: b.currency ?? '', period: b.period ?? '',\n  min: b.min ?? null, max: b.max ?? null\n})),\n  prior: ($json.old?.salaryRanges ?? []).map(b => ({\n  key: JSON.stringify([b.label ?? '', b.currency ?? '', b.period ?? '']),\n  label: b.label ?? '', currency: b.currency ?? '', period: b.period ?? '',\n  min: b.min ?? null, max: b.max ?? null\n}))\n}) }}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Count bands per job",
+      "id": "fc0b876b-40cb-58e9-a60f-13db40e94641",
+      "position": [
+        1936,
+        144
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ ({\n  jobId: $json.jobId,\n  company: $json.company,\n  title: $json.title,\n  location: $json.location,\n  presence: $json.presence,\n  changedFields: $json.changedFields,\n  previousBands: ['Both','Prior only'].includes($json.presence) ? $json.prior.length : null,\n  currentBands: $json.presence === 'Prior only' ? null : $json.current.length,\n  url: $json.url,\n  attribution: $json.attribution\n}) }}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Export job coverage",
+      "id": "a50b8d86-36af-5ae0-a931-a627f0024289",
+      "position": [
+        2160,
+        144
+      ],
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "jobs",
+        "options": {
+          "fileName": "job-coverage.csv",
+          "headerRow": true
+        }
+      }
+    },
+    {
+      "name": "Group by label and unit",
+      "id": "cc931100-069e-5d1c-8c51-ab2b313fa95b",
+      "position": [
+        1936,
+        528
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ ({\n  rows: ($json.current.length || $json.prior.length ?\n    $json.current.concat($json.prior).map(b => b.key).unique() : [null]).map(key => ({\n    jobId: $json.jobId, company: $json.company, title: $json.title, presence: $json.presence, url: $json.url,\n    attribution: $json.attribution, old: $json.prior.filter(b => b.key === key),\n    now: $json.current.filter(b => b.key === key),\n    hasSeveral: $json.current.length > 1 || $json.prior.length > 1\n  }))\n}) }}",
+        "options": {}
+      }
+    },
+    {
+      "name": "One row per tier key",
+      "id": "a8a745ec-7d93-5461-9e2b-735e54dc3a09",
+      "position": [
+        2160,
+        528
+      ],
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "parameters": {
+        "fieldToSplitOut": "rows",
+        "options": {}
+      }
+    },
+    {
+      "name": "Flag unmatched tiers",
+      "id": "05ff4d6d-de1a-573a-bd70-84b1b45abb46",
+      "position": [
+        2384,
+        528
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ ({\n  jobId: $json.jobId,\n  company: $json.company,\n  title: $json.title,\n  presence: $json.presence,\n  label: (($json.now[0] ?? $json.old[0])?.label ?? '').replace(/[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]+/g, ' ')\n    .replace(/^(?=[\\s\\p{Cf}]*[=+@＝＋＠－﹦﹢﹫﹣⁺⁻⁼₊₋₌-])/u, '[text] '),\n  currency: ($json.now[0] ?? $json.old[0])?.currency ?? '',\n  period: ($json.now[0] ?? $json.old[0])?.period ?? '',\n  previousMin: $json.old.length === 1 ? $json.old[0].min : null,\n  previousMax: $json.old.length === 1 ? $json.old[0].max : null,\n  currentMin: $json.now.length === 1 ? $json.now[0].min : null,\n  currentMax: $json.now.length === 1 ? $json.now[0].max : null,\n  status: !$json.now.length && !$json.old.length ? 'No structured pay' :\n    $json.now.length > 1 || $json.old.length > 1 ? 'Ambiguous tier' :\n    $json.presence !== 'Both' ? $json.presence :\n    !$json.now.length ? 'Prior tier only' : !$json.old.length ? 'Current tier only' :\n    !$json.now[0].currency || !$json.now[0].period ? 'Missing unit' :\n    $json.hasSeveral && !$json.now[0].label.trim() ? 'Missing label' :\n    ['min','max'].some(k => ($json.now[0][k] == null) !== ($json.old[0][k] == null)) ? 'Coverage changed' :\n    ['min','max'].some(k => $json.now[0][k] !== $json.old[0][k]) ? 'Pay changed' : 'Same pay',\n  url: $json.url,\n  attribution: $json.attribution\n}) }}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Calculate comparable deltas",
+      "id": "d4b2b549-e65b-57af-b312-673b83251451",
+      "position": [
+        2608,
+        528
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ ({\n  jobId: $json.jobId,\n  company: $json.company,\n  title: $json.title,\n  presence: $json.presence,\n  status: $json.status,\n  label: $json.label,\n  currency: $json.currency,\n  period: $json.period,\n  previousMin: $json.previousMin,\n  previousMax: $json.previousMax,\n  currentMin: $json.currentMin,\n  currentMax: $json.currentMax,\n  deltaMin: ['Pay changed','Same pay'].includes($json.status) && $json.currentMin != null ? Number(($json.currentMin - $json.previousMin).toPrecision(12)) : null,\n  deltaMax: ['Pay changed','Same pay'].includes($json.status) && $json.currentMax != null ? Number(($json.currentMax - $json.previousMax).toPrecision(12)) : null,\n  url: $json.url,\n  attribution: $json.attribution\n}) }}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Export pay changes",
+      "id": "0b734ef1-5f5a-520e-9b70-217e32d635e5",
+      "position": [
+        2832,
+        528
+      ],
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "changes",
+        "options": {
+          "fileName": "pay-changes.csv",
+          "headerRow": true
+        }
+      }
+    },
+    {
+      "name": "Collect review statuses",
+      "id": "7d88f325-2e94-5d6e-811f-9fec66425199",
+      "position": [
+        2832,
+        944
+      ],
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "lines",
+        "include": "specifiedFields",
+        "fieldsToInclude": "jobId,presence,status",
+        "options": {}
+      }
+    },
+    {
+      "name": "Count distinct jobs",
+      "id": "0c7b7d3d-582d-5084-9d4e-14a6b76572ae",
+      "position": [
+        3056,
+        944
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ ({\n  currentJobs: $json.lines.filter(r => r.presence !== 'Prior only').map(r => r.jobId).unique().length,\n  compared: $json.lines.some(r => r.presence !== 'No baseline'),\n  newToSnapshot: $json.lines.filter(r => r.presence === 'New to snapshot').map(r => r.jobId).unique().length,\n  priorOnly: $json.lines.filter(r => r.presence === 'Prior only').map(r => r.jobId).unique().length,\n  jobsWithPayChanges: $json.lines.filter(r => r.status === 'Pay changed').map(r => r.jobId).unique().length,\n  needsTierReview: $json.lines.filter(r => ['Ambiguous tier','Prior tier only','Current tier only','Missing unit','Missing label','Coverage changed'].includes(r.status)).map(r => r.jobId).unique().length,\n  note: 'Counts use distinct job IDs. A missing job may be filtered out or beyond a result limit.'\n}) }}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Gather three reports",
+      "id": "c887d345-8de8-585a-afc3-4461eee0abc3",
+      "position": [
+        3104,
+        80
+      ],
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 3,
+        "options": {}
+      }
+    },
+    {
+      "name": "Package salary review",
+      "id": "dea0905b-b16c-5ace-9f0b-5269a960833b",
+      "position": [
+        3328,
+        80
+      ],
+      "type": "n8n-nodes-base.compression",
+      "typeVersion": 1.1,
+      "parameters": {
+        "operation": "compress",
+        "outputFormat": "zip",
+        "binaryPropertyName": "salary,jobs,changes",
+        "binaryPropertyOutput": "data",
+        "fileName": "salary-review.zip"
+      }
+    },
+    {
+      "name": "Return summary and ZIP",
+      "id": "6a617fb5-92e7-5a85-8648-6823f93d8dd9",
+      "position": [
+        3552,
+        240
+      ],
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 2,
+        "options": {}
+      }
+    },
+    {
+      "name": "Salary review guide",
+      "id": "2a20b118-6f40-577b-b50e-474333aaf456",
+      "position": [
+        -672,
+        -128
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 576,
+        "height": 1136,
+        "color": 1,
+        "content": "## Compare regional salary bands\n\n### How it works\n\nRecruiters get a current pay CSV, a one-row-per-job coverage report and a pay change report. A job with two regional bands still counts once. This workflow uses built-in nodes and expressions. No credentials, API calls or database setup are required.\n\n### Setup steps\n\n1. Run **Start manually**. Download **salary-review.zip** from the last node or get **salary-bands.csv** from **Download salary CSV**. The fictional sample has two current jobs and three salary rows. The US range moved up 5,000 USD at both ends. The Canadian range stayed the same.\n2. In **Job input**, keep JSON in Fixed mode. Replace the entire object. Use **jobs** for the latest full export and **previousJobs** for an optional earlier export. Remove the earlier array if you have only one file. Use the same sources, filters and version. Do not use incremental results as a full snapshot.\n3. Each job needs id, source, title, company, url, attribution and salaryRanges. Use an empty array when no pay is available. Check access and retention before saving real data.\n\n### Customization\n\nIn a parent workflow, use Execute Sub-workflow with this JSON or select the published workflow. Pass one object with both arrays. Branch on jobsWithPayChanges and needsTierReview. An empty latest array produces no file."
+      }
+    },
+    {
+      "name": "Inputs",
+      "id": "4ea3396d-a6c1-5329-9110-9cabbab58814",
+      "position": [
+        -64,
+        -48
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 448,
+        "height": 624,
+        "color": 7,
+        "content": "## Choose an input\n\nRun the sample manually or pass one batch from a parent workflow. Aggregate one item per job into the jobs array first."
+      }
+    },
+    {
+      "name": "Validation",
+      "id": "0a9153f7-dcb6-54ca-8c2b-c2c8cd7c6607",
+      "position": [
+        432,
+        -48
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 688,
+        "height": 672,
+        "color": 7,
+        "content": "## Validate the full batch\n\nFix duplicate IDs within each file, missing fields or invalid bounds before running again. An ID can appear once in each snapshot."
+      }
+    },
+    {
+      "name": "Alignment",
+      "id": "e44671db-2bd5-559e-8ff4-0a8703763f17",
+      "position": [
+        1152,
+        -48
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 464,
+        "height": 624,
+        "color": 7,
+        "content": "## Align on stable job IDs\n\nKeep earlier-only jobs for review. A missing listing may be filtered out or beyond a result limit. Never infer closure."
+      }
+    },
+    {
+      "name": "Current salary rows",
+      "id": "964e6ad1-145f-54a1-be70-88087552aaa4",
+      "position": [
+        1648,
+        -480
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 688,
+        "height": 400,
+        "color": 7,
+        "content": "## Export current pay\n\nSplit published ranges into rows. Blank amounts on the review row mean no structured pay. Count unique job IDs to avoid counting a role twice."
+      }
+    },
+    {
+      "name": "Job coverage",
+      "id": "862d36f6-5250-5bd7-8cee-12bfce6facad",
+      "position": [
+        1648,
+        -48
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 688,
+        "height": 384,
+        "color": 7,
+        "content": "## Check coverage\n\nReview new and earlier-only jobs, changes to title, company or location and counts of published bands. Missing counts stay blank."
+      }
+    },
+    {
+      "name": "Tier comparison",
+      "id": "85bbafad-2b2d-5235-8546-2ea52bf32a82",
+      "position": [
+        1872,
+        368
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 1120,
+        "height": 368,
+        "color": 7,
+        "content": "## Compare like with like\n\nPair exact labels, currencies and periods within the same job. Duplicate tiers, missing units and changed coverage need review. Only matched bounds yield deltas in the original unit."
+      }
+    },
+    {
+      "name": "Metrics",
+      "id": "10af260f-c841-5579-9be4-f303f22fd34d",
+      "position": [
+        2768,
+        768
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 512,
+        "height": 384,
+        "color": 7,
+        "content": "## Count distinct jobs\n\nA job may have a confirmed change in one region and an unresolved tier in another. Counts may overlap."
+      }
+    },
+    {
+      "name": "Delivery",
+      "id": "bdbeb9fc-4d96-5756-9841-9c201e9c208b",
+      "position": [
+        3040,
+        -96
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "width": 704,
+        "height": 592,
+        "color": 7,
+        "content": "## Download or reuse\n\nOpen the ZIP for three CSV files. The last node also returns distinct job counts for a parent workflow. Reruns create fresh files without sending notifications."
+      }
+    }
+  ],
+  "connections": {
+    "Start manually": {
+      "main": [
+        [
+          {
+            "node": "Job input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job input": {
+      "main": [
+        [
+          {
+            "node": "One batch of jobs?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One batch of jobs?": {
+      "main": [
+        [
+          {
+            "node": "Valid job batch?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check batch format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid job batch?": {
+      "main": [
+        [
+          {
+            "node": "Separate snapshots",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Review input records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Separate snapshots": {
+      "main": [
+        [
+          {
+            "node": "One item per job",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Earlier listings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per job": {
+      "main": [
+        [
+          {
+            "node": "Match job IDs",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Prepare CSV rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive snapshots from a workflow": {
+      "main": [
+        [
+          {
+            "node": "One batch of jobs?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Earlier listings": {
+      "main": [
+        [
+          {
+            "node": "Match job IDs",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Prepare CSV rows": {
+      "main": [
+        [
+          {
+            "node": "Split salary bands",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split salary bands": {
+      "main": [
+        [
+          {
+            "node": "Download salary CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Match job IDs": {
+      "main": [
+        [
+          {
+            "node": "Label snapshot coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Label snapshot coverage": {
+      "main": [
+        [
+          {
+            "node": "Count bands per job",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Group by label and unit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Count bands per job": {
+      "main": [
+        [
+          {
+            "node": "Export job coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Group by label and unit": {
+      "main": [
+        [
+          {
+            "node": "One row per tier key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One row per tier key": {
+      "main": [
+        [
+          {
+            "node": "Flag unmatched tiers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flag unmatched tiers": {
+      "main": [
+        [
+          {
+            "node": "Calculate comparable deltas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate comparable deltas": {
+      "main": [
+        [
+          {
+            "node": "Export pay changes",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Collect review statuses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect review statuses": {
+      "main": [
+        [
+          {
+            "node": "Count distinct jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download salary CSV": {
+      "main": [
+        [
+          {
+            "node": "Gather three reports",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Export job coverage": {
+      "main": [
+        [
+          {
+            "node": "Gather three reports",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Export pay changes": {
+      "main": [
+        [
+          {
+            "node": "Gather three reports",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Gather three reports": {
+      "main": [
+        [
+          {
+            "node": "Package salary review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Package salary review": {
+      "main": [
+        [
+          {
+            "node": "Return summary and ZIP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Count distinct jobs": {
+      "main": [
+        [
+          {
+            "node": "Return summary and ZIP",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

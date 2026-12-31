@@ -17,7 +17,9 @@ Domain review also includes a sample. Compare registry expiry dates and check ag
 
 ## n8n salary workflow
 
-Open [the interactive demo](https://paklik1102.github.io/brioq_tools/n8n-job-salary-bands.html) to try the sample or convert a full brioq JSON export locally. Import [the workflow JSON](https://paklik1102.github.io/brioq_tools/n8n-job-pay-bands.json) into n8n. If Code nodes are disabled, use the [built-in nodes version](https://github.com/paklik1102/brioq_tools/releases/download/v1.2.0/n8n-job-pay-bands-native.json) instead. Run manually to export three rows from two fictional jobs. Download **salary-bands.csv** from the last node. No API calls or credentials. For real results, replace the jobs array in **Job input** with a full brioq JSON export. Review your n8n storage settings before importing any data.
+Open [the interactive demo](https://paklik1102.github.io/brioq_tools/n8n-job-salary-bands.html) to compare two brioq exports locally. Import [the salary review workflow](https://paklik1102.github.io/brioq_tools/n8n-salary-review.json) into n8n for a ZIP with current pay, job coverage and pay changes. The example shows a $5,000 increase in both US bounds and no change in Canada. Replace the whole **Job input** object with the downloaded input. Use the same filters, sources and version for both full snapshots. A missing job may still be open.
+
+For the older single CSV workflow, import [the workflow JSON](https://paklik1102.github.io/brioq_tools/n8n-job-pay-bands.json) into n8n. If Code nodes are disabled, use the [built-in nodes version](https://github.com/paklik1102/brioq_tools/releases/download/v1.2.0/n8n-job-pay-bands-native.json) instead. Run manually to export three rows from two fictional jobs. Download **salary-bands.csv** from the last node. No API calls or credentials. For real results, replace the jobs array in **Job input** with a full brioq JSON export. Review your n8n storage settings before importing any data.
 
 ## Editable Apify examples
 
@@ -26,6 +28,8 @@ Open [the interactive demo](https://paklik1102.github.io/brioq_tools/n8n-job-sal
 - [Sales roles across employers](https://apify.com/brioq/remote-jobs-ats-aggregator/examples/sales-openings-across-company-careers-pages) — Filter by job title and skip internships. See [the guide](https://paklik1102.github.io/brioq_tools/sales-openings-across-company-careers-pages.html) for the input and estimated fees.
 - [Domain expiry checklist](https://apify.com/brioq/rdap-domain-availability-checker/examples/check-domain-portfolio-expiry-dates) — Sort registry expiry dates and find gaps in your records. See [the guide](https://paklik1102.github.io/brioq_tools/check-domain-portfolio-expiry-dates.html) for the input and estimated fees.
 - [Bulk registration dates](https://apify.com/brioq/rdap-domain-availability-checker/examples/bulk-domain-registration-dates) — Compare the creation dates published by registries. See [the guide](https://paklik1102.github.io/brioq_tools/bulk-domain-registration-dates.html) for the input and estimated fees.
+
+Browse dated company-level counts in [the company directory](https://paklik1102.github.io/brioq_tools/remote-jobs-by-company.html).
 
 ## Privacy and cost
 

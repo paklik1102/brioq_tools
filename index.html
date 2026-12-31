@@ -46,6 +46,7 @@ p,li{color:var(--soft)}
 .menu{margin-top:22px}
 .integration{margin-top:16px}
 .salary h1{font-size:clamp(34px,4vw,56px)}
+.demo [hidden]{display:none}
 .demo .actions{margin-top:20px;gap:12px}
 .demo .ruler{margin-bottom:18px}
 .demo .kicker{margin:0}
@@ -149,7 +150,8 @@ button:disabled{opacity:.55;cursor:default}
     <p class="kicker">brioq Job Watch &nbsp; / &nbsp; Free browser tool</p>
     <h1>See what changed<br>on the <em>job board.</em></h1>
     <p class="lede">Compare two brioq job exports and download new or revised roles as a CSV. Your files stay in your browser. Try the sample or choose a search below.</p>
-    <div class="actions"><a class="btn" href="job-watch.html#ai-company-jobs-past-week">Build a job search →</a><a href="n8n-job-salary-bands.html">Split salary bands →</a></div>
+    <div class="actions"><a class="btn" href="job-watch.html#ai-company-jobs-past-week">Build a job search →</a><a href="n8n-job-salary-bands.html">Compare regional pay →</a></div>
+    <p class="muted"><a href="remote-jobs-by-company.html">Browse employers by pay coverage →</a> 14 of 66 checked boards matched the remote pay filter on 2026-12-31 UTC.</p>
     <details class="import" id="compare">
       <summary>Compare my own exports</summary>
       <p>Use two brioq exports with the same filters. Choose <b>Saved jobs and revisions</b> or full JSON from the same Actor version. The Overview view omits IDs.</p>
@@ -197,7 +199,7 @@ button:disabled{opacity:.55;cursor:default}
 <h2>Company jobs</h2></div>
     <p>Choose employers on Greenhouse, Lever and Ashby. Keep one record per opening, even when pay varies by location.</p>
     <a class="item integration" href="job-watch.html#ai-company-jobs-past-week"><span>Build a custom search<small>Edit employers, check fees and skip unchanged roles.</small></span><span class="arr" aria-hidden="true">→</span></a>
-    <a class="item integration" href="n8n-job-salary-bands.html"><span>Free n8n workflow<small>See two jobs become three salary rows. Download the template.</small></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="item integration" href="n8n-job-salary-bands.html"><span>Salary changes by region<small>Compare two exports here or reuse the free n8n workflow.</small></span><span class="arr" aria-hidden="true">→</span></a>
   </section>
   <section class="panel domain">
     <div class="row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-label="Domain expiry">
@@ -233,7 +235,7 @@ button:disabled{opacity:.55;cursor:default}
 <p class="muted">Published by brioq, the maker of these Apify Actors. Local tools need no account and use no tracking scripts. Opening an Apify link does not start a run. Collecting fresh data on Apify may incur charges.</p>
 
 </main>
-<footer class="frame"><strong>brioq</strong><span>Examples checked 2026-12-30 UTC. Apify plan prices and results may change.</span><a href="index.html">All guides ↑</a></footer>
+<footer class="frame"><strong>brioq</strong><span>Examples checked 2026-12-31 UTC. Apify plan prices and results may change.</span><a href="index.html">All guides ↑</a></footer>
 <script>"use strict";
 // Comma or semicolon separated exports, including quoted line breaks.
 function exportTable(text, alias = key => key) {
