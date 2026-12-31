@@ -4,6 +4,8 @@
 
 [Preview the 25-job search on Apify](https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay) for Ramp, Cohere, n8n. Up to $0.05 in result fees at list price. Opening the example starts no run. Review your spending limit first.
 
+[Preview five sample jobs](https://paklik1102.github.io/brioq_tools/#sample) or [download the CSV](https://paklik1102.github.io/brioq_tools/greenhouse-job-sample.csv). Selected from a Greenhouse test on 2026-12-31 UTC. Current postings can change or expire.
+
 ## Check the employer list first
 
 [Filter employers in Google Sheets](https://paklik1102.github.io/brioq_tools/remote-jobs-google-sheets.html) with one formula. Preview the dated counts or download a CSV for free.

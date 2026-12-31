@@ -144,6 +144,31 @@ button:disabled{opacity:.55;cursor:default}
 .search-card .actions{gap:12px;margin-top:15px;font-size:14px}
 .search-card .btn{font-size:14px;padding:10px 14px}
 @media(max-width:980px){.search-grid{grid-template-columns:1fr}.search-card small{margin-bottom:9px}.home-page .feature{padding:20px}}
+.job-preview{scroll-margin-top:16px}
+.job-preview .ruler a{font-size:14px}
+.job-preview .kicker{margin:0 0 10px}
+.job-rows{margin-top:16px}
+.job-rows details{padding:11px 0}
+.job-rows details:first-of-type{margin-top:0}
+.job-rows details:last-child{border-bottom:1px solid var(--line)}
+.job-rows summary{color:var(--brand);font-size:14px;line-height:1.4}
+.job-rows summary small{display:block;margin-left:16px;font-weight:470;font-size:13px;color:var(--soft)}
+.job-rows [open]{background:var(--haze);border-radius:10px;padding:12px 14px;border-color:transparent}
+.job-rows [open]+details{border-color:transparent}
+.job-rows p{font-variant-numeric:tabular-nums;color:var(--ink);font-size:14px;margin:6px 0 0 16px;font-weight:600}
+.sample-steps{margin-top:14px;font-size:14px}
+.sample-steps summary{color:var(--brand)}
+.sample-steps ol{margin-top:6px}
+.home-page .with-preview{align-items:start;gap:30px}
+.home-page .with-preview h1{font-size:clamp(32px,4.6vw,60px)}
+.with-preview .first-search .actions{gap:14px}
+.with-preview .first-search .actions a{font-size:14px}
+.home-page .with-preview+.coverage{margin-top:28px;align-items:center}
+.coverage .pay-chart{margin:10px 0}
+.coverage .pay-chart li{padding:6px 0}
+.coverage .links .muted:first-child{margin-top:0}
+@media(max-width:820px){.home-page .with-preview{gap:16px}.home-page .with-preview+.coverage{margin-top:0}.job-preview{padding:18px}}
+@media(max-width:480px){.job-rows p{margin-left:0}.job-preview .ruler{gap:8px}.job-preview h2{font-size:22px}}
 </style>
 <link rel="canonical" href="https://paklik1102.github.io/brioq_tools/">
 <meta property="og:url" content="https://paklik1102.github.io/brioq_tools/">
@@ -154,24 +179,46 @@ button:disabled{opacity:.55;cursor:default}
 <nav aria-label="Tools"><a href="job-watch.html">Job watch</a><a href="portfolio-review.html">Domain review</a></nav>
 </div></header>
 <main class="frame">
-<div class="hero spotlight">
+<div class="hero spotlight with-preview">
   <div>
     <p class="kicker">brioq Job Watch &nbsp; / &nbsp; Company careers pages</p>
-    <h1>Find remote jobs<br>with <em>published pay.</em></h1>
-    <p class="lede">Compare salary ranges by region, see where each job is open and follow the link to the employer. Export one row per job.</p>
-    <div class="first-search">
-  <div class="actions"><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/greenhouse-remote-job-salaries">Open 5-job preset on Apify ↗</a></div>
+    <h1>Remote jobs with <em>salary ranges.</em></h1>
+    <p class="lede">Find pay inside Greenhouse postings, even when the job list leaves it blank. Compare regions in one row per job, with a link to the employer.</p>
+<div class="first-search">
+  <div class="actions"><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/greenhouse-remote-job-salaries">Open 5-job preset on Apify ↗</a><a href="greenhouse-job-sample.csv" download>Free sample CSV ↓</a></div>
   <p class="muted">Dropbox, GitLab and Coinbase · Up to <b>$0.01</b> in result fees at list price for five jobs. Free to preview. Check your spending limit before running.</p>
+<details class="sample-steps">
+  <summary>How do I get my first five jobs?</summary>
+  <ol>
+    <li>Open the preset. On Apify, select <b>Try for free</b> and sign in to copy the settings.</li>
+    <li>Before starting, check <b>Maximum jobs</b> is <b>5</b>, Greenhouse lookups are capped at 15 and your spending limit is set. The standard Actor may have different defaults.</li>
+    <li>Start when ready. Check <b>Published pay by tier</b> in Overview. Save the full JSON to compare individual ranges later. Fewer than five jobs can match.</li>
+  </ol>
+  <p><a href="remote-jobs-by-company.html#greenhouse">View or copy the exact input →</a></p>
+</details>
+
 </div>
 
-    <p class="muted"><a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay">Search Ramp, Cohere, n8n ↗</a> over the last 30 days. Get up to 25 jobs for up to $0.05 in result fees at list price.</p>
-    <p class="muted"><a href="remote-jobs-with-published-pay.html">See sample rows →</a> · <a href="job-watch.html#remote-jobs-with-published-pay">Edit companies and limits →</a></p>
+
   </div>
-  <section class="panel board evidence" aria-label="Pay coverage">
-    <p class="kicker">Board snapshot · 2026-12-31 UTC</p><h2>Pay in board listings</h2><ul class="pay-chart"><li><b>Ramp</b><span class="bar-bg" aria-hidden="true"><span style="width:100.00%"></span></span><strong>7 of 7</strong></li><li><b>Cohere</b><span class="bar-bg" aria-hidden="true"><span style="width:72.50%"></span></span><strong>29 of 40</strong></li><li><b>n8n</b><span class="bar-bg" aria-hidden="true"><span style="width:25.93%"></span></span><strong>7 of 27</strong></li></ul><p class="muted">With published pay out of all remote jobs over 30 days. These counts exclude individual posting checks.</p>
-    <p class="muted"><a href="remote-jobs-by-company.html">Browse employers by pay coverage →</a> 14 of 66 checked boards listed structured remote pay on 2026-12-31 UTC.</p><p class="muted"><a href="remote-jobs-by-company.html#greenhouse">Check Greenhouse salaries →</a> Look inside postings, including jobs with multiple regional ranges.</p><p class="muted"><a href="remote-jobs-google-sheets.html">Filter companies in Google Sheets →</a> Free CSV and a one-cell formula.</p>
-  </section>
+  <section id="sample" class="panel board job-preview" aria-labelledby="sample-heading">
+  <p class="kicker">Greenhouse · 2026-12-31 UTC</p>
+  <div class="ruler"><h2 id="sample-heading">Inside the export</h2><a href="greenhouse-job-sample.csv" download>5 jobs · CSV ↓</a></div>
+  <p class="muted">Five selected jobs from a test. Expand a row to see pay. Fresh results may differ.</p>
+  <div class="job-rows">
+    <details name="jobs" open><summary>Dropbox · Remote - US: Select locations<small>Program Manager, GTM Enablement Onboarding &amp; Content</small></summary><p>US Zone 2 USD 138,500–187,300</p><p>US Zone 3 USD 123,100–166,500</p></details>
+<details name="jobs"><summary>Dropbox · Remote - Canada: Select locations<small>Program Manager, GTM Enablement Onboarding &amp; Content</small></summary><p>Canada Pay Range CAD 139,400–188,600</p></details>
+<details name="jobs"><summary>GitLab · Remote, United States<small>Solutions Architect (SMB)</small></summary><p>United States Salary Range USD 113,000–159,000</p></details>
+<details name="jobs"><summary>GitLab · Remote, United States<small>Senior Solutions Architect (West)</small></summary><p>United States Salary Range USD 137,000–192,000</p></details>
+<details name="jobs"><summary>Coinbase · Remote - USA<small>Staff Network Engineer - IT Ops Engineering</small></summary><p>Annual base salary range (excluding equity and bonus): USD 193,970–228,200</p></details>
+  </div>
+  <p class="muted">Multiple pay ranges count as one job. These records omit a structured pay period. We keep the original currencies and leave annual estimates blank.</p>
+</section>
+
 </div>
+<section class="grid coverage panel evidence" aria-label="Pay coverage"><div><p class="kicker">Board snapshot · 2026-12-31 UTC</p><h2>Pay in board listings</h2><ul class="pay-chart"><li><b>Ramp</b><span class="bar-bg" aria-hidden="true"><span style="width:100.00%"></span></span><strong>7 of 7</strong></li><li><b>Cohere</b><span class="bar-bg" aria-hidden="true"><span style="width:72.50%"></span></span><strong>29 of 40</strong></li><li><b>n8n</b><span class="bar-bg" aria-hidden="true"><span style="width:25.93%"></span></span><strong>7 of 27</strong></li></ul><p class="muted">With published pay out of all remote jobs over 30 days. These counts exclude individual posting checks.</p><p class="muted"><a href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay">Search Ramp, Cohere, n8n ↗</a> over the last 30 days. Get up to 25 jobs for up to $0.05 in result fees at list price.</p>
+<p class="muted"><a href="remote-jobs-with-published-pay.html">See sample rows →</a> · <a href="job-watch.html#remote-jobs-with-published-pay">Edit companies and limits →</a></p>
+</div><div class="links"><p class="muted"><a href="remote-jobs-by-company.html">Browse employers by pay coverage →</a> 14 of 66 checked boards listed structured remote pay on 2026-12-31 UTC.</p><p class="muted"><a href="remote-jobs-by-company.html#greenhouse">Check Greenhouse salaries →</a> Look inside postings, including jobs with multiple regional ranges.</p><p class="muted"><a href="remote-jobs-google-sheets.html">Filter companies in Google Sheets →</a> Free CSV and a one-cell formula.</p></div></section>
 <div class="hero compare-section">
   <div>
     <p class="kicker">Free browser tool</p>
