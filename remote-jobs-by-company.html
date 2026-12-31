@@ -145,6 +145,7 @@ button:disabled{opacity:.55;cursor:default}
 </style>
 <link rel="canonical" href="https://paklik1102.github.io/brioq_tools/remote-jobs-by-company.html">
 <meta property="og:url" content="https://paklik1102.github.io/brioq_tools/remote-jobs-by-company.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "url": "https://paklik1102.github.io/brioq_tools/remote-jobs-by-company.html", "name": "Remote jobs and published pay by company, 2026-12-31", "description": "Job counts for 66 company boards on Ashby, Greenhouse and Lever. The 30-day snapshot on 2026-12-31 UTC covers remote jobs, remote roles with structured pay, and sales roles across work arrangements. Counts precede result limits. Missing values mean the board was unverified. Greenhouse listings in this feed lack structured pay.", "isAccessibleForFree": true, "dateModified": "2026-12-31", "creator": {"@type": "Organization", "name": "BrioQ Tools"}, "variableMeasured": ["Remote jobs with structured pay", "All remote jobs", "Sales jobs"], "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://paklik1102.github.io/brioq_tools/remote-job-coverage.csv"}}</script>
 </head>
 <body class="directory">
 <header><div class="frame bar">
@@ -159,6 +160,7 @@ button:disabled{opacity:.55;cursor:default}
     <p class="lede">Check 66 public career boards before you run a search. Compare the last 30 days in this snapshot, then choose the employers you want to track.</p>
     <div class="actions"><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay">Try the remote pay example ↗</a><a href="n8n-job-salary-bands.html">Compare salary ranges →</a></div>
     <p class="muted">The example opens on Apify with its own company list. Up to $0.05 in result fees for 25 jobs at list price. Opening it starts no run.</p>
+    <p class="muted"><a href="remote-job-coverage.csv" download>Download company counts (CSV) ↓</a> · <a href="remote-job-coverage.ipynb" download>Python notebook ↓</a></p><p class="muted"><a href="https://colab.research.google.com/github/paklik1102/brioq_tools/blob/main/remote-job-coverage.ipynb">Open in Google Colab ↗</a> Filter this snapshot in Python without an API key. Running the notebook makes no Apify calls.</p>
   </div>
   <section class="panel">
     <h2>Read the counts</h2>
@@ -263,6 +265,11 @@ button:disabled{opacity:.55;cursor:default}
     <noscript>Enable JavaScript to filter companies and build a custom search.</noscript>
   </section>
 </div>
+<details class="explain">
+  <summary>About this dataset</summary>
+  <p>BrioQ Tools counted jobs on public Ashby, Greenhouse and Lever boards on 2026-12-31 UTC. The 30-day window uses dates supplied by each board, which can include updates. This sample covers 66 employers in our directory. It does not measure the whole job market.</p>
+  <p>The free CSV has one row per employer. It includes the snapshot date, window in days, company, platform and three job counts. Unverified counts are blank. Download it directly without an Apify account.</p>
+</details>
 <section class="strip"><div><h2>Looking for a different role?</h2><p>Adjust the date range, include roles without pay or compare a saved export.</p></div>
   <a href="job-watch.html">Edit a job search →</a></section>
 

@@ -1,4 +1,12 @@
-# brioq · Compare job listings and check domain dates
+# brioq Job Watch · Remote jobs with salary ranges
+
+[Preview the 25-job search on Apify](https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay) for Ramp, Cohere, n8n. Up to $0.05 in result fees at list price. Opening the example starts no run. Review your spending limit first.
+
+## Check the employer list first
+
+Use the 2026-12-31 UTC snapshot in [the company directory](https://paklik1102.github.io/brioq_tools/remote-jobs-by-company.html). A blank means unverified. Zero means no matching job in the feed. Use the CSV in a spreadsheet or change the notebook filters and run all cells. The notebook prepares a search without sending it to Apify.
+
+Download [company counts (CSV)](https://paklik1102.github.io/brioq_tools/remote-job-coverage.csv) and [the Python notebook](https://paklik1102.github.io/brioq_tools/remote-job-coverage.ipynb) or [open it in Google Colab](https://colab.research.google.com/github/paklik1102/brioq_tools/blob/main/remote-job-coverage.ipynb).
 
 Find new and revised openings in two job exports. [Open the free tools](https://paklik1102.github.io/brioq_tools/) in your browser or [download the ZIP](https://github.com/paklik1102/brioq_tools/archive/refs/heads/main.zip), extract the folder and open `index.html`. No installation or API key required.
 
@@ -28,8 +36,6 @@ For the older single CSV workflow, import [the workflow JSON](https://paklik1102
 - [Sales roles across employers](https://apify.com/brioq/remote-jobs-ats-aggregator/examples/sales-openings-across-company-careers-pages) — Filter by job title and skip internships. See [the guide](https://paklik1102.github.io/brioq_tools/sales-openings-across-company-careers-pages.html) for the input and estimated fees.
 - [Domain expiry checklist](https://apify.com/brioq/rdap-domain-availability-checker/examples/check-domain-portfolio-expiry-dates) — Sort registry expiry dates and find gaps in your records. See [the guide](https://paklik1102.github.io/brioq_tools/check-domain-portfolio-expiry-dates.html) for the input and estimated fees.
 - [Bulk registration dates](https://apify.com/brioq/rdap-domain-availability-checker/examples/bulk-domain-registration-dates) — Compare the creation dates published by registries. See [the guide](https://paklik1102.github.io/brioq_tools/bulk-domain-registration-dates.html) for the input and estimated fees.
-
-Browse dated company-level counts in [the company directory](https://paklik1102.github.io/brioq_tools/remote-jobs-by-company.html).
 
 ## Privacy and cost
 

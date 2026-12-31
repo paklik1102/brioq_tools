@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Compare job listings and track hiring changes | brioq</title>
-<meta name="description" content="Compare two CSV or JSON exports to find new and revised job openings. Filter your results and download a CSV locally. Try the free sample.">
-<meta property="og:title" content="Compare job listings and track hiring changes">
-<meta property="og:description" content="Compare two CSV or JSON exports to find new and revised job openings. Filter your results and download a CSV locally. Try the free sample.">
+<title>Find remote jobs with salary ranges and track changes | brioq</title>
+<meta name="description" content="Check remote pay coverage by employer. Open a prefilled Apify search or compare two exports for new openings, pay changes and missing jobs.">
+<meta property="og:title" content="Find remote jobs with salary ranges and track changes">
+<meta property="og:description" content="Check remote pay coverage by employer. Open a prefilled Apify search or compare two exports for new openings, pay changes and missing jobs.">
 <meta property="og:type" content="website">
 <style>:root{--ink:#142922;--soft:#52645e;--bg:#f6f8f4;--line:#d7dfd8;--brand:#07563f;--haze:#e3f3e9;--lime:#c6f678;--blue:#253dab}
 body.domain{--brand:var(--blue);--haze:#e7ecff;--lime:#8cf0dc}
@@ -124,6 +124,15 @@ button:disabled{opacity:.55;cursor:default}
 @media(max-width:480px){.bar{gap:8px;min-height:66px}.brand{font-size:21px}nav{gap:12px;font-size:13px}.lede{font-size:16px}.actions{gap:14px}.dark pre{font-size:13px}.strip{align-items:start}.item{font-size:15px}h1{font-size:34px}}
 @media(max-width:350px){.bar{padding:12px 0}nav{width:100%;justify-content:space-between}}
 .home-page .feature{border-radius:22px}
+.home-page .compare-section{padding-bottom:0}
+.pay-chart{list-style:none;padding:0;margin:24px 0}
+.pay-chart li{display:grid;grid-template-columns:1fr 2fr auto;align-items:center;gap:16px;padding:13px 0;color:var(--ink)}
+.pay-chart strong{font-size:14px;min-width:8ch;text-align:right;font-variant-numeric:tabular-nums}
+.bar-bg,.bar-bg span{display:block;background:var(--haze);height:11px;border-radius:9px}
+.bar-bg span{background:var(--brand)}
+.evidence .muted:last-child{padding-top:14px;border-top:1px solid var(--line)}
+.evidence .muted a{display:block;margin-bottom:4px}
+@media(max-width:510px){.pay-chart li{gap:8px;font-size:14px}.home-page .spotlight h1{font-size:clamp(30px,9vw,44px)}}
 .home-page .feature>p{max-width:none}
 .home-page .feature>.muted{margin-top:18px}
 .search-grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:23px}
@@ -147,11 +156,24 @@ button:disabled{opacity:.55;cursor:default}
 <main class="frame">
 <div class="hero spotlight">
   <div>
-    <p class="kicker">brioq Job Watch &nbsp; / &nbsp; Free browser tool</p>
-    <h1>See what changed<br>on the <em>job board.</em></h1>
-    <p class="lede">Compare two brioq job exports and download new or revised roles as a CSV. Your files stay in your browser. Try the sample or choose a search below.</p>
-    <div class="actions"><a class="btn" href="job-watch.html#ai-company-jobs-past-week">Build a job search →</a><a href="n8n-job-salary-bands.html">Compare regional pay →</a></div>
+    <p class="kicker">brioq Job Watch &nbsp; / &nbsp; Company careers pages</p>
+    <h1>Find remote jobs<br>with <em>published pay.</em></h1>
+    <p class="lede">Get salary ranges, locations and direct job links in one CSV. Start with Ramp, Cohere, n8n over the last 30 days.</p>
+    <div class="actions"><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay">Preview search on Apify ↗</a><a href="remote-jobs-with-published-pay.html">See sample rows →</a></div>
+    <p class="muted">Free to preview. A run returns up to 25 jobs across the selected employers for up to $0.05 in result fees at list price. Check your limit before starting.</p>
+    <p class="muted"><a href="job-watch.html#remote-jobs-with-published-pay">Edit companies and limits →</a></p>
+  </div>
+  <section class="panel board evidence" aria-label="Pay coverage">
+    <p class="kicker">Board snapshot · 2026-12-31 UTC</p><h2>Remote jobs with pay</h2><ul class="pay-chart"><li><b>Ramp</b><span class="bar-bg" aria-hidden="true"><span style="width:100.00%"></span></span><strong>7 of 7</strong></li><li><b>Cohere</b><span class="bar-bg" aria-hidden="true"><span style="width:72.50%"></span></span><strong>29 of 40</strong></li><li><b>n8n</b><span class="bar-bg" aria-hidden="true"><span style="width:25.93%"></span></span><strong>7 of 27</strong></li></ul><p class="muted">With published pay out of all remote jobs over 30 days, before the result limit. Listings change.</p>
     <p class="muted"><a href="remote-jobs-by-company.html">Browse employers by pay coverage →</a> 14 of 66 checked boards matched the remote pay filter on 2026-12-31 UTC.</p>
+  </section>
+</div>
+<div class="hero compare-section">
+  <div>
+    <p class="kicker">Free browser tool</p>
+    <h2>What changed on the job board?</h2>
+    <p class="lede">Compare two brioq job exports and download new or revised roles as a CSV. Your files stay in your browser. Try the fictional example or add your own.</p>
+    <a href="n8n-job-salary-bands.html">Compare regional pay →</a>
     <details class="import" id="compare">
       <summary>Compare my own exports</summary>
       <p>Use two brioq exports with the same filters. Choose <b>Saved jobs and revisions</b> or full JSON from the same Actor version. The Overview view omits IDs.</p>
@@ -176,7 +198,7 @@ button:disabled{opacity:.55;cursor:default}
   </section>
 </div>
 <section class="feature" aria-labelledby="searchTitle">
-  <p class="kicker">Your first export</p>
+  <p class="kicker">More ways to search</p>
   <h2 id="searchTitle">Choose a job search</h2>
   <p>View the input here or review it on Apify. Opening a link starts no run. Check your spending limit before running.</p>
   <div class="search-grid"><article class="search-card"><h3>Remote jobs with salaries</h3><p>Ramp · Cohere · n8n</p><small>Last 30 days</small><p class="cost">Up to $0.05 for 25 jobs at list price.</p><div class="actions"><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/remote-jobs-with-published-pay" aria-label="Open in Apify ↗ · Remote jobs with salaries">Open in Apify ↗</a><a href="remote-jobs-with-published-pay.html" aria-label="View input · Remote jobs with salaries">View input</a></div></article><article class="search-card"><h3>AI company jobs from the last 7 days</h3><p>OpenAI · Anthropic · Perplexity</p><small>Last 7 days</small><p class="cost">Up to $0.05 for 25 jobs at list price.</p><div class="actions"><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/ai-company-jobs-past-week" aria-label="Open in Apify ↗ · AI company jobs from the last 7 days">Open in Apify ↗</a><a href="ai-company-jobs-past-week.html" aria-label="View input · AI company jobs from the last 7 days">View input</a></div></article><article class="search-card"><h3>Sales roles across employers</h3><p>Stripe · Ramp · Palantir</p><small>Last 30 days</small><p class="cost">Up to $0.05 for 25 jobs at list price.</p><div class="actions"><a class="btn" href="https://apify.com/brioq/remote-jobs-ats-aggregator/examples/sales-openings-across-company-careers-pages" aria-label="Open in Apify ↗ · Sales roles across employers">Open in Apify ↗</a><a href="sales-openings-across-company-careers-pages.html" aria-label="View input · Sales roles across employers">View input</a></div></article></div>
